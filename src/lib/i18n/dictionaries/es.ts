@@ -183,7 +183,7 @@ export const es = {
     emailLabel: "Correo electrónico",
     emailPlaceholder: "tu@correo.com",
     phoneLabel: "Teléfono / WhatsApp",
-    phonePlaceholder: "+1 809 000 0000",
+    phonePlaceholder: "+1 (809) 555-0199",
     countryLabel: "País de residencia",
     countryPlaceholder: "Estados Unidos",
     hotelLabel: "Nombre del hotel",

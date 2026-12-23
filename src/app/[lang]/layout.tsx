@@ -19,7 +19,14 @@ import { getSetting } from "@/lib/db/content";
 import { getPromptFlags, hasSubscription } from "@/lib/db/push";
 import { listTourNavItems } from "@/lib/db/tours";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { DEFAULT_EMAIL, DEFAULT_PHONE_DISPLAY, DEFAULT_WHATSAPP } from "@/lib/site";
+import {
+  DEFAULT_EMAIL,
+  DEFAULT_FACEBOOK_URL,
+  DEFAULT_PHONE_DISPLAY,
+  DEFAULT_TIKTOK_URL,
+  DEFAULT_WHATSAPP,
+  sanitizeTikTokUrl,
+} from "@/lib/site";
 
 type Props = {
   children: React.ReactNode;
@@ -35,17 +42,18 @@ export default async function LangLayout({ children, params }: Props) {
     listTourNavItems(lang),
   ]);
 
-  const [phoneDisplay, email, address, hours, whatsapp, instagram, facebook, tiktok] =
+  const [phoneDisplay, email, address, hours, whatsapp, instagram, facebook, rawTiktok] =
     await Promise.all([
       getSetting("phone_display", DEFAULT_PHONE_DISPLAY),
       getSetting("email", DEFAULT_EMAIL),
       getSetting("address", "Puerto Plata, República Dominicana"),
       getSetting(`hours_${lang}`, lang === "es" ? "Lun – Sáb · 7:00 AM – 8:00 PM" : "Mon – Sat · 7:00 AM – 8:00 PM"),
       getSetting("whatsapp", DEFAULT_WHATSAPP),
-      getSetting("instagram", "https://instagram.com/pereztours"),
-      getSetting("facebook", "https://www.facebook.com/profile.php?id=61556984834291"),
-      getSetting("tiktok", "https://www.tiktok.com/@pereztoursandtransfer"),
+      getSetting("instagram", ""),
+      getSetting("facebook", DEFAULT_FACEBOOK_URL),
+      getSetting("tiktok", DEFAULT_TIKTOK_URL),
     ]);
+  const tiktok = sanitizeTikTokUrl(rawTiktok);
 
   // Aviso de instalar la PWA / activar notificaciones: solo para clientes con
   // sesión y solo mientras no lo hayan aceptado o descartado.

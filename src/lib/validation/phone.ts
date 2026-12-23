@@ -39,7 +39,7 @@ export const COUNTRY_DIALS: CountryDial[] = [
   { code: "+48", label: "Polonia", flag: "🇵🇱" },
 ];
 
-/** `"+1 809-000 0000"` → `"+18090000000"`. */
+/** `"+1 809-555 0199"` → `"+18095550199"`. */
 export function normalizePhone(raw: string): string {
   const trimmed = raw.trim();
   const digits = trimmed.replace(/\D/g, "");

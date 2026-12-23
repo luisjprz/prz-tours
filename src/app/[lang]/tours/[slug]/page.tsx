@@ -18,7 +18,7 @@ import { getCurrentUser } from "@/lib/auth/dal";
 import { formatPrice, priceUnitLabel } from "@/lib/i18n/config";
 import { DEFAULT_PHONE_DISPLAY } from "@/lib/site";
 import { getBookingDefaults } from "@/lib/db/customer";
-import { listPublishedTestimonials, listPublishedTourVideos } from "@/lib/db/content";
+import { listPublishedTestimonials, listPublishedTourVideos, getSetting } from "@/lib/db/content";
 import { getTourBySlug, listRelatedTours } from "@/lib/db/tours";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import type { Locale } from "@/types";
@@ -61,12 +61,13 @@ export default async function TourDetailPage({ params }: Props) {
   const tour = await getTourBySlug(slug, locale);
   if (!tour) notFound();
 
-  const [dict, related, defaults, tourReviews, videos] = await Promise.all([
+  const [dict, related, defaults, tourReviews, videos, phoneDisplay] = await Promise.all([
     getDictionary(locale),
     listRelatedTours(tour.id, tour.category, locale),
     getBookingDefaults(),
     listPublishedTestimonials(locale, 6, slug),
     listPublishedTourVideos(locale, slug),
+    getSetting("phone_display", DEFAULT_PHONE_DISPLAY),
   ]);
   const session = await getCurrentUser().catch(() => null);
 
@@ -91,7 +92,7 @@ export default async function TourDetailPage({ params }: Props) {
     provider: {
       "@type": "TravelAgency",
       name: "Perez Tours & Transfers",
-      telephone: DEFAULT_PHONE_DISPLAY,
+      telephone: phoneDisplay,
     },
   };
 
