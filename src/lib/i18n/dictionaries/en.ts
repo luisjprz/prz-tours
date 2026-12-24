@@ -24,6 +24,7 @@ export const en: typeof es = {
     tours: "Tours",
     transfers: "Transfers",
     gallery: "Gallery",
+    guides: "Guides",
     about: "About",
     contact: "Contact",
     bookNow: "Book now",

@@ -78,10 +78,10 @@ export function VideoCard({ video, es, immersive = false, onPlaybackChange }: {
       </div>
       {started && loading && !failed && <p role="status" className={immersive ? "px-4 pt-2 text-sm text-white" : "px-4 pt-3 text-sm text-ink-600"}>{es ? "Preparando el vídeo… En conexiones lentas puede tardar unos segundos." : "Loading video… This can take a moment on slow connections."}</p>}
       {started && failed && <div role="alert" className={immersive ? "px-4 pt-2 text-sm text-white" : "px-4 pt-3 text-sm text-ink-600"}>{es ? "No se pudo cargar el vídeo." : "Could not load the video."} <button type="button" className="font-bold underline" onClick={() => { setStarted(false); setFailed(false); onPlaybackChange?.(false); }}>{es ? "Reintentar" : "Try again"}</button></div>}
-      {(video.title || video.caption) && (
+      {(video.title?.trim() || video.caption?.trim()) && (
         <figcaption className="p-4">
-          {video.title && <p className={immersive ? "font-bold" : "font-display font-bold text-ink-900"}>{video.title}</p>}
-          {video.caption && <p className={immersive ? "mt-1 text-sm text-white/90" : "mt-1 text-sm text-ink-600"}>{video.caption}</p>}
+          {video.title?.trim() && <p className={immersive ? "font-bold" : "font-display font-bold text-ink-900"}>{video.title}</p>}
+          {video.caption?.trim() && <p className={immersive ? "mt-1 text-sm text-white/90" : "mt-1 text-sm text-ink-600"}>{video.caption}</p>}
         </figcaption>
       )}
     </figure>
@@ -92,7 +92,7 @@ export function GalleryVideos({ videos, locale }: Props) {
   if (videos.length === 0) return null;
   return (
     <div className="mt-12">
-      <h2 className="font-display text-2xl font-extrabold text-ink-900">{locale === "es" ? "Vídeos" : "Videos"}</h2>
+      <h2 className="font-display text-2xl font-bold text-ink-900">{locale === "es" ? "Vídeos" : "Videos"}</h2>
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {videos.map((video) => <VideoCard key={video.id} video={video} es={locale === "es"} />)}
       </div>

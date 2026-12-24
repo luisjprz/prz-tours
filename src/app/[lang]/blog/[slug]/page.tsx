@@ -21,6 +21,7 @@ const BASE = "https://www.perez-tours.com";
 
 type ContentBlock =
   | { type: "heading"; id: string; text: string }
+  | { type: "subheading"; id: string; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[] }
   | { type: "table"; headers: string[]; rows: string[][] };
@@ -42,6 +43,11 @@ function parseBodyBlocks(body: string): ContentBlock[] {
     if (lines.length === 1 && lines[0].startsWith("## ")) {
       const text = lines[0].slice(3).trim();
       blocks.push({ type: "heading", id: slugifyHeading(text), text });
+      continue;
+    }
+    if (lines.length === 1 && lines[0].startsWith("### ")) {
+      const text = lines[0].slice(4).trim();
+      blocks.push({ type: "subheading", id: slugifyHeading(text), text });
       continue;
     }
 
@@ -70,6 +76,35 @@ function parseBodyBlocks(body: string): ContentBlock[] {
   }
 
   return blocks;
+}
+
+function renderInlineLinks(text: string): React.ReactNode {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (!m) return part;
+    const [, label, rawHref] = m;
+    const href = rawHref.startsWith(BASE) ? rawHref.slice(BASE.length) || "/" : rawHref;
+    if (href.startsWith("/")) {
+      return (
+        <Link key={idx} href={href} className="font-semibold text-ocean-700 underline hover:text-ocean-800">
+          {label}
+        </Link>
+      );
+    }
+    return (
+      <a
+        key={idx}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-ocean-700 underline hover:text-ocean-800"
+      >
+        {label}
+      </a>
+    );
+  });
 }
 
 function parseFaqs(raw: string | null | undefined): ArticleFaq[] {
@@ -275,6 +310,17 @@ export default async function ArticlePage({ params }: Props) {
                   </h2>
                 );
               }
+              if (block.type === "subheading") {
+                return (
+                  <h3
+                    key={i}
+                    id={block.id}
+                    className="scroll-mt-24 pt-2 font-display text-xl font-bold tracking-tight text-ink-900"
+                  >
+                    {block.text}
+                  </h3>
+                );
+              }
               if (block.type === "table") {
                 return (
                   <div key={i} className="overflow-x-auto rounded-xl border border-sand-200 bg-white">
@@ -307,14 +353,14 @@ export default async function ArticlePage({ params }: Props) {
                 return (
                   <ul key={i} className="list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-700">
                     {block.items.map((item, li) => (
-                      <li key={li}>{item}</li>
+                      <li key={li}>{renderInlineLinks(item)}</li>
                     ))}
                   </ul>
                 );
               }
               return (
                 <p key={i} className="text-base leading-relaxed text-ink-700">
-                  {block.text}
+                  {renderInlineLinks(block.text)}
                 </p>
               );
             })}

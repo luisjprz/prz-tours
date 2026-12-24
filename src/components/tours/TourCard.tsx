@@ -93,7 +93,7 @@ export function TourCard({ tour, locale, dict, categories, priority = false }: P
             priority={priority}
             fetchPriority={priority ? "high" : undefined}
             sizes="(min-width: 1024px) 384px, (min-width: 640px) 46vw, 92vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transform-none"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-ocean-700" aria-hidden="true">

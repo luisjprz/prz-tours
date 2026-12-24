@@ -107,34 +107,38 @@ export default async function BlogPage({ params, searchParams }: Props) {
           </p>
         ) : (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((a) => {
+            {visible.map((a, idx) => {
               const catKey = a.category && a.category in CATEGORIES ? a.category : "guides";
               const catLabel = es ? CATEGORIES[catKey].es : CATEGORIES[catKey].en;
               const minutes = a.reading_minutes ?? 5;
               const summary = a.translation.tldr?.trim() || a.translation.excerpt;
+              const featured = activeCat === "all" && idx === 0 && visible.length >= 4;
               return (
                 <Link
                   key={a.id}
                   href={`/${locale}/blog/${a.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-sand-200 bg-white shadow-xs transition-colors hover:border-ocean-300"
+                  className={`group overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-xs transition-colors hover:border-ocean-300 ${
+                    featured ? "sm:col-span-2 lg:col-span-3 md:grid md:grid-cols-[1.25fr_1fr]" : "flex flex-col"
+                  }`}
                 >
                   {a.cover_url ? (
-                    <span className="relative block aspect-[16/9] overflow-hidden bg-sand-100">
+                    <span className={`relative block overflow-hidden bg-sand-100 ${featured ? "aspect-[16/9] md:aspect-auto md:min-h-[260px]" : "aspect-[16/9]"}`}>
                       <Image
                         src={a.cover_url}
                         alt={a.translation.title}
                         fill
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition duration-500 group-hover:scale-105"
-                        loading="lazy"
+                        priority={featured}
+                        sizes={featured ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+                        className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transform-none"
+                        loading={featured ? "eager" : "lazy"}
                       />
                     </span>
                   ) : (
-                    <span className="flex aspect-[16/9] items-center justify-center bg-ocean-50 text-ocean-700" aria-hidden="true">
+                    <span className={`flex items-center justify-center bg-ocean-50 text-ocean-700 ${featured ? "aspect-[16/9] md:aspect-auto md:min-h-[260px]" : "aspect-[16/9]"}`} aria-hidden="true">
                       <Compass size={32} strokeWidth={1.5} />
                     </span>
                   )}
-                  <span className="flex flex-1 flex-col p-5">
+                  <span className={`flex flex-1 flex-col justify-center ${featured ? "p-6 sm:p-8" : "p-5"}`}>
                     <span className="flex items-center justify-between gap-2 text-xs font-semibold text-ocean-700">
                       <span className="rounded-md bg-ocean-50 px-2 py-0.5">{catLabel}</span>
                       <span className="inline-flex items-center gap-1 text-ink-500">
@@ -142,10 +146,10 @@ export default async function BlogPage({ params, searchParams }: Props) {
                         {minutes} {es ? "min" : "min read"}
                       </span>
                     </span>
-                    <span className="mt-3 font-display text-lg font-bold leading-snug text-ink-900 group-hover:text-ocean-700">
+                    <span className={`mt-3 font-display font-bold leading-snug text-ink-900 group-hover:text-ocean-700 ${featured ? "text-xl sm:text-2xl" : "text-lg"}`}>
                       {a.translation.title}
                     </span>
-                    <span className="clamp-2 mt-2 text-sm leading-relaxed text-ink-600">
+                    <span className={`${featured ? "mt-3 line-clamp-3" : "clamp-2 mt-2"} text-sm leading-relaxed text-ink-600`}>
                       {summary}
                     </span>
                   </span>

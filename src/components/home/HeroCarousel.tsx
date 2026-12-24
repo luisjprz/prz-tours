@@ -136,14 +136,14 @@ export function HeroCarousel({ slides, locale = "es", intervalMs = 6000 }: Props
         })}
       </div>
 
-      {/* Overlay degradado (igual que Hero original) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/40 to-transparent" aria-hidden="true" />
+      {/* Overlay degradado reforzado para contraste nítido en móvil y desktop */}
+      <div className="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/65 to-ocean-950/25" aria-hidden="true" />
 
       {/* Puntos de navegación */}
       {slides.length > 1 && (
         <nav
           className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2"
-          aria-label="Navegación del carrusel"
+          aria-label={locale === "en" ? "Carousel navigation" : "Navegación del carrusel"}
         >
           {slides.map((_, i) => (
             <button

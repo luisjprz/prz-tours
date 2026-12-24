@@ -19,6 +19,7 @@ export const es = {
     tours: "Tours",
     transfers: "Traslados",
     gallery: "Galería",
+    guides: "Guías",
     about: "Nosotros",
     contact: "Contacto",
     bookNow: "Reservar ahora",
