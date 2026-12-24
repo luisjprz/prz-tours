@@ -18,7 +18,7 @@ async function withContent(
 ): Promise<ArticleWithContent | null> {
   const translation = await queryOne<ArticleTranslation>(
     `SELECT id, article_id, locale, title, excerpt, body,
-            seo_title, seo_description
+            tldr, faq_json, seo_title, seo_description
      FROM article_translations
      WHERE article_id = ? AND locale = ?`,
     article.id,
@@ -36,7 +36,7 @@ async function withContent(
   const [title, excerpt, seoTitle, seoDescription] = values.map((value) => english(value));
   if (!title || (source.excerpt && !excerpt)) return null;
   return { ...article, translation: {
-    ...source, locale, title, excerpt, body: "",
+    ...source, locale, title, excerpt, body: "", tldr: "", faq_json: "[]",
     seo_title: seoTitle || null, seo_description: seoDescription || null,
   } };
 }
@@ -45,7 +45,8 @@ export async function listPublishedArticles(
   locale: Locale,
 ): Promise<ArticleWithContent[]> {
   const rows = await query<Omit<ArticleWithContent, "translation">>(
-    `SELECT id, slug, cover_url, is_published, sort_order, created_at, updated_at
+    `SELECT id, slug, cover_url, category, reading_minutes, author_name,
+            related_tour_slugs, is_published, sort_order, created_at, updated_at
      FROM articles
      WHERE is_published = 1
      ORDER BY sort_order ASC, id DESC`,
@@ -63,7 +64,8 @@ export const getArticleBySlug = cache(async function getArticleBySlug(
   locale: Locale,
 ): Promise<ArticleWithContent | null> {
   const row = await queryOne<Omit<ArticleWithContent, "translation">>(
-    `SELECT id, slug, cover_url, is_published, sort_order, created_at, updated_at
+    `SELECT id, slug, cover_url, category, reading_minutes, author_name,
+            related_tour_slugs, is_published, sort_order, created_at, updated_at
      FROM articles WHERE slug = ? AND is_published = 1`,
     slug,
   );
