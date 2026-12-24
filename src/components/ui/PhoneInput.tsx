@@ -81,7 +81,7 @@ export function PhoneInput({
         autoComplete={autoComplete}
         value={number}
         onChange={(e) => setNumber(e.target.value.replace(/[^\d\s().-]/g, ""))}
-        placeholder={placeholder ?? "809 000 0000"}
+        placeholder={placeholder ?? "809 555-0199"}
         className={boxClass}
       />
     </span>

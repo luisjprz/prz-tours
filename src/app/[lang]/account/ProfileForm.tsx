@@ -70,7 +70,7 @@ export function ProfileForm({
             name="phone"
             locale={locale}
             defaultValue={initial.phone}
-            placeholder="+1 809 000 0000"
+            placeholder="+1 (809) 555-0199"
           />
         </div>
       </div>

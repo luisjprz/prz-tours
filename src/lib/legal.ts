@@ -7,6 +7,7 @@
  * el registro de intermediario de viajes deben completarse.
  */
 
+import { DEFAULT_PHONE_DISPLAY } from "@/lib/site";
 import type { Locale } from "@/types";
 
 type Parrafo = { subtitulo?: string; texto: string };
@@ -26,8 +27,7 @@ const ES: Legales = {
       },
       {
         subtitulo: "Datos de contacto",
-        texto:
-          "Dirección: Puerto Plata, República Dominicana.\nCorreo: asistencia@perez-tours.com\nTeléfono/WhatsApp: +1 809 000 0000\nHorario: 08:00–20:00 (hora local).",
+        texto: `Dirección: Puerto Plata, República Dominicana.\nCorreo: asistencia@perez-tours.com\nTeléfono/WhatsApp: ${DEFAULT_PHONE_DISPLAY}\nHorario: 08:00–20:00 (hora local).`,
       },
       {
         subtitulo: "Responsable",
@@ -101,8 +101,7 @@ const EN: Legales = {
       },
       {
         subtitulo: "Contact",
-        texto:
-          "Address: Puerto Plata, Dominican Republic.\nEmail: asistencia@perez-tours.com\nPhone/WhatsApp: +1 809 000 0000\nHours: 08:00–20:00 (local time).",
+        texto: `Address: Puerto Plata, Dominican Republic.\nEmail: asistencia@perez-tours.com\nPhone/WhatsApp: ${DEFAULT_PHONE_DISPLAY}\nHours: 08:00–20:00 (local time).`,
       },
       {
         subtitulo: "Responsible party",

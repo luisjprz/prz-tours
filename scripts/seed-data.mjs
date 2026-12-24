@@ -13,8 +13,8 @@ export const settings = {
   site_tagline: "Unforgettable adventures in Puerto Plata",
   site_description:
     "Tours, excursiones y traslados en Puerto Plata, República Dominicana. Cascadas, ATV, City Tour, Monkey Jungle, dune buggy, esnórquel y Cayo Arena con guías locales certificados.",
-  phone_display: "+1 (809) 835-4101",
-  whatsapp: "18098354101",
+  phone_display: "+1 (809) 481-2250",
+  whatsapp: "18094812250",
   email: "asistencia@perez-tours.com",
   // Avisos generales (contacto, cambios de estado y copia BCC de constancia de
   // todo lo que sale de la web). Separada por comas; si se borra, quedan solo
@@ -28,8 +28,9 @@ export const settings = {
   hours_es: "Lun – Sáb · 7:00 AM – 8:00 PM",
   hours_en: "Mon – Sat · 7:00 AM – 8:00 PM",
   currency: "USD",
-  instagram: "https://instagram.com/pereztours",
-  facebook: "https://facebook.com/pereztours",
+  instagram: "",
+  facebook: "https://www.facebook.com/profile.php?id=61556984834291",
+  tiktok: "https://www.tiktok.com/@pereztoursandtransfer",
   mission:
     "En Perez Tours & Transfers nuestra misión es ofrecer experiencias de transporte y turismo seguras, confiables y personalizadas que muestren la verdadera belleza y cultura de la República Dominicana. Nos dedicamos a prestar un servicio excepcional, con comodidad y hospitalidad, para que cada huésped disfrute de un recorrido fluido, memorable y auténtico de principio a fin.",
 };

@@ -188,7 +188,7 @@ export const en: typeof es = {
     emailLabel: "Email address",
     emailPlaceholder: "you@example.com",
     phoneLabel: "Phone / WhatsApp",
-    phonePlaceholder: "+1 809 000 0000",
+    phonePlaceholder: "+1 (809) 555-0199",
     countryLabel: "Country of residence",
     countryPlaceholder: "United States",
     hotelLabel: "Hotel name",
