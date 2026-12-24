@@ -32,18 +32,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const dict = await getDictionary(lang);
+  const seoTitle =
+    lang === "es"
+      ? "Tours Privados y Traslados Puerto Plata | Perez Tours"
+      : "Puerto Plata Private Tours & Transfers | Perez Tours";
   return {
-    title: `${dict.meta.siteName} · ${dict.meta.tagline}`,
+    title: { absolute: seoTitle },
     description: dict.meta.defaultDescription,
     alternates: {
       canonical: `/${lang}`,
       languages: { es: "/es", en: "/en", "x-default": "/en" },
     },
     openGraph: {
-      title: `${dict.meta.siteName} · ${dict.meta.tagline}`,
+      title: seoTitle,
       description: dict.meta.defaultDescription,
       type: "website",
-      locale: lang === "es" ? "es_DO" : "en_GB",
+      locale: lang === "es" ? "es_DO" : "en_US",
       images: [{ url: "/img/island-hero.jpg", width: 1200, height: 630 }],
     },
   };

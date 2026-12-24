@@ -46,8 +46,8 @@ export default async function LangLayout({ children, params }: Props) {
     await Promise.all([
       getSetting("phone_display", DEFAULT_PHONE_DISPLAY),
       getSetting("email", DEFAULT_EMAIL),
-      getSetting("address", "Puerto Plata, República Dominicana"),
-      getSetting(`hours_${lang}`, lang === "es" ? "Lun – Sáb · 7:00 AM – 8:00 PM" : "Mon – Sat · 7:00 AM – 8:00 PM"),
+      getSetting("address", lang === "es" ? "Puerto Plata, República Dominicana" : "Puerto Plata, Dominican Republic"),
+      getSetting(`hours_${lang}`, lang === "es" ? "Lun a Sáb · 7:00 AM a 8:00 PM" : "Mon to Sat · 7:00 AM to 8:00 PM"),
       getSetting("whatsapp", DEFAULT_WHATSAPP),
       getSetting("instagram", ""),
       getSetting("facebook", DEFAULT_FACEBOOK_URL),

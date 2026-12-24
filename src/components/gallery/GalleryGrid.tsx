@@ -52,7 +52,11 @@ export function GalleryGrid({ images, videos, locale, siteName }: Props) {
           >
             {item.kind === "image" ? (
               <>
-                <SafeImage src={item.image.url} alt="" fill loading="lazy"
+                <SafeImage
+                  src={item.image.url}
+                  alt={item.image.alt || item.image.caption || (es ? "Foto de excursión en Puerto Plata" : "Puerto Plata excursion photo")}
+                  fill
+                  loading="lazy"
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                   className="object-cover motion-safe:transition motion-safe:group-hover:scale-105" />
                 {item.image.caption && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ocean-950/80 to-transparent p-3 pt-8 text-xs font-semibold text-white">{item.image.caption}</span>}

@@ -182,6 +182,24 @@ export default async function TourDetailPage({ params }: Props) {
               <div className="mt-10">
                 <TourInfo tour={tour} dict={dict} />
               </div>
+
+              <div className="mt-6 rounded-2xl border border-sand-200 bg-white p-5 text-sm text-ink-600">
+                <p>
+                  {locale === "es"
+                    ? "¿Llegas por avión o quieres combinar tu excursión con guías locales? "
+                    : "Flying into Puerto Plata or planning your shore day? "}
+                  <Link href={`/${locale}/transfers`} className="font-semibold text-ocean-700 underline">
+                    {locale === "es" ? "Ver traslados privados de aeropuerto" : "Check private airport transfers"}
+                  </Link>
+                  {" · "}
+                  <Link
+                    href={`/${locale}/blog/${slug.includes("damajagua") ? "damajagua-consejos" : "que-hacer-puerto-plata"}`}
+                    className="font-semibold text-ocean-700 underline"
+                  >
+                    {locale === "es" ? "Leer guía práctica de Puerto Plata" : "Read our Puerto Plata guide"}
+                  </Link>
+                </p>
+              </div>
             </div>
 
             <aside className="lg:sticky lg:top-24 lg:self-start">

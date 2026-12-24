@@ -9,9 +9,9 @@ export const es = {
   meta: {
     localeName: "Español",
     siteName: "Perez Tours & Transfers",
-    tagline: "Aventuras inolvidables en Puerto Plata",
+    tagline: "Tours Privados y Traslados en Puerto Plata",
     defaultDescription:
-      "Tours, excursiones y traslados en Puerto Plata, República Dominicana. Cascadas, ATV, City Tour, Monkey Jungle, dune buggy, esnórquel y Cayo Arena con guías locales certificados.",
+      "Tours privados y traslados en Puerto Plata desde Amber Cove, Taino Bay, POP y STI. Reserva cascadas, city tour y excursiones con guías locales.",
   },
 
   nav: {
@@ -75,41 +75,41 @@ export const es = {
 
   hero: {
     badge: "Puerto Plata · República Dominicana",
-    title: "Aventuras inolvidables en la costa norte",
+    title: "Tours Privados y Traslados en Puerto Plata",
     subtitle:
-      "Cascadas, arrecifes de coral, ciudad colonial y campo dominicano. Tours y traslados con guías locales que llevan más de una década de experiencia.",
+      "Recogidas directas en Amber Cove, Taino Bay, hoteles de la costa norte y aeropuertos en vehículos privados con aire acondicionado y guías bilingües.",
     ctaPrimary: "Explorar tours",
-    ctaSecondary: "Traslados desde el aeropuerto",
-    statTours: "Tours disponibles",
-    statYears: "Años de experiencia",
-    statGuests: "Viajeros felices",
-    statRating: "Valoración media",
+    ctaSecondary: "Traslados de aeropuerto",
+    statTours: "Tours privados",
+    statYears: "Puertos de crucero",
+    statGuests: "Aeropuertos",
+    statRating: "Vehículos privados",
   },
 
   home: {
-    whyUsTitle: "Por qué elegirnos",
-    whyUsSubtitle: "La diferencia se nota en el detalle",
-    whyTrustworthy: "Confiables",
+    whyUsTitle: "Por qué reservar directo con nosotros",
+    whyUsSubtitle: "Operación local en Puerto Plata sin intermediarios",
+    whyTrustworthy: "Regreso puntual al crucero",
     whyTrustworthyText:
-      "Guías locales certificados y equipos de seguridad revisados antes de cada salida.",
-    whyFun: "Divertidos",
+      "Recogida directa en Amber Cove y Taino Bay ajustada al horario de tu barco para volver al puerto con margen seguro.",
+    whyFun: "Vehículos privados con aire",
     whyFunText:
-      "Itinerarios vivos que se adaptan al grupo: agua, barro y aventura — siempre algo memorable.",
-    whySafe: "Seguros",
+      "Cada excursión y traslado es exclusivo para tu grupo con guías locales bilingües y sin esperas de autobuses compartidos.",
+    whySafe: "Atención directa por WhatsApp",
     whySafeText:
-      "Transportes propios, protocolos claros y acompañamiento de principio a fin.",
+      "Habla directo con nuestro equipo en Puerto Plata para coordinar recogidas, rutas a medida y pago por PayPal, tarjeta o efectivo.",
     featuredTitle: "Tours destacados",
-    featuredSubtitle: "Los favoritos de nuestros viajeros",
+    featuredSubtitle: "Excursiones privadas más solicitadas",
     allToursTitle: "Todas nuestras excursiones",
-    allToursSubtitle: "Cada aventura que ofrecemos, incluidas las novedades",
+    allToursSubtitle: "Tours privados y excursiones en Puerto Plata",
     testimonialsTitle: "Lo que dicen nuestros clientes",
     testimonialsSubtitle: "Opiniones reales de visitantes de todo el mundo",
     galleryTitle: "Galería",
-    gallerySubtitle: "Un vistazo a la experiencia Perez Tours",
+    gallerySubtitle: "Fotos y videos de nuestras rutas en Puerto Plata",
     gallerySeeAll: "Ver más",
     ctaTitle: "¿Listo para explorar Puerto Plata?",
     ctaSubtitle:
-      "Reserva tu aventura o escríbenos por WhatsApp para armar un paquete a tu medida.",
+      "Reserva tu excursión o escríbenos por WhatsApp para coordinar un itinerario privado.",
     ctaButton: "Reservar ahora",
   },
 
@@ -299,14 +299,14 @@ export const es = {
     tableHeaders: {
       airport: "Aeropuerto",
       destination: "Destinos",
-      small: "1–5 personas",
+      small: "1 a 5 personas",
       large: "6+ personas",
     },
     footnote: "Precios por trayecto, ida o vuelta. Aceptamos grupos de cualquier tamaño.",
     ctaTitle: "¿Necesitas un traslado?",
     ctaBody:
-      "Cuéntanos tu vuelo y tu resort y te cotizamos al instante. También podemos incluir el traslado en tu reserva de tour.",
-    ctaButton: "Cotizar traslado",
+      "Cuéntanos tu vuelo y tu resort y coordinamos tu recogida al instante. También podemos incluir el traslado en tu reserva de tour.",
+    ctaButton: "Reservar traslado",
     emptyState: "No hay rutas de traslado publicadas.",
   },
 
@@ -371,7 +371,7 @@ export const es = {
     privacy: "Privacidad",
     terms: "Términos",
     payments: "Métodos de pago",
-    builtWith: "Hecho con cariño en Puerto Plata",
+    builtWith: "Operado localmente en Puerto Plata",
   },
 
   whatsapp: {

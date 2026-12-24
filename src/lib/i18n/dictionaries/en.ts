@@ -14,9 +14,9 @@ export const en: typeof es = {
   meta: {
     localeName: "English",
     siteName: "Perez Tours & Transfers",
-    tagline: "Unforgettable adventures in Puerto Plata",
+    tagline: "Private Tours & Transfers in Puerto Plata",
     defaultDescription:
-      "Tours, excursions and airport transfers in Puerto Plata, Dominican Republic. Waterfalls, ATV rides, city tours, Monkey Jungle, dune buggy, snorkeling and Cayo Arena with certified local guides.",
+      "Private Puerto Plata tours and airport transfers from Amber Cove, Taino Bay, POP, and STI. Book waterfalls, city tours, and beach trips with local guides.",
   },
 
   nav: {
@@ -80,41 +80,41 @@ export const en: typeof es = {
 
   hero: {
     badge: "Puerto Plata · Dominican Republic",
-    title: "Unforgettable adventures on the north coast",
+    title: "Private Puerto Plata Tours and Airport Transfers",
     subtitle:
-      "Waterfalls, coral reefs, a colonial city and open Dominican countryside. Tours and transfers run by local guides with more than a decade of experience.",
+      "Direct pickups from Amber Cove, Taino Bay, north coast resorts, and Dominican airports in private air conditioned vans with bilingual guides.",
     ctaPrimary: "Explore tours",
     ctaSecondary: "Airport transfers",
-    statTours: "Tours available",
-    statYears: "Years of experience",
-    statGuests: "Happy travellers",
-    statRating: "Average rating",
+    statTours: "Private tours",
+    statYears: "Cruise ports",
+    statGuests: "Airports served",
+    statRating: "Private vehicles",
   },
 
   home: {
-    whyUsTitle: "Why choose us",
-    whyUsSubtitle: "The difference is in the details",
-    whyTrustworthy: "Trustworthy",
+    whyUsTitle: "Why book direct with us",
+    whyUsSubtitle: "Local Puerto Plata operation with zero middlemen",
+    whyTrustworthy: "On time port return",
     whyTrustworthyText:
-      "Certified local guides and safety equipment checked before every departure.",
-    whyFun: "Fun",
+      "Direct pickup at Amber Cove and Taino Bay scheduled around your ship docking window so you return to port with margin.",
+    whyFun: "Private air conditioned vans",
     whyFunText:
-      "Flexible itineraries that adapt to your group: water, mud and adventure — always something memorable.",
-    whySafe: "Safe",
+      "Every tour and airport transfer runs exclusively for your group with bilingual local guides and no shared bus delays.",
+    whySafe: "Direct local WhatsApp support",
     whySafeText:
-      "Our own vehicles, clear protocols and support from start to finish.",
+      "Message our team in Puerto Plata directly for pickup updates, custom itineraries, and flexible cash, PayPal, or card payment.",
     featuredTitle: "Featured tours",
-    featuredSubtitle: "Our travellers' favourites",
+    featuredSubtitle: "Most requested private excursions",
     allToursTitle: "All our excursions",
-    allToursSubtitle: "Every adventure we offer, including new arrivals",
+    allToursSubtitle: "Private tours and excursions across Puerto Plata",
     testimonialsTitle: "What our guests say",
     testimonialsSubtitle: "Real reviews from visitors around the world",
     galleryTitle: "Gallery",
-    gallerySubtitle: "A glimpse of the Perez Tours experience",
+    gallerySubtitle: "Photos and videos from our Puerto Plata routes",
     gallerySeeAll: "See more",
     ctaTitle: "Ready to explore Puerto Plata?",
     ctaSubtitle:
-      "Book your adventure or message us on WhatsApp and we'll build a custom package for you.",
+      "Book your adventure or message us on WhatsApp and we will build a custom package for you.",
     ctaButton: "Book now",
   },
 
@@ -193,7 +193,7 @@ export const en: typeof es = {
     countryPlaceholder: "United States",
     hotelLabel: "Hotel name",
     hotelPlaceholder: "Hotel where you're staying",
-    hotelHint: "Helps us organise the pickup.",
+    hotelHint: "Helps us organize the pickup.",
     airportLabel: "Arrival airport",
     airportPlaceholder: "POP, SDQ, PUJ…",
     cruisePortLabel: "Cruise terminal",
@@ -269,12 +269,12 @@ export const en: typeof es = {
       "PayPal will open in a window. Once you pay, your booking is confirmed and your details stay saved.",
     paypalProcessing: "Processing your payment…",
     paypalCancelHint:
-      "Closed PayPal without paying? You can try again — your details are still here.",
+      "Closed PayPal without paying? You can try again. Your details are still here.",
     paypalRedirectCancelled:
-      "You cancelled the PayPal payment, so no booking was created. Your details are still here: try again whenever you're ready.",
+      "You canceled the PayPal payment, so no booking was created. Your details are still here: try again whenever you are ready.",
     paypalRedirectFailed:
-      "We couldn't confirm your PayPal payment. Your details are still here: try again or choose another payment method.",
-    errorTitle: "We couldn't send your request",
+      "We could not confirm your PayPal payment. Your details are still here: try again or choose another payment method.",
+    errorTitle: "We could not send your request",
     errorHint: "Please review the highlighted fields and try again.",
     tourRequired: "Choose a tour to continue.",
     routeRequired: "Choose a transfer route to continue.",
@@ -283,10 +283,10 @@ export const en: typeof es = {
       nameRequired: "Please enter your name.",
       nameTooShort: "That name is too short.",
       emailRequired: "Please enter your email address.",
-      emailInvalid: "That email address doesn't look valid.",
+      emailInvalid: "That email address does not look valid.",
       phoneRequired: "Please enter your phone or WhatsApp number.",
       phoneInvalid: "Enter your WhatsApp with your country code (+1…).",
-      guestsRequired: "How many guests are travelling?",
+      guestsRequired: "How many guests are traveling?",
       guestsRange: "Minimum 2 guests on tours (1 on transfers), no maximum.",
       promoInvalid: "That code is not valid or has expired.",
       soldOut: "Not enough availability for that date and group.",
@@ -300,19 +300,19 @@ export const en: typeof es = {
   transfers: {
     title: "Airport transfers",
     subtitle:
-      "Comfortable private transfers from airports across the Dominican Republic to Puerto Plata and the surrounding resorts.",
+      "Private transfers from Dominican Republic airports (POP, STI, SDQ, PUJ, AZS) to Puerto Plata and north coast resorts.",
     tableHeaders: {
       airport: "Airport",
       destination: "Destinations",
-      small: "1–5 people",
-      large: "6+ people",
+      small: "1 to 5 guests",
+      large: "6+ guests",
     },
     footnote:
-      "Prices are per trip, one way or return. We accept groups of any size.",
+      "Prices are per trip, one way or round trip. We accept groups of any size.",
     ctaTitle: "Need a transfer?",
     ctaBody:
-      "Tell us your flight and resort and we'll quote you instantly. We can also bundle a transfer into your tour booking.",
-    ctaButton: "Request a quote",
+      "Tell us your flight and resort and we will confirm your pickup right away. We can also bundle a transfer into your tour booking.",
+    ctaButton: "Book transfer",
     emptyState: "No transfer routes are published yet.",
   },
 
@@ -325,21 +325,21 @@ export const en: typeof es = {
     localTitle: "Built on the North Coast",
     localImage: "A local experience",
     localText:
-      "Perez Tours & Transfers is a family-run local operator based in Puerto Plata. We run private excursions and door-to-door transfers using our own air-conditioned vans, licensed drivers, and bilingual local guides—never third-party brokers.\n\nWhether you are arriving on a cruise ship at Amber Cove or Taino Bay, flying into Puerto Plata (POP), Santiago (STI), or Punta Cana (PUJ), or staying at a resort in Playa Dorada, Cofresí, Sosúa, or Cabarete, you travel directly with our team from pickup to drop-off.",
+      "Perez Tours & Transfers is a family owned local operator based in Puerto Plata. We run private excursions and direct pickups using our own air conditioned vans, licensed drivers, and bilingual local guides, never third party brokers.\n\nWhether you are arriving on a cruise ship at Amber Cove or Taino Bay, flying into Puerto Plata (POP), Santiago (STI), or Punta Cana (PUJ), or staying at a resort in Playa Dorada, Cofresí, Sosúa, or Cabarete, you travel directly with our team from pickup to drop off.",
     qualityTitle: "Private pace, punctual pickup",
     qualityImage: "Quality service",
     qualityText:
-      "Every tour and airport transfer is scheduled around your ship's docking window, your flight arrival, or your hotel schedule. We monitor flight and port times in real time, confirm exact meeting instructions before you travel, and keep groups private so you set the pace at every stop.\n\nFrom walking San Felipe Fortress and climbing the Damajagua Waterfalls to spending a day at Cayo Arena, our goal is straightforward: safe transport, honest pricing, and personalized service from pickup to return.",
+      "Every tour and airport transfer is scheduled around your ship docking window, your flight arrival, or your hotel schedule. We monitor flight and port times in real time, confirm exact meeting instructions before you travel, and keep groups private so you set the pace at every stop.\n\nFrom walking San Felipe Fortress and climbing the Damajagua Waterfalls to spending a day at Cayo Arena, our goal is straightforward: safe transport, honest pricing, and personalized service from pickup to return.",
     statsTitle: "By the numbers",
     teamTitle: "Why travel with us",
     teamIntro:
-      "We are based in Puerto Plata and drive these routes every day—handling port pickups at Amber Cove and Taino Bay, resort transfers, and private island excursions directly.",
+      "We are based in Puerto Plata and drive these routes every day, handling port pickups at Amber Cove and Taino Bay, resort transfers, and private island excursions directly.",
   },
 
   contact: {
     title: "Get in touch",
     subtitle:
-      "Got a question or want a custom package? Write to us and we'll reply straight away.",
+      "Got a question or want a custom package? Write to us and we will reply right away.",
     addressTitle: "Address",
     phoneTitle: "Phone",
     whatsappTitle: "WhatsApp",
@@ -356,14 +356,14 @@ export const en: typeof es = {
     submit: "Send message",
     submitting: "Sending…",
     successTitle: "Message sent!",
-    successBody: "Thanks for getting in touch. We'll reply very soon.",
-    errorTitle: "We couldn't send your message",
+    successBody: "Thanks for getting in touch. We will reply very soon.",
+    errorTitle: "We could not send your message",
     errorHint: "Please review the fields and try again.",
     whatsappCta: "You can also message us on WhatsApp",
     validation: {
       nameRequired: "Please enter your name.",
       emailRequired: "Please enter your email address.",
-      emailInvalid: "That email address doesn't look valid.",
+      emailInvalid: "That email address does not look valid.",
       messageRequired: "Please write a message.",
       messageTooShort: "Your message is too short.",
       messageTooLong: "Your message is too long.",
@@ -378,7 +378,7 @@ export const en: typeof es = {
     privacy: "Privacy",
     terms: "Terms",
     payments: "Payment methods",
-    builtWith: "Made with love in Puerto Plata",
+    builtWith: "Operated locally in Puerto Plata",
   },
 
   whatsapp: {
