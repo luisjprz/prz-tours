@@ -111,7 +111,9 @@ export default async function BlogPage({ params, searchParams }: Props) {
               const catKey = a.category && a.category in CATEGORIES ? a.category : "guides";
               const catLabel = es ? CATEGORIES[catKey].es : CATEGORIES[catKey].en;
               const minutes = a.reading_minutes ?? 5;
-              const summary = a.translation.tldr?.trim() || a.translation.excerpt;
+              const summary = (a.translation.tldr?.trim() || a.translation.excerpt)
+                .replace(/^(?:TL;?DR|Resumen rápido)\s*:\s*/i, "")
+                .trim();
               const featured = activeCat === "all" && idx === 0 && visible.length >= 4;
               return (
                 <Link
@@ -122,15 +124,16 @@ export default async function BlogPage({ params, searchParams }: Props) {
                   }`}
                 >
                   {a.cover_url ? (
-                    <span className={`relative block overflow-hidden bg-sand-100 ${featured ? "aspect-[16/9] md:aspect-auto md:min-h-[260px]" : "aspect-[16/9]"}`}>
+                    <span className={`relative block overflow-hidden bg-sand-100 ${featured ? "aspect-[16/9] md:aspect-auto md:min-h-[260px]" : "aspect-[16/10]"}`}>
                       <Image
                         src={a.cover_url}
                         alt={a.translation.title}
                         fill
-                        priority={featured}
+                        priority={idx < 4}
                         sizes={featured ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
                         className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transform-none"
-                        loading={featured ? "eager" : "lazy"}
+                        loading="eager"
+                        decoding="sync"
                       />
                     </span>
                   ) : (

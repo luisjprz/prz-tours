@@ -49,6 +49,8 @@ type Props = {
   returnPath: string;
   /** Aviso de vuelta de PayPal por redirección (sin JS): cancelación o fallo. */
   redirectError?: string;
+  /** Modo compacto para barra lateral estrecha en páginas de detalle de tour. */
+  compact?: boolean;
 };
 
 function resolveError(
@@ -170,6 +172,7 @@ export function BookingForm({
   isAuthenticated,
   returnPath,
   redirectError,
+  compact = false,
 }: Props) {
   const action = useMemo(
     () => bookTour.bind(null, locale),
@@ -618,7 +621,7 @@ export function BookingForm({
           <FieldError message={errors.customerName && resolveError(t, errors.customerName)} />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className={compact ? "grid grid-cols-1 gap-4" : "grid gap-4 md:grid-cols-2"}>
           <div>
             <label htmlFor="customerEmail" className="mb-1.5 block text-sm font-bold text-ink-900">
               {t.emailLabel}
@@ -667,7 +670,7 @@ export function BookingForm({
               : "Optional pickup details, promo code & notes"}
           </summary>
           <div className="mt-4 grid gap-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={compact ? "grid grid-cols-1 gap-4" : "grid gap-4 md:grid-cols-2"}>
               <div>
                 <label htmlFor="hotel" className="mb-1.5 block text-sm font-bold text-ink-900">
                   {t.hotelLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>

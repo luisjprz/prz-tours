@@ -1,51 +1,89 @@
 /**
- * "Por qué elegirnos": tres tarjetas (confiables / divertidos / seguros).
+ * "Por qué reservar directo con nosotros": banda editorial oscura de alto contraste.
  */
-import type { Dictionary } from "@/lib/i18n";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ArrowRight, CarFront, MessageCircle, ShieldCheck } from "lucide-react";
 
-export function WhyUs({ dict }: { dict: Dictionary }) {
+import type { Dictionary } from "@/lib/i18n";
+import { DEFAULT_WHATSAPP } from "@/lib/site";
+import type { Locale } from "@/types";
+
+type Props = {
+  locale: Locale;
+  dict: Dictionary;
+};
+
+export function WhyUs({ locale, dict }: Props) {
+  const es = locale === "es";
+  const whatsappHref = `https://wa.me/${DEFAULT_WHATSAPP}`;
+
   const items = [
     {
       title: dict.home.whyTrustworthy,
       text: dict.home.whyTrustworthyText,
-      icon: (
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" />
-      ),
+      Icon: ShieldCheck,
     },
     {
       title: dict.home.whyFun,
       text: dict.home.whyFunText,
-      icon: (
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21c-4 0-7-3-7-7 0-5 4-6 5-9 2 1 2 3 2 4 3-1 7 1 7 5 0 4-3 7-7 7z" />
-      ),
+      Icon: CarFront,
     },
     {
       title: dict.home.whySafe,
       text: dict.home.whySafeText,
-      icon: (
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
-      ),
+      Icon: MessageCircle,
+      action: {
+        label: es ? "Escríbenos por WhatsApp" : "Message us on WhatsApp",
+        href: whatsappHref,
+      },
     },
   ];
 
   return (
-    <section className="bg-sand-50 py-16 sm:py-20">
-      <div className="container-site">
-        <SectionHeading title={dict.home.whyUsTitle} subtitle={dict.home.whyUsSubtitle} />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {items.map((item) => (
+    <section
+      className="relative overflow-hidden bg-[#0B2538] text-white"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 70% 55% at 20% 0%, rgba(15, 118, 110, 0.14) 0%, transparent 65%), radial-gradient(ellipse 65% 55% at 85% 100%, rgba(15, 118, 110, 0.14) 0%, transparent 65%)",
+      }}
+    >
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <header className="max-w-2xl text-left">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            {dict.home.whyUsTitle}
+          </h2>
+          <p className="mt-2.5 text-base leading-relaxed text-teal-200/85 sm:text-lg">
+            {dict.home.whyUsSubtitle}
+          </p>
+        </header>
+
+        <div className="mt-12 grid grid-cols-1 divide-y divide-white/15 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {items.map(({ title, text, Icon, action }) => (
             <div
-              key={item.title}
-              className="rounded-xl border border-sand-200 bg-white p-7 shadow-xs transition-colors hover:border-ocean-300"
+              key={title}
+              className="py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 first:md:pl-0 last:md:pr-0"
             >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-ocean-50 text-ocean-700 ring-1 ring-ocean-100">
-                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {item.icon}
-                </svg>
-              </span>
-              <h3 className="mt-5 font-display text-xl font-bold text-ink-900">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-600">{item.text}</p>
+              <Icon
+                className="h-6 w-6 text-teal-400"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <h3 className="mt-4 font-display text-lg font-semibold text-white">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                {text}
+              </p>
+              {action && (
+                <a
+                  href={action.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 transition hover:text-teal-200"
+                >
+                  <span>{action.label}</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
             </div>
           ))}
         </div>

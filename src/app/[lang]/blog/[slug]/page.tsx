@@ -195,7 +195,7 @@ export default async function ArticlePage({ params }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: es ? "Inicio" : "Home", item: `${BASE}/${locale}` },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE}/${locale}/blog` },
+      { "@type": "ListItem", position: 2, name: es ? "Guías" : "Guides", item: `${BASE}/${locale}/blog` },
       { "@type": "ListItem", position: 3, name: article.translation.title, item: canonicalUrl },
     ],
   };
@@ -227,7 +227,7 @@ export default async function ArticlePage({ params }: Props) {
             </Link>
             <span aria-hidden="true"> · </span>
             <Link href={`/${locale}/blog`} className="hover:text-ocean-700 hover:underline">
-              Blog
+              {es ? "Guías" : "Guides"}
             </Link>
             <span aria-hidden="true"> · </span>
             <span aria-current="page" className="font-semibold text-ink-900">

@@ -231,6 +231,7 @@ export default async function TourDetailPage({ params }: Props) {
                   defaults={defaults}
                   isAuthenticated={session !== null}
                   returnPath={`/${locale}/tours/${slug}`}
+                  compact
                 />
               </div>
             </aside>
