@@ -319,21 +319,21 @@ export const en: typeof es = {
   about: {
     title: "About Perez Tours",
     subtitle:
-      "A local company with our own vehicles and guides who know every road.",
+      "A local Puerto Plata operator with our own vehicles and bilingual guides who know every road.",
     missionTitle: "Our mission",
     missionImage: "Our mission",
-    localTitle: "A local experience",
+    localTitle: "Built on the North Coast",
     localImage: "A local experience",
     localText:
-      "Discover the Dominican Republic through the eyes of the people who live here. At Perez Tours we offer authentic adventures that connect travellers with real people, traditions and hidden gems.",
-    qualityTitle: "Quality service",
+      "Perez Tours & Transfers is a family-run local operator based in Puerto Plata. We run private excursions and door-to-door transfers using our own air-conditioned vans, licensed drivers, and bilingual local guides—never third-party brokers.\n\nWhether you are arriving on a cruise ship at Amber Cove or Taino Bay, flying into Puerto Plata (POP), Santiago (STI), or Punta Cana (PUJ), or staying at a resort in Playa Dorada, Cofresí, Sosúa, or Cabarete, you travel directly with our team from pickup to drop-off.",
+    qualityTitle: "Private pace, punctual pickup",
     qualityImage: "Quality service",
     qualityText:
-      "We pride ourselves on excellent service from start to finish. Our friendly, professional team makes sure every guest enjoys comfort, safety and personalised attention.",
+      "Every tour and airport transfer is scheduled around your ship's docking window, your flight arrival, or your hotel schedule. We monitor flight and port times in real time, confirm exact meeting instructions before you travel, and keep groups private so you set the pace at every stop.\n\nFrom walking San Felipe Fortress and climbing the Damajagua Waterfalls to spending a day at Cayo Arena, our goal is straightforward: safe transport, honest pricing, and personalized service from pickup to return.",
     statsTitle: "By the numbers",
-    teamTitle: "Why us",
+    teamTitle: "Why travel with us",
     teamIntro:
-      "We're a family-run company based in Puerto Plata. We know every route because we drive them every day.",
+      "We are based in Puerto Plata and drive these routes every day—handling port pickups at Amber Cove and Taino Bay, resort transfers, and private island excursions directly.",
   },
 
   contact: {

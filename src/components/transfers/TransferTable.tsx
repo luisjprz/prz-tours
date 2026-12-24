@@ -64,7 +64,7 @@ export function TransferTable({ locale, dict, routes }: Props) {
             <div className="md:text-right">
               <Link
                 href={`/${locale}/book?type=transfer&route=${route.id}`}
-                className="inline-flex h-10 items-center rounded-full bg-ocean-600 px-5 text-sm font-bold text-white transition hover:bg-ocean-700"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-ocean-600 px-5 text-sm font-bold text-white transition hover:bg-ocean-700"
               >
                 {t.ctaButton}
               </Link>

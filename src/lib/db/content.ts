@@ -20,6 +20,14 @@ import type {
 
 // ───────────────────────────── Traslados ─────────────────────────────
 
+const AIRPORT_EN: Record<string, string> = {
+  "Aeropuerto Internacional Gregorio Luperón": "Gregorio Luperón International Airport",
+  "Aeropuerto Internacional del Cibao": "Cibao International Airport",
+  "Aeropuerto Internacional Las Américas": "Las Américas International Airport",
+  "Aeropuerto Internacional de Punta Cana": "Punta Cana International Airport",
+  "Aeropuerto Internacional El Catey": "El Catey International Airport",
+};
+
 export async function listPublishedTransferRoutes(locale: Locale): Promise<TransferRoute[]> {
   const routes = await query<TransferRoute & { approved_price_note_en: string | null }>(
     `SELECT id, origin_key, origin_label, origin_airport, destination,
@@ -28,10 +36,18 @@ export async function listPublishedTransferRoutes(locale: Locale): Promise<Trans
      WHERE is_published = 1
      ORDER BY sort_order ASC, id ASC`,
   );
-  return routes.map(({ approved_price_note_en, ...route }) => ({
-    ...route,
-    price_note: locale === "en" ? approved_price_note_en ?? route.price_note : route.price_note,
-  }));
+  return routes.map(({ approved_price_note_en, ...route }) => {
+    if (locale !== "en") return route;
+    const rawNote = approved_price_note_en ?? route.price_note;
+    const priceNote = rawNote
+      ? rawNote.replace(/^Rango\s+/i, "Range ").replace(/\bpax\b/gi, "guests")
+      : null;
+    return {
+      ...route,
+      origin_airport: route.origin_airport ? (AIRPORT_EN[route.origin_airport] ?? route.origin_airport) : null,
+      price_note: priceNote,
+    };
+  });
 }
 
 // ───────────────────────────── Testimonios ─────────────────────────────

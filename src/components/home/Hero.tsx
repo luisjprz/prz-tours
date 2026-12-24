@@ -17,37 +17,31 @@ type Props = {
 export function Hero({ locale, dict, stats }: Props) {
   const base = `/${locale}`;
 
-  const heroSlides = [
-    { src: "/img/hero/hero-1.jpg", alt: "Cayo Arena, Paradise Island", caption: "Paradise Island (Cayo Arena) — Aguas cristalinas y arena blanca" },
-    { src: "/img/hero/hero-2.jpg", alt: "Cascadas de Damajagua", caption: "Cascadas de Damajagua — Aventura y naturaleza" },
-    { src: "/img/hero/hero-3.jpg", alt: "Aventura en ATV", caption: "Aventura en ATV — Diversión extrema por la montaña" },
-    { src: "/img/hero/hero-4.jpg", alt: "City Tour Puerto Plata", caption: "City Tour Puerto Plata — Historia y cultura" },
-    { src: "/img/hero/hero-5.jpg", alt: "Monkey Jungle", caption: "Monkey Jungle — Encuentro con monos ardilla" },
-  ];
+  const es = locale === "es";
+
+  const heroSlides = es
+    ? [
+        { src: "/img/hero/hero-1.jpg", alt: "Cayo Arena, Paradise Island", caption: "Paradise Island (Cayo Arena) — Aguas cristalinas y arena blanca" },
+        { src: "/img/hero/hero-2.jpg", alt: "Cascadas de Damajagua", caption: "Cascadas de Damajagua — Aventura y naturaleza" },
+        { src: "/img/hero/hero-3.jpg", alt: "Aventura en ATV", caption: "Aventura en ATV — Diversión por la montaña" },
+        { src: "/img/hero/hero-4.jpg", alt: "City Tour Puerto Plata", caption: "City Tour Puerto Plata — Historia y cultura" },
+        { src: "/img/hero/hero-5.jpg", alt: "Monkey Jungle", caption: "Monkey Jungle — Encuentro con monos ardilla" },
+      ]
+    : [
+        { src: "/img/hero/hero-1.jpg", alt: "Cayo Arena, Paradise Island", caption: "Paradise Island (Cayo Arena) — Crystal-clear water and white sand" },
+        { src: "/img/hero/hero-2.jpg", alt: "Damajagua Waterfalls", caption: "Damajagua Waterfalls — Adventure and nature" },
+        { src: "/img/hero/hero-3.jpg", alt: "ATV Adventure", caption: "ATV Adventure — Mountain trails and countryside" },
+        { src: "/img/hero/hero-4.jpg", alt: "Puerto Plata City Tour", caption: "Puerto Plata City Tour — History and culture" },
+        { src: "/img/hero/hero-5.jpg", alt: "Monkey Jungle", caption: "Monkey Jungle — Squirrel monkey sanctuary" },
+      ];
 
   return (
     <section className="relative overflow-hidden bg-ocean-950 text-white">
       <HeroCarousel slides={heroSlides} intervalMs={6000} />
 
-      {/* En móvil el alto útil real es pequeño (barra de direcciones + barra
-          de navegación): ~660-730px. Con el hero completo el titular se
-          comía la pantalla, el botón «Explorar tours» quedaba fuera de vista y
-          el botón flotante de WhatsApp se montaba encima del texto. Por eso
-          aquí se compacta con `max-height` y no solo con `sm:`.
-
-          El botón de WhatsApp ocupa la esquina inferior derecha (~120px con los
-          dos botones apilados), así que en pantallas bajas además escondemos
-          las estadísticas (lo menos importante) para que el titular, los CTA y
-          el texto no queden debajo del flotante.
-
-          A 320px de ancho los dos CTA se apilan en dos filas y el segundo
-          ("Traslados") quedaba justo bajo el botón de WhatsApp; en pantallas
-          tan estrechas se oculta (Traslados sigue en el menú y en su propia
-          página). Ojo: `max-[380px]` en Tailwind es de ANCHO; para altura hay
-          que escribir la media query entera: `[@media(max-height:700px)]:`. */}
-      <div className="container-site relative flex min-h-[480px] flex-col items-center justify-center gap-y-5 py-10 text-center sm:min-h-[600px] sm:gap-y-6 sm:py-16 [@media(max-height:760px)]:min-h-0 [@media(max-height:760px)]:gap-y-3 [@media(max-height:760px)]:pt-4 [@media(max-height:760px)]:pb-32">
+      <div className="container-site relative flex min-h-[440px] flex-col items-center justify-center gap-y-4 py-8 text-center sm:min-h-[520px] sm:gap-y-5 sm:py-10 lg:py-12 [@media(max-height:760px)]:min-h-0 [@media(max-height:760px)]:gap-y-3 [@media(max-height:760px)]:pt-4 [@media(max-height:760px)]:pb-32">
         <div
-          className="mx-auto w-fit rounded-3xl bg-white/95 px-8 py-6 shadow-2xl backdrop-blur will-change-transform md:px-10 md:py-8"
+          className="mx-auto w-fit rounded-3xl bg-white/95 px-5 py-3 shadow-2xl backdrop-blur will-change-transform md:px-7 md:py-4"
           id="hero-logo"
         >
           <Image
@@ -55,17 +49,17 @@ export function Hero({ locale, dict, stats }: Props) {
             alt={dict.meta.siteName}
             width={440}
             height={480}
-            className="h-20 w-auto object-contain sm:h-48 md:h-64 [@media(max-height:760px)]:h-20"
+            className="h-20 w-auto object-contain sm:h-28 md:h-32 [@media(max-height:760px)]:h-20"
             priority
           />
         </div>
         <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] backdrop-blur">
           {dict.hero.badge}
         </p>
-        <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl [@media(max-height:760px)]:text-[1.75rem]">
+        <h1 className="max-w-3xl font-display text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl [@media(max-height:760px)]:text-[1.75rem]">
           {dict.hero.title}
         </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg [@media(max-height:760px)]:text-sm">
+        <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg [@media(max-height:760px)]:text-sm">
           {dict.hero.subtitle}
         </p>
 

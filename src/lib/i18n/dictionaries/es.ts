@@ -312,21 +312,21 @@ export const es = {
 
   about: {
     title: "Sobre Perez Tours",
-    subtitle: "Una empresa local, equipos propios y guías que conocen cada camino.",
+    subtitle: "Operador local en Puerto Plata con vehículos propios y guías bilingües que conocen cada ruta.",
     missionTitle: "Nuestra misión",
     missionImage: "Nuestra misión",
-    localTitle: "Experiencia local",
+    localTitle: "Operación directa en la costa norte",
     localImage: "Experiencia local",
     localText:
-      "Descubre República Dominicana a través de los ojos de su gente. En Perez Tours ofrecemos aventuras auténticas que conectan a los viajeros con personas, tradiciones y rincones únicos.",
-    qualityTitle: "Servicio de calidad",
+      "Perez Tours & Transfers es una empresa familiar con sede en Puerto Plata. Realizamos excursiones privadas y traslados puerta a puerta con nuestras propias vans con aire acondicionado, choferes con licencia y guías locales bilingües, sin intermediarios.\n\nSi llegas en crucero a Amber Cove o Taino Bay, aterrizas en los aeropuertos de Puerto Plata (POP), Santiago (STI) o Punta Cana (PUJ), o te hospedas en Playa Dorada, Cofresí, Sosúa o Cabarete, viajas directamente con nuestro equipo de principio a fin.",
+    qualityTitle: "Ritmo privado y puntualidad",
     qualityImage: "Servicio de calidad",
     qualityText:
-      "Nos enorgullecemos de ofrecer un excelente servicio de principio a fin. Nuestro equipo es amable y profesional, y se asegura de que cada huésped disfrute de comodidad, seguridad y atención personalizada.",
+      "Cada excursión y traslado se coordina según el horario de tu crucero, la llegada de tu vuelo o la agenda de tu hotel. Monitoreamos vuelos y atraques en tiempo real, enviamos instrucciones claras de encuentro antes de tu viaje y mantenemos los grupos privados para que tú marques el ritmo.\n\nDesde recorrer la Fortaleza San Felipe y las Cascadas de Damajagua hasta pasar el día en Cayo Arena, nuestra prioridad es ofrecer transporte seguro, precios claros y atención personalizada.",
     statsTitle: "En números",
     teamTitle: "Por qué nosotros",
     teamIntro:
-      "Somos una empresa familiar con sede en Puerto Plata. Conocemos cada ruta porque las recorremos todos los días.",
+      "Somos de Puerto Plata y recorremos estas rutas todos los días: recogidas en Amber Cove y Taino Bay, traslados a hoteles y excursiones privadas.",
   },
 
   contact: {

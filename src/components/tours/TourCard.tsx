@@ -94,8 +94,8 @@ export function TourCard({ tour, locale, dict, categories, priority = false }: P
             {icon}
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-ocean-950/80 px-3 py-1 text-xs font-bold text-white backdrop-blur">
-          {icon} {label}
+        <span className="absolute left-3 top-3 rounded-full bg-ocean-950/85 px-3 py-1 text-xs font-bold text-white backdrop-blur">
+          {label}
         </span>
       </Link>
 
@@ -109,7 +109,7 @@ export function TourCard({ tour, locale, dict, categories, priority = false }: P
           {tour.translation.summary}
         </p>
 
-        <div className="mt-3 flex items-center gap-4 text-xs font-semibold text-ink-500">
+        <div className="mb-4 mt-3 flex items-center gap-4 text-xs font-semibold text-ink-500">
           <span className="inline-flex items-center gap-1">
             <svg viewBox="0 0 24 24" className="h-4 w-4 text-ocean-600" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
@@ -128,7 +128,7 @@ export function TourCard({ tour, locale, dict, categories, priority = false }: P
           )}
         </div>
 
-        <div className="mt-4 flex items-end justify-between gap-3 border-t border-sand-100 pt-4">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-sand-100 pt-4">
           <p className="text-sm text-ink-500">
             {dict.common.from}
             <span className="block font-display text-2xl font-extrabold text-ink-900">
