@@ -66,6 +66,8 @@ export function SiteFooter({ locale, dict, settings, popularTours }: Props) {
             {[
               { href: `${base}/tours`, label: dict.nav.tours },
               { href: `${base}/transfers`, label: dict.nav.transfers },
+              { href: `${base}/blog`, label: dict.nav.guides },
+              { href: `${base}/gallery`, label: dict.nav.gallery },
               { href: `${base}/book?type=custom`, label: dict.booking.customTitle },
               { href: `${base}/track`, label: dict.nav.trackBooking },
               { href: `${base}/about`, label: dict.nav.about },

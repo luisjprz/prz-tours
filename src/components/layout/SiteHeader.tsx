@@ -20,6 +20,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth/dal";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/types";
+import { DesktopLangSwitch } from "./DesktopLangSwitch";
 import { HeaderMiniLogo } from "./HeaderMiniLogo";
 import { MobileMenu } from "./MobileMenu";
 import { NotificationsBell } from "./NotificationsBell";
@@ -58,6 +59,7 @@ async function SiteHeaderInner({ locale, dict }: Props) {
   const base = `/${locale}`;
   const navLinks = [
     { href: `${base}/gallery`, label: dict.nav.gallery },
+    { href: `${base}/blog`, label: dict.nav.guides },
     { href: `${base}/about`, label: dict.nav.about },
     { href: `${base}/contact`, label: dict.nav.contact },
   ];
@@ -80,14 +82,16 @@ async function SiteHeaderInner({ locale, dict }: Props) {
   return (
     <header className="sticky top-0 z-40 border-b border-sand-200/70 bg-white/95 backdrop-blur">
       <div className="container-site grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:grid-cols-[1fr_auto_1fr] lg:h-20 lg:gap-x-10 lg:py-0">
-        {/* Izquierda (escritorio): burger (menú con idioma) + navegación */}
+        {/* Izquierda: burger solo en móvil (<lg) + navegación en escritorio */}
         <div className="flex min-w-0 items-center gap-2">
-          <MobileMenu
-            locale={locale}
-            dict={dict.nav}
-            links={menuLinks}
-            bookHref={`${base}/book`}
-          />
+          <div className="lg:hidden">
+            <MobileMenu
+              locale={locale}
+              dict={dict.nav}
+              links={menuLinks}
+              bookHref={`${base}/book`}
+            />
+          </div>
           <nav className="hidden items-center gap-1 lg:flex" aria-label={dict.nav.menu}>
             <Link
               href={base}
@@ -107,7 +111,7 @@ async function SiteHeaderInner({ locale, dict }: Props) {
           </nav>
         </div>
 
-        {/* Centro: logo + Tours | Traslados (en móvil reparten el ancho; en escritorio quedan pegados y centrados) */}
+        {/* Centro: logo + Tours | Traslados */}
         <div className="flex min-w-0 items-center justify-between gap-1 lg:justify-center lg:gap-3">
           <HeaderMiniLogo href={base} siteName={dict.meta.siteName} />
           <Link
@@ -128,8 +132,9 @@ async function SiteHeaderInner({ locale, dict }: Props) {
           </Link>
         </div>
 
-        {/* Derecha: campana · Reservar · Cuenta (el idioma está en el menú) */}
+        {/* Derecha: idioma (lg+) · campana · Reservar · Cuenta */}
         <div className="flex items-center justify-end gap-1.5">
+          <DesktopLangSwitch locale={locale} ariaLabel={dict.nav.switchLanguage} />
           <NotificationsBell labels={dict.notify} accountHref={`${base}/account`} />
           <Link
             href={`${base}/book`}

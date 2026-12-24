@@ -33,7 +33,7 @@ export function Gallery({ dict, locale, images, total }: Props) {
                 alt={img.alt || img.caption || (locale === "es" ? "Excursión privada en Puerto Plata" : "Private excursion in Puerto Plata")}
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
+                className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transform-none"
                 loading="lazy"
               />
               {img.caption && (
