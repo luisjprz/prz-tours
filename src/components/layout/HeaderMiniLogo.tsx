@@ -70,9 +70,10 @@ export function HeaderMiniLogo({ href, siteName }: Props) {
       <Image
         src="/img/logo.png"
         alt=""
-        width={160}
-        height={175}
-        className="h-12 w-auto object-contain md:h-14"
+        width={44}
+        height={48}
+        loading="eager"
+        className="h-12 w-11 object-contain md:h-14 md:w-[51px]"
       />
     </Link>
   );

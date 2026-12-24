@@ -21,7 +21,12 @@ import {
 import { getSetting } from "@/lib/db/content";
 import { listPublishedTours } from "@/lib/db/tours";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { DEFAULT_PHONE_DISPLAY } from "@/lib/site";
+import {
+  DEFAULT_FACEBOOK_URL,
+  DEFAULT_PHONE_DISPLAY,
+  DEFAULT_TIKTOK_URL,
+  VERIFIED_REVIEW_PROFILES,
+} from "@/lib/site";
 import type { Locale } from "@/types";
 
 type Props = {
@@ -91,6 +96,12 @@ export default async function HomePage({ params }: Props) {
     email: "asistencia@perez-tours.com",
     url: "https://www.perez-tours.com",
     priceRange: "$40 - $125",
+    sameAs: [
+      DEFAULT_FACEBOOK_URL,
+      DEFAULT_TIKTOK_URL,
+      VERIFIED_REVIEW_PROFILES.viator,
+      VERIFIED_REVIEW_PROFILES.tripadvisor,
+    ],
   };
 
   return (

@@ -55,18 +55,50 @@ export function TourReviews({
 
       {reviews.length > 0 && (
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {reviews.map((t) => (
-            <figure key={t.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white p-6 shadow-sm">
-              <Stars rating={t.rating} />
-              <blockquote className="mt-3 flex-1 break-words text-sm leading-relaxed text-ink-700">
-                “{locale === "es" ? t.text_es || t.text_en : t.text_en || t.text_es}”
-              </blockquote>
-              <figcaption className="mt-4 border-t border-sand-100 pt-3">
-                <p className="font-display text-sm font-bold text-ink-900">{t.author_name}</p>
-                {t.author_origin && <p className="text-xs text-ink-500">{t.author_origin}</p>}
-              </figcaption>
-            </figure>
-          ))}
+          {reviews.map((t) => {
+            const platform = (t.source_platform ?? "direct").toLowerCase();
+            const badgeLabel =
+              platform === "viator"
+                ? locale === "es" ? "Verificado en Viator" : "Viator Verified"
+                : platform === "tripadvisor"
+                  ? locale === "es" ? "Verificado en TripAdvisor" : "TripAdvisor Verified"
+                  : platform === "google"
+                    ? locale === "es" ? "Verificado en Google" : "Google Verified"
+                    : locale === "es" ? "Cliente verificado" : "Verified Guest";
+            return (
+              <figure key={t.id} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-sand-200 bg-white p-6 shadow-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <Stars rating={t.rating} />
+                  <span className="inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                    {badgeLabel}
+                  </span>
+                </div>
+                <blockquote className="mt-3 flex-1 break-words text-sm leading-relaxed text-ink-700">
+                  “{locale === "es" ? t.text_es || t.text_en : t.text_en || t.text_es}”
+                </blockquote>
+                <figcaption className="mt-4 flex items-end justify-between gap-2 border-t border-sand-100 pt-3">
+                  <div>
+                    <p className="font-display text-sm font-bold text-ink-900">{t.author_name}</p>
+                    {(t.author_origin || t.visited_date) && (
+                      <p className="text-xs text-ink-500">
+                        {[t.author_origin, t.visited_date].filter(Boolean).join(" · ")}
+                      </p>
+                    )}
+                  </div>
+                  {t.external_url && (
+                    <a
+                      href={t.external_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-ocean-700 hover:underline"
+                    >
+                      {locale === "es" ? "Verificar" : "Verify"}
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       )}
 

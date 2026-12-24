@@ -14,8 +14,24 @@ import {
   rpConfig,
 } from "@/lib/auth/webauthn";
 import { queryOne } from "@/lib/db/client";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 
 export async function POST(request: NextRequest) {
+  const ip =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
+  const rl = checkRateLimit(`webauthn-login-options:${ip}`, {
+    limit: 20,
+    windowMs: 60_000,
+  });
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "rate-limited" },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } },
+    );
+  }
+
   let body: { email?: string };
   try {
     body = (await request.json()) as typeof body;

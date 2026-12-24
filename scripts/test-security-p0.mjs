@@ -143,3 +143,39 @@ test("SEC-03: rate limiting y Turnstile opcional no rompen tests locales", async
   const missingToken = await verifyTurnstileIfConfigured("turnstile-secret-real", "", "1.2.3.4");
   assert.equal(missingToken.ok, false);
 });
+
+test("PR-20: API hardening (WebAuthn rate limit, media key traversal/prefix, PayPal return orderID)", () => {
+  const webauthnSrc = readFileSync(
+    new URL("../src/app/api/webauthn/login/options/route.ts", import.meta.url),
+    "utf8",
+  );
+  assert.match(webauthnSrc, /checkRateLimit\(/);
+  assert.match(webauthnSrc, /status:\s*429/);
+
+  const paypalReturnSrc = readFileSync(
+    new URL("../src/app/api/paypal/return/route.ts", import.meta.url),
+    "utf8",
+  );
+  assert.match(paypalReturnSrc, /isValidPayPalOrderId\(orderID\)/);
+
+  const mediaSrc = readFileSync(
+    new URL("../src/app/api/media/[...key]/route.ts", import.meta.url),
+    "utf8",
+  );
+  assert.match(mediaSrc, /ALLOWED_MEDIA_PREFIXES/);
+  assert.match(mediaSrc, /X-Content-Type-Options":\s*"nosniff"/);
+
+  const fnMatch = mediaSrc.match(
+    /const ALLOWED_MEDIA_PREFIXES = new Set\(([\s\S]*?)\);\s*\n\s*function sanitizeMediaObjectKey\(segments: string\[\]\): string \| null \{([\s\S]*?)\n\}/,
+  );
+  assert.ok(fnMatch, "sanitizeMediaObjectKey not found");
+  const buildSanitizer = new Function(
+    `const ALLOWED_MEDIA_PREFIXES = new Set(${fnMatch[1]}); return function sanitizeMediaObjectKey(segments) {${fnMatch[2]} };`,
+  );
+  const sanitize = buildSanitizer();
+  assert.equal(sanitize(["tours", "abc-123.jpg"]), "tours/abc-123.jpg");
+  assert.equal(sanitize(["secrets", "abc-123.jpg"]), null);
+  assert.equal(sanitize(["tours", "../secret.jpg"]), null);
+  assert.equal(sanitize(["tours", "sub", "abc.jpg"]), null);
+});
+

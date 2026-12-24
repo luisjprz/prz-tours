@@ -12,12 +12,34 @@ type Props = {
   params: Promise<{ key: string[] }>;
 };
 
+const ALLOWED_MEDIA_PREFIXES = new Set([
+  "tours",
+  "gallery",
+  "blog",
+  "avatars",
+  "uploads",
+  "hero",
+  "transfers",
+  "testimonials",
+]);
+
+function sanitizeMediaObjectKey(segments: string[]): string | null {
+  if (segments.length !== 2) return null;
+  if (segments.some((s) => !s || s === "." || s === ".." || s.includes("..") || s.includes("\\"))) {
+    return null;
+  }
+  if (!ALLOWED_MEDIA_PREFIXES.has(segments[0])) return null;
+  const objectKey = `${segments[0]}/${segments[1]}`;
+  if (!/^[a-z0-9-]+\/[A-Za-z0-9_-]+\.(jpg|png|webp)$/.test(objectKey)) {
+    return null;
+  }
+  return objectKey;
+}
+
 export async function GET(_request: NextRequest, { params }: Props) {
   const { key } = await params;
-  const objectKey = key.join("/");
-
-  // Solo claves con formato esperado (carpeta/uuid.ext).
-  if (!/^[a-z0-9-]+\/[A-Za-z0-9-]+\.(jpg|png|webp)$/.test(objectKey)) {
+  const objectKey = sanitizeMediaObjectKey(key);
+  if (!objectKey) {
     return new NextResponse("Not found", { status: 404 });
   }
 
@@ -32,6 +54,7 @@ export async function GET(_request: NextRequest, { params }: Props) {
       "Content-Type":
         object.httpMetadata?.contentType ?? "application/octet-stream",
       "Cache-Control": "public, max-age=31536000, immutable",
+      "X-Content-Type-Options": "nosniff",
     },
   });
 }

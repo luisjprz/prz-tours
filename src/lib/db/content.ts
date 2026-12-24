@@ -65,7 +65,8 @@ export async function listPublishedTestimonials(
   if (tourSlug) {
     return query<Testimonial>(
       `SELECT id, author_name, author_origin, rating, text_es, text_en,
-              tour_slug, avatar_url, is_published, sort_order, created_at
+              tour_slug, avatar_url, source_platform, external_url, visited_date, verified,
+              is_published, sort_order, created_at
        FROM testimonials
        WHERE is_published = 1 AND tour_slug = ?
          AND trim(CASE WHEN ? = 'en' THEN text_en ELSE text_es END) <> ''
@@ -78,7 +79,8 @@ export async function listPublishedTestimonials(
   }
   return query<Testimonial>(
     `SELECT id, author_name, author_origin, rating, text_es, text_en,
-            tour_slug, avatar_url, is_published, sort_order, created_at
+            tour_slug, avatar_url, source_platform, external_url, visited_date, verified,
+            is_published, sort_order, created_at
      FROM testimonials
      WHERE is_published = 1 AND trim(CASE WHEN ? = 'en' THEN text_en ELSE text_es END) <> ''
      ORDER BY sort_order ASC, id ASC

@@ -19,6 +19,14 @@ export const DEFAULT_EMAIL = "asistencia@perez-tours.com";
 export const DEFAULT_FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61556984834291";
 export const DEFAULT_TIKTOK_URL = "https://www.tiktok.com/@pereztoursandtransfer";
 
+/** Perfiles externos verificados de reseñas (Viator, TripAdvisor, Google). */
+export const VERIFIED_REVIEW_PROFILES = {
+  viator: "https://www.viator.com/tours/Puerto-Plata/Private-City-Tour-Puerto-Plata/d795-5629330P3",
+  tripadvisor:
+    "https://www.tripadvisor.com/Attraction_Review-g147290-d34080113-Reviews-Perez_Tours_and_Transfer-Puerto_Plata_Puerto_Plata_Province_Dominican_Republic.html",
+  google: "https://share.google/YRgziP7kHZ8Yu1iYA",
+} as const;
+
 /** Elimina query params de rastreo (ej. `?_r=1&_t=...`) de URLs de TikTok. */
 export function sanitizeTikTokUrl(raw: string): string {
   const trimmed = raw.trim();
