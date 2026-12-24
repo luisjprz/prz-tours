@@ -13,20 +13,54 @@ import "server-only";
 
 import type { Locale } from "@/types";
 import { capturePayPalOrder, getPayPalConfig } from "./paypal";
+import { extractPayPalCaptureDetails, matchesExpectedPayment } from "./paypal-validation";
 import { consumePendingBooking } from "@/lib/db/pending-booking";
 
 export type CaptureResult =
   | { ok: true; reference: string }
   | { ok: false; error: string };
 
+export interface FinishPendingOptions {
+  expectedUserId?: number;
+  capturedAmount?: number | null;
+  capturedCurrency?: string | null;
+}
+
 /**
  * Tras una captura COMPLETADA, consume la reserva pendiente y crea la reserva
  * real (marcada como pagada) con sus correos. Devuelve la referencia.
  */
-export async function finishPendingBooking(orderId: string): Promise<CaptureResult> {
+export async function finishPendingBooking(
+  orderId: string,
+  opts: FinishPendingOptions = {},
+): Promise<CaptureResult> {
   const { createBooking } = await import("@/lib/db/bookings");
   const pending = await consumePendingBooking(orderId);
   if (!pending) return { ok: false, error: "pending-not-found" };
+
+  if (opts.expectedUserId !== undefined && pending.userId !== opts.expectedUserId) {
+    return { ok: false, error: "forbidden" };
+  }
+
+  if (
+    opts.capturedAmount !== undefined &&
+    opts.capturedCurrency !== undefined &&
+    !matchesExpectedPayment({
+      actualAmount: opts.capturedAmount,
+      actualCurrency: opts.capturedCurrency,
+      expectedAmount: pending.amount,
+      expectedCurrency: pending.currency,
+    })
+  ) {
+    console.error("[paypal-capture] monto/moneda no coinciden:", {
+      orderId,
+      actualAmount: opts.capturedAmount,
+      actualCurrency: opts.capturedCurrency,
+      expectedAmount: pending.amount,
+      expectedCurrency: pending.currency,
+    });
+    return { ok: false, error: "amount-mismatch" };
+  }
 
   let booking;
   try {
@@ -84,7 +118,7 @@ export async function finishPendingBooking(orderId: string): Promise<CaptureResu
     const { getBookingNotifyRecipients } = await import("@/lib/notify/email");
     const recipients = await getBookingNotifyRecipients();
     if (recipients.length > 0) {
-      const { definitionRow, emailLayout, sendEmail } = await import("@/lib/notify/email");
+      const { definitionRow, emailLayout, escapeHtml, sendEmail } = await import("@/lib/notify/email");
       const rows = [
         definitionRow(es ? "Referencia" : "Reference", booking.reference),
         definitionRow(es ? "Experiencia" : "Experience", experience || "-"),
@@ -111,7 +145,7 @@ export async function finishPendingBooking(orderId: string): Promise<CaptureResu
         subject: `Nueva reserva web ${booking.reference} · ${experience}`,
         html: emailLayout(
           `Nueva reserva ${booking.reference}`,
-          `<p style="font-size:14px;color:#334155;">Tel: ${booking.customer_phone} · Email: ${booking.customer_email}</p>` + rows,
+          `<p style="font-size:14px;color:#334155;">Tel: ${escapeHtml(booking.customer_phone)} · Email: ${escapeHtml(booking.customer_email)}</p>` + rows,
         ),
         replyTo: booking.customer_email,
         copyToInternal: false,
@@ -156,8 +190,9 @@ export async function captureAndFinishPendingBooking(orderId: string): Promise<C
   if (!cfg) return { ok: false, error: "not-configured" };
 
   let status: string;
+  let body: unknown;
   try {
-    ({ status } = await capturePayPalOrder(cfg, orderId));
+    ({ status, body } = await capturePayPalOrder(cfg, orderId));
   } catch (err) {
     console.error("[paypal-capture] fallo al capturar:", err);
     return { ok: false, error: "capture-failed" };
@@ -165,5 +200,9 @@ export async function captureAndFinishPendingBooking(orderId: string): Promise<C
   if (status !== "COMPLETED") {
     return { ok: false, error: "not-completed" };
   }
-  return finishPendingBooking(orderId);
+  const details = extractPayPalCaptureDetails(body);
+  return finishPendingBooking(orderId, {
+    capturedAmount: details.amount,
+    capturedCurrency: details.currency,
+  });
 }

@@ -15,7 +15,9 @@
 import { headers } from "next/headers";
 
 import { createBooking, markBookingNotified } from "@/lib/db/bookings";
+import { getEnvVar } from "@/lib/db/client";
 import { getSetting } from "@/lib/db/content";
+import { checkRateLimit, verifyTurnstileIfConfigured } from "@/lib/security/rate-limit";
 import { DEFAULT_WHATSAPP } from "@/lib/site";
 import {
   bookingSchema,
@@ -25,6 +27,7 @@ import {
 import {
   definitionRow,
   emailLayout,
+  escapeHtml,
   getBookingNotifyRecipients,
   sendEmail,
 } from "@/lib/notify/email";
@@ -116,6 +119,25 @@ export async function bookTour(
     headerList.get("cf-connecting-ip") ??
     headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     null;
+
+  const rl = checkRateLimit(`book:${session.user.id}:${clientIp ?? "unknown"}`, {
+    limit: 12,
+    windowMs: 10 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return { ok: false, errors: { form: "validation.serverError" } };
+  }
+
+  const turnstileSecret = await getEnvVar("TURNSTILE_SECRET_KEY").catch(() => undefined);
+  const turnstileToken = formData.get("cf-turnstile-response");
+  const turnstileCheck = await verifyTurnstileIfConfigured(
+    turnstileSecret,
+    typeof turnstileToken === "string" ? turnstileToken : null,
+    clientIp,
+  );
+  if (!turnstileCheck.ok) {
+    return { ok: false, errors: { form: "validation.serverError" } };
+  }
 
   // --- CASO PAYPAL: crear orden y redirigir ---
   if (paymentMethod === "paypal") {
@@ -336,9 +358,12 @@ export async function sendBookingEmails(
   ].join("");
 
   const customerTitle = es ? "Recibimos tu solicitud" : "We received your request";
+  const safeName = escapeHtml(booking.customer_name);
+  const safePhone = escapeHtml(booking.customer_phone);
+  const safeEmail = escapeHtml(booking.customer_email);
   const customerIntro = es
-    ? `<p style="font-size:14px;color:#334155;">Hola ${booking.customer_name}, gracias por reservar con Perez Tours. Este es el resumen de tu solicitud; te confirmaremos por WhatsApp en breve.</p>`
-    : `<p style="font-size:14px;color:#334155;">Hi ${booking.customer_name}, thanks for booking with Perez Tours. Here is a summary of your request; we'll confirm on WhatsApp shortly.</p>`;
+    ? `<p style="font-size:14px;color:#334155;">Hola ${safeName}, gracias por reservar con Perez Tours. Este es el resumen de tu solicitud; te confirmaremos por WhatsApp en breve.</p>`
+    : `<p style="font-size:14px;color:#334155;">Hi ${safeName}, thanks for booking with Perez Tours. Here is a summary of your request; we'll confirm on WhatsApp shortly.</p>`;
   const customerResult = await sendEmail({
     to: booking.customer_email,
     subject: `${customerTitle} · ${booking.reference}`,
@@ -353,7 +378,7 @@ export async function sendBookingEmails(
       subject: `Nueva reserva web ${booking.reference} · ${experience}`,
       html: emailLayout(
         `Nueva reserva ${booking.reference}`,
-        `<p style="font-size:14px;color:#334155;">Tel: ${booking.customer_phone} · Email: ${booking.customer_email}</p>` +
+        `<p style="font-size:14px;color:#334155;">Tel: ${safePhone} · Email: ${safeEmail}</p>` +
           rows,
       ),
       replyTo: booking.customer_email,

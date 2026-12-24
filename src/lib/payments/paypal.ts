@@ -107,13 +107,19 @@ export async function createPayPalOrder(
   return { id: body.id };
 }
 
+import { isValidPayPalOrderId } from "./paypal-validation";
+
 /** Captura la orden; devuelve el estado completo de PayPal. */
 export async function capturePayPalOrder(
   cfg: PayPalConfig,
   orderId: string,
 ): Promise<{ status: string; body?: unknown }> {
+  if (!isValidPayPalOrderId(orderId)) {
+    throw new Error("paypal-invalid-order-id");
+  }
+  const safeOrderId = encodeURIComponent(orderId.trim());
   const token = await getAccessToken(cfg);
-  const res = await fetch(`${apiBase(cfg.mode)}/v2/checkout/orders/${orderId}/capture`, {
+  const res = await fetch(`${apiBase(cfg.mode)}/v2/checkout/orders/${safeOrderId}/capture`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,

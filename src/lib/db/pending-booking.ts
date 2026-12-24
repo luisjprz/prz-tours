@@ -60,18 +60,20 @@ export async function setPendingBooking(
   );
 }
 
-/** Recupera y elimina una reserva pendiente. */
+/**
+ * Recupera y elimina una reserva pendiente de forma atómica (consumo único).
+ * Evita condiciones de carrera TOCTOU en capturas concurrentes.
+ */
 export async function consumePendingBooking(
   paypalOrderId: string,
 ): Promise<PendingBooking | null> {
   const rows = await query<{ payload: string }>(
-    `SELECT payload FROM pending_bookings WHERE paypal_order_id = ? AND expires_at > datetime('now')`,
+    `DELETE FROM pending_bookings
+     WHERE paypal_order_id = ? AND expires_at > datetime('now')
+     RETURNING payload`,
     paypalOrderId,
   );
   if (!rows.length) return null;
-
-  // Eliminar después de leer (consumo único)
-  await execute(`DELETE FROM pending_bookings WHERE paypal_order_id = ?`, paypalOrderId);
 
   try {
     return JSON.parse(rows[0].payload) as PendingBooking;

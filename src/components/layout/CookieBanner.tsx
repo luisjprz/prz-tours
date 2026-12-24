@@ -45,7 +45,8 @@ export function CookieBanner({
     try {
       localStorage.setItem(COOKIE_CONSENT_KEY, d);
       // Cookie opcional por si hay que ofrecer olvidarlo en el futuro.
-      document.cookie = `${COOKIE_CONSENT_KEY}=${d};path=/;max-age=31536000;samesite=lax`;
+      const secureFlag = window.location.protocol === "https:" ? ";secure" : "";
+      document.cookie = `${COOKIE_CONSENT_KEY}=${d};path=/;max-age=31536000;samesite=lax${secureFlag}`;
     } catch {
       /* sin storage, se cierra igualmente */
     }

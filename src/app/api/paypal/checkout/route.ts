@@ -20,6 +20,7 @@ import { getCurrentUser } from "@/lib/auth/dal";
 import { createBooking, quoteBooking } from "@/lib/db/bookings";
 import { setPendingBooking } from "@/lib/db/pending-booking";
 import { createPayPalOrder, getPayPalConfig } from "@/lib/payments/paypal";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 import { bookingSchema } from "@/lib/validation/booking";
 import type { Locale } from "@/types";
 
@@ -28,6 +29,21 @@ export async function POST(request: NextRequest) {
   const session = await getCurrentUser().catch(() => null);
   if (!session) {
     return NextResponse.json({ error: "auth-required" }, { status: 401 });
+  }
+
+  const reqIp =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
+  const rl = checkRateLimit(`paypal-checkout:${session.user.id}:${reqIp}`, {
+    limit: 12,
+    windowMs: 10 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "rate-limited" },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } },
+    );
   }
 
   // 2) Body JSON plano (los mismos campos del formulario).
