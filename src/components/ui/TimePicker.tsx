@@ -59,7 +59,7 @@ export function TimePicker({ id, name, locale, defaultValue, labels }: Props) {
         onClick={() => setOpen((v) => !v)}
         className="flex h-12 w-full items-center justify-between gap-2 rounded-xl border border-sand-200 bg-white px-4 text-left text-sm text-ink-900 outline-none transition focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100"
       >
-        <span className={shown ? "font-semibold" : "text-ink-500/60"}>
+        <span className={shown ? "font-semibold" : "text-ink-500"}>
           {shown || labels.placeholder}
         </span>
         <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-ocean-600" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">

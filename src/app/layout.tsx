@@ -70,7 +70,6 @@ export default async function RootLayout({
       <head>
         <link rel="preconnect" href="https://ik.imagekit.io" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://ik.imagekit.io" />
-        <link rel="preload" as="image" href="/img/hero/hero-1.jpg" />
       </head>
       <body className="flex min-h-full flex-col bg-white antialiased">
         {children}

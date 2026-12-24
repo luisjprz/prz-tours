@@ -66,9 +66,10 @@ type Props = {
   dict: Dictionary;
   /** Categorías dinámicas (`tour_categories`) para etiqueta e icono propios. */
   categories?: Map<string, { label: string; icon: string }>;
+  priority?: boolean;
 };
 
-export function TourCard({ tour, locale, dict, categories }: Props) {
+export function TourCard({ tour, locale, dict, categories, priority = false }: Props) {
   const cover = tour.images[0];
   const href = `/${locale}/tours/${tour.slug}`;
   const meta = categories?.get(tour.category);
@@ -83,7 +84,9 @@ export function TourCard({ tour, locale, dict, categories }: Props) {
             src={cover.url}
             alt={cover.alt || tour.translation.title}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            priority={priority}
+            fetchPriority={priority ? "high" : undefined}
+            sizes="(min-width: 1024px) 384px, (min-width: 640px) 46vw, 92vw"
             className="object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (

@@ -25,13 +25,18 @@ type Props = {
 
 export function HeroCarousel({ slides, intervalMs = 6000 }: Props) {
   const [index, setIndex] = useState(0);
+  const [visited, setVisited] = useState<number[]>([0]);
   const [paused, setPaused] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
   const goTo = useCallback(
-    (i: number) => setIndex(() => (i + slides.length) % slides.length),
+    (i: number) => {
+      const target = (i + slides.length) % slides.length;
+      setIndex(target);
+      setVisited((prev) => (prev.includes(target) ? prev : [...prev, target]));
+    },
     [slides.length],
   );
 
@@ -97,33 +102,36 @@ export function HeroCarousel({ slides, intervalMs = 6000 }: Props) {
         role="list"
         aria-live="polite"
       >
-        {slides.map((slide, i) => (
-          <div
-            key={slide.src}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              i === index ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-            role="listitem"
-            aria-hidden={i !== index}
-            aria-current={i === index ? "true" : "false"}
-          >
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              priority={i === 0}
-              fetchPriority={i === 0 ? "high" : "auto"}
-              sizes="100vw"
-              className="object-cover"
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-            {slide.caption && (
-              <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white text-sm text-center">
-                {slide.caption}
-              </figcaption>
-            )}
-          </div>
-        ))}
+        {slides.map((slide, i) => {
+          if (!visited.includes(i)) return null;
+          return (
+            <div
+              key={slide.src}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                i === index ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+              role="listitem"
+              aria-hidden={i !== index}
+              aria-current={i === index ? "true" : "false"}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                priority={i === 0}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                sizes="(min-width: 1280px) 1440px, 100vw"
+                className="object-cover"
+                loading="eager"
+              />
+              {slide.caption && (
+                <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white text-sm text-center">
+                  {slide.caption}
+                </figcaption>
+              )}
+            </div>
+          );
+        })}
       </div>
 
       {/* Overlay degradado (igual que Hero original) */}

@@ -13,9 +13,11 @@
  * ejecutarse en el Worker. Y aunque las aceptara, sería peor: ImageKit ya
  * optimiza, así que pasar por Next sería descargar la foto dos veces.
  */
-import Image, { type ImageProps } from "next/image";
+"use client";
 
-import { imageKitTransform, isImageKitUrl, widthFromSizes } from "@/lib/media/imagekit-url";
+import Image, { type ImageLoaderProps, type ImageProps } from "next/image";
+
+import { imageKitTransform, isImageKitUrl } from "@/lib/media/imagekit-url";
 
 /** El `src` como texto, si lo es. Los imports estáticos no se tocan. */
 function asUrl(src: ImageProps["src"]): string | null {
@@ -24,6 +26,10 @@ function asUrl(src: ImageProps["src"]): string | null {
   // llegan como `{ src: string }`.
   const posible = src as { src?: unknown };
   return typeof posible?.src === "string" ? posible.src : null;
+}
+
+function imageKitLoader({ src, width, quality }: ImageLoaderProps): string {
+  return imageKitTransform(src, { width, quality: quality ?? 75 });
 }
 
 export function SafeImage(props: ImageProps) {
@@ -37,17 +43,14 @@ export function SafeImage(props: ImageProps) {
     return <Image src={src} alt={alt} sizes={sizes} quality={quality} {...rest} />;
   }
 
-  // `fill` no trae ancho propio: lo deducimos del `sizes`, que es donde
-  // siempre está escrito el tamaño real que se va a pintar.
-  const ancho = widthFromSizes(sizes);
-
   return (
     <Image
       {...rest}
-      src={imageKitTransform(url, { width: ancho })}
+      src={src}
+      loader={imageKitLoader}
       alt={alt}
       sizes={sizes}
-      unoptimized
+      quality={quality}
     />
   );
 }

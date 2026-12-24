@@ -84,10 +84,11 @@ export function imageKitTransform(
   // subcarpeta, se conserva tal cual y la transformación va detrás.
   const idEndpoint = partes[0];
   const resto = partes.slice(1);
+  const cleanResto = resto[0]?.startsWith("tr:") ? resto.slice(1) : resto;
 
   const transform = [`q-${quality}`, "f-auto"];
   if (width) transform.unshift(`w-${Math.round(width)}`);
 
-  url.pathname = [idEndpoint, `tr:${transform.join(",")}`, ...resto].join("/");
+  url.pathname = [idEndpoint, `tr:${transform.join(",")}`, ...cleanResto].join("/");
   return url.toString();
 }
