@@ -10,6 +10,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
+import type { Locale } from "@/types";
 
 type Slide = {
   src: string;
@@ -19,11 +20,12 @@ type Slide = {
 
 type Props = {
   slides: Slide[];
+  locale?: Locale;
   /** ms entre transiciones automáticas */
   intervalMs?: number;
 };
 
-export function HeroCarousel({ slides, intervalMs = 6000 }: Props) {
+export function HeroCarousel({ slides, locale = "es", intervalMs = 6000 }: Props) {
   const [index, setIndex] = useState(0);
   const [visited, setVisited] = useState<number[]>([0]);
   const [paused, setPaused] = useState(false);
@@ -93,7 +95,7 @@ export function HeroCarousel({ slides, intervalMs = 6000 }: Props) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       role="region"
-      aria-label="Carrusel de fotos principales"
+      aria-label={locale === "en" ? "Featured photos carousel" : "Carrusel de fotos principales"}
     >
       {/* Imágenes */}
       <div

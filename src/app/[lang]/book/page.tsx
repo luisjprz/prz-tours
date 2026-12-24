@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BookingForm } from "@/components/booking/BookingForm";
+import { CruiseGuaranteeStrip } from "@/components/ui/CruiseGuaranteeStrip";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { listPublishedTransferRoutes } from "@/lib/db/content";
@@ -76,6 +77,9 @@ export default async function BookPage({ params, searchParams }: Props) {
           subtitle={dict.booking.subtitle}
         />
         <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-sand-200 bg-white p-6 shadow-lg sm:p-8">
+          <div className="mb-6">
+            <CruiseGuaranteeStrip locale={locale} />
+          </div>
           <BookingForm
             locale={locale}
             booking={dict.booking}

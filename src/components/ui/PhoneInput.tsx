@@ -51,6 +51,8 @@ export function PhoneInput({
   return (
     <span className="flex min-w-0 gap-2">
       <select
+        id={`${id}-country`}
+        name={`${name}_country`}
         aria-label={locale === "es" ? "Código de país" : "Country code"}
         value={index}
         onChange={(e) => setIndex(Number(e.target.value))}

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { captureAndFinishPendingBooking } from "@/lib/payments/paypal-capture";
+import { isValidPayPalOrderId } from "@/lib/payments/paypal-validation";
 
 /**
  * GET /api/paypal/return — vuelta tras pagar (o cancelar) en PayPal cuando el
@@ -17,7 +18,7 @@ export async function GET(request: Request) {
   const cancelled = url.searchParams.get("cancelled") === "1";
   const locale = url.searchParams.get("locale") === "en" ? "en" : "es";
 
-  if (!orderID) {
+  if (!orderID || !isValidPayPalOrderId(orderID)) {
     return NextResponse.redirect(
       new URL(`/${locale}/book?error=paypal-missing-order`, request.url),
     );

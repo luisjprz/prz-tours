@@ -14,6 +14,7 @@ import { TourCard, formatDuration } from "@/components/tours/TourCard";
 import { TourGallery } from "@/components/tours/TourGallery";
 import { TourInfo } from "@/components/tours/TourInfo";
 import { TourReviews } from "@/components/tours/TourReviews";
+import { CruiseGuaranteeStrip } from "@/components/ui/CruiseGuaranteeStrip";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { formatPrice, priceUnitLabel } from "@/lib/i18n/config";
 import { DEFAULT_PHONE_DISPLAY } from "@/lib/site";
@@ -215,6 +216,9 @@ export default async function TourDetailPage({ params }: Props) {
                   {dict.booking.title}
                 </h2>
                 <p className="mb-4 mt-1 text-xs text-ink-500">{dict.booking.subtitle}</p>
+                <div className="mb-4">
+                  <CruiseGuaranteeStrip locale={locale} />
+                </div>
                 <BookingForm
                   locale={locale}
                   booking={dict.booking}

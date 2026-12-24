@@ -37,7 +37,7 @@ export function Hero({ locale, dict, stats }: Props) {
 
   return (
     <section className="relative overflow-hidden bg-ocean-950 text-white">
-      <HeroCarousel slides={heroSlides} intervalMs={6000} />
+      <HeroCarousel slides={heroSlides} locale={locale} intervalMs={6000} />
 
       <div className="container-site relative flex min-h-[440px] flex-col items-center justify-center gap-y-4 py-8 text-center sm:min-h-[520px] sm:gap-y-5 sm:py-10 lg:py-12 [@media(max-height:760px)]:min-h-0 [@media(max-height:760px)]:gap-y-3 [@media(max-height:760px)]:pt-4 [@media(max-height:760px)]:pb-32">
         <div

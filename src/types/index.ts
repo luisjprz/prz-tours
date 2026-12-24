@@ -114,6 +114,8 @@ export type TransferRoute = {
   is_published: number;
 };
 
+export type ReviewPlatform = "direct" | "viator" | "tripadvisor" | "google";
+
 export type Testimonial = {
   id: number;
   author_name: string;
@@ -123,6 +125,10 @@ export type Testimonial = {
   text_en: string;
   tour_slug: string | null;
   avatar_url: string | null;
+  source_platform?: ReviewPlatform | string | null;
+  external_url?: string | null;
+  visited_date?: string | null;
+  verified?: number | null;
   is_published: number;
   sort_order: number;
   created_at: string;

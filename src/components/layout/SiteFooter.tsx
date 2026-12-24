@@ -41,9 +41,10 @@ export function SiteFooter({ locale, dict, settings, popularTours }: Props) {
             <Image
               src="/img/logo.png"
               alt={dict.meta.siteName}
-              width={220}
-              height={240}
-              className="h-20 w-auto object-contain rounded-lg bg-white p-1"
+              width={73}
+              height={80}
+              loading="eager"
+              className="h-20 w-[73px] object-contain rounded-lg bg-white p-1"
             />
             <p className="font-display text-xl font-bold leading-tight">
               Perez Tours
