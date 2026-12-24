@@ -6,6 +6,11 @@ import {
   capturePayPalOrder,
   getPayPalConfig,
 } from "@/lib/payments/paypal";
+import {
+  extractPayPalCaptureDetails,
+  isValidPayPalOrderId,
+  matchesExpectedPayment,
+} from "@/lib/payments/paypal-validation";
 import { finishPendingBooking } from "@/lib/payments/paypal-capture";
 import { sendBookingUpdateEmail } from "@/lib/notify/booking-email";
 
@@ -15,65 +20,96 @@ import { sendBookingUpdateEmail } from "@/lib/notify/booking-email";
  *
  * Dos flujos:
  * - Payment-first (nuevo): el orderID tiene una reserva pendiente guardada;
- *   se consume y se crea la reserva real marcada como pagada.
- * - Legacy: la reserva ya existía (anticipo) y se busca por referencia.
- *
- * Idempotente: si la orden ya se capturó antes, devuelve ok sin duplicar.
+ *   se consume atómicamente y se crea la reserva real marcada como pagada.
+ * - Legacy: la reserva ya existía (anticipo) y se busca por referencia,
+ *   validando titularidad, correspondencia de orden, monto y moneda.
  */
 export async function POST(request: NextRequest) {
+  // 1) Exige sesión activa para cualquier captura desde el cliente.
+  const session = await getCurrentUser().catch(() => null);
+  if (!session) {
+    return NextResponse.json({ error: "auth-required" }, { status: 401 });
+  }
+
   const body = (await request.json().catch(() => null)) as
     | { orderID?: string; reference?: string }
     | null;
-  const orderID = body?.orderID;
+  const rawOrderID = typeof body?.orderID === "string" ? body.orderID.trim() : "";
   const reference =
     typeof body?.reference === "string" ? body.reference.trim().toUpperCase() : "";
-  if (!orderID) {
+  if (!isValidPayPalOrderId(rawOrderID)) {
     return NextResponse.json({ error: "missing-data" }, { status: 400 });
   }
 
   const cfg = await getPayPalConfig();
   if (!cfg) return NextResponse.json({ error: "not-configured" }, { status: 503 });
 
-  // Sesión del cliente (opcional, para vincular pagador de PayPal al usuario).
-  const session = await getCurrentUser().catch(() => null);
-
   try {
-    const { status, body: paypalBody } = await capturePayPalOrder(cfg, orderID);
+    const { status, body: paypalBody } = await capturePayPalOrder(cfg, rawOrderID);
     if (status !== "COMPLETED") {
       return NextResponse.json({ ok: false, status }, { status: 402 });
     }
 
-    // Verificar que el pagador de PayPal coincida con el usuario de sesión
-    // (solo advertencia: no se bloquea por si el cliente paga con email distinto).
-    const payerEmail =
-      paypalBody &&
-      typeof paypalBody === "object" &&
-      "payer" in paypalBody &&
-      paypalBody.payer &&
-      typeof paypalBody.payer === "object" &&
-      "email_address" in paypalBody.payer
-        ? String((paypalBody as { payer: { email_address?: string } }).payer.email_address ?? "")
-        : "";
-    if (session && payerEmail && payerEmail !== session.user.email) {
-      console.warn(
-        `[paypal] payer email (${payerEmail}) differs from session user (${session.user.email})`,
-      );
-    }
+    const details = extractPayPalCaptureDetails(paypalBody);
 
     // --- FLUJO PAYMENT-FIRST: consumir reserva pendiente y crear la real ---
-    const pendingResult = await finishPendingBooking(orderID);
+    const pendingResult = await finishPendingBooking(rawOrderID, {
+      expectedUserId: session.user.id,
+      capturedAmount: details.amount,
+      capturedCurrency: details.currency,
+    });
     if (pendingResult.ok) {
       return NextResponse.json({ ok: true, reference: pendingResult.reference });
     }
+    if (pendingResult.error === "forbidden") {
+      return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+    }
+    if (pendingResult.error === "amount-mismatch") {
+      return NextResponse.json({ ok: false, error: "amount-mismatch" }, { status: 409 });
+    }
 
-    // --- FLUJO LEGACY: si no hay pendiente, buscar por referencia ---
+    // --- FLUJO LEGACY: si no hay pendiente, buscar por referencia con validación estricta ---
     const booking = reference ? await getBookingByReference(reference) : null;
     if (booking) {
+      const isOwner = booking.user_id === session.user.id;
+      const isAdmin = session.user.role === "admin";
+      if (!isOwner && !isAdmin) {
+        return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+      }
+
       // Idempotente: si ya está pagada, no volver a marcar.
       if (booking.payment_status === "paid") {
         return NextResponse.json({ ok: true, reference: booking.reference });
       }
-      await markPaidLegacy(reference);
+
+      // La orden de PayPal debe referenciar explícitamente esta reserva.
+      const matchesRef =
+        details.referenceId === booking.reference ||
+        details.customId === booking.reference;
+      if (!matchesRef) {
+        return NextResponse.json(
+          { ok: false, error: "order-reference-mismatch" },
+          { status: 409 },
+        );
+      }
+
+      const expectedAmount =
+        booking.deposit_due > 0 ? booking.deposit_due : booking.total_price;
+      if (
+        !matchesExpectedPayment({
+          actualAmount: details.amount,
+          actualCurrency: details.currency,
+          expectedAmount,
+          expectedCurrency: booking.currency,
+        })
+      ) {
+        return NextResponse.json(
+          { ok: false, error: "amount-mismatch" },
+          { status: 409 },
+        );
+      }
+
+      await markPaidLegacy(booking.reference);
       try {
         await sendBookingUpdateEmail(
           {
@@ -94,16 +130,7 @@ export async function POST(request: NextRequest) {
       } catch (err) {
         console.error("[paypal] no se pudo enviar el correo de pago:", err);
       }
-      return NextResponse.json({ ok: true, reference });
-    }
-
-    // Si la pendiente ya fue consumida (doble captura) y no hay reference,
-    // el pago ya se procesó en PayPal: devolver ok para no mostrar fraude al cliente.
-    if (
-      pendingResult.error === "pending-not-found" &&
-      session
-    ) {
-      return NextResponse.json({ ok: true, reference: "" });
+      return NextResponse.json({ ok: true, reference: booking.reference });
     }
 
     return NextResponse.json(
@@ -112,10 +139,7 @@ export async function POST(request: NextRequest) {
     );
   } catch (err) {
     console.error("[paypal] fallo al capturar:", err);
-    return NextResponse.json(
-      { error: "capture-failed", detail: String(err) },
-      { status: 502 },
-    );
+    return NextResponse.json({ error: "capture-failed" }, { status: 502 });
   }
 }
 

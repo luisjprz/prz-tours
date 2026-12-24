@@ -6,11 +6,15 @@
  */
 "use server";
 
-import { execute } from "@/lib/db/client";
+import { headers } from "next/headers";
+
+import { execute, getEnvVar } from "@/lib/db/client";
+import { checkRateLimit, verifyTurnstileIfConfigured } from "@/lib/security/rate-limit";
 import { contactSchema } from "@/lib/validation/contact";
 import {
   definitionRow,
   emailLayout,
+  escapeHtml,
   getInternalRecipients,
   sendEmail,
 } from "@/lib/notify/email";
@@ -34,6 +38,30 @@ export async function sendContactMessage(
   // humanos no lo ven. Se muestra un error genérico y no se guarda ni envía nada.
   if (typeof formData.get("website") === "string" && (formData.get("website") as string).trim()) {
     return { ok: true };
+  }
+
+  const headerList = await headers();
+  const clientIp =
+    headerList.get("cf-connecting-ip") ??
+    headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
+  const rl = checkRateLimit(`contact:${clientIp}`, {
+    limit: 5,
+    windowMs: 10 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return { ok: false, errors: { form: "validation.serverError" } };
+  }
+
+  const turnstileSecret = await getEnvVar("TURNSTILE_SECRET_KEY").catch(() => undefined);
+  const turnstileToken = formData.get("cf-turnstile-response");
+  const turnstileCheck = await verifyTurnstileIfConfigured(
+    turnstileSecret,
+    typeof turnstileToken === "string" ? turnstileToken : null,
+    clientIp,
+  );
+  if (!turnstileCheck.ok) {
+    return { ok: false, errors: { form: "validation.serverError" } };
   }
 
   const parsed = contactSchema.safeParse(raw);
@@ -71,7 +99,7 @@ export async function sendContactMessage(
       definitionRow("Email", data.email),
       data.phone ? definitionRow("Teléfono", data.phone) : "",
       data.subject ? definitionRow("Asunto", data.subject) : "",
-      `<p style="margin:12px 0 4px;font-size:14px;color:#334155;"><strong>Mensaje:</strong></p><p style="font-size:14px;color:#334155;white-space:pre-line;">${data.message.replace(/</g, "&lt;")}</p>`,
+      `<p style="margin:12px 0 4px;font-size:14px;color:#334155;"><strong>Mensaje:</strong></p><p style="font-size:14px;color:#334155;white-space:pre-line;">${escapeHtml(data.message)}</p>`,
     ].join("");
 
     // Hay que ESPERAR: si se deja en segundo plano, el Worker puede terminar

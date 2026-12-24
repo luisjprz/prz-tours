@@ -9,8 +9,24 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { getBookingByReference } from "@/lib/db/bookings";
 import { createDepositSession } from "@/lib/payments/stripe";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 
 export async function POST(request: NextRequest) {
+  const reqIp =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    "unknown";
+  const rl = checkRateLimit(`stripe-checkout:${reqIp}`, {
+    limit: 12,
+    windowMs: 10 * 60 * 1000,
+  });
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "rate-limited" },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } },
+    );
+  }
+
   let body: { reference?: string; email?: string };
   try {
     body = await request.json();

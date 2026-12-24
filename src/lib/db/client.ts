@@ -55,6 +55,7 @@ export type StringEnvKey =
   | "VAPID_PRIVATE_KEY"
   | "IMAGEKIT_PRIVATE_KEY"
   | "IMAGEKIT_URL_ENDPOINT"
+  | "TURNSTILE_SECRET_KEY"
   | "NEXTJS_ENV";
 
 /** Lee una variable de entorno de Cloudflare (secretos incluidos). */
