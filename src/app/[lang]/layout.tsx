@@ -42,7 +42,7 @@ export default async function LangLayout({ children, params }: Props) {
     listTourNavItems(lang),
   ]);
 
-  const [phoneDisplay, email, address, hours, whatsapp, instagram, facebook, rawTiktok] =
+  const [phoneDisplay, email, rawAddress, hours, whatsapp, instagram, facebook, rawTiktok] =
     await Promise.all([
       getSetting("phone_display", DEFAULT_PHONE_DISPLAY),
       getSetting("email", DEFAULT_EMAIL),
@@ -53,6 +53,10 @@ export default async function LangLayout({ children, params }: Props) {
       getSetting("facebook", DEFAULT_FACEBOOK_URL),
       getSetting("tiktok", DEFAULT_TIKTOK_URL),
     ]);
+  const address =
+    lang === "en"
+      ? rawAddress.replace("República Dominicana", "Dominican Republic")
+      : rawAddress.replace("Dominican Republic", "República Dominicana");
   const tiktok = sanitizeTikTokUrl(rawTiktok);
 
   // Aviso de instalar la PWA / activar notificaciones: solo para clientes con

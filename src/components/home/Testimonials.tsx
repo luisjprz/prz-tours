@@ -100,7 +100,7 @@ export function Testimonials({ locale, dict, testimonials }: Props) {
             const badgeLabel = es ? badge.labelEs : badge.labelEn;
 
             return (
-              <figure key={t.id} className="flex flex-col rounded-xl border border-sand-200 bg-white p-6 shadow-xs">
+              <figure key={t.id} className="flex flex-col rounded-2xl border border-sand-200 bg-white p-6 shadow-xs">
                 <div className="flex items-center justify-between gap-2">
                   <Stars rating={t.rating} />
                   <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold ${badge.cls}`}>

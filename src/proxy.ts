@@ -139,6 +139,11 @@ export async function proxy(request: NextRequest) {
   // 2) Auth optimista
   const locale = pathname.split("/")[1];
   const rest = pathname.slice(locale.length + 1) || "/";
+  if (rest === "/blog/damajagua-consejos") {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}/blog/damajagua-waterfalls-practical-guide`;
+    return NextResponse.redirect(url, 301);
+  }
   const token = request.cookies.get(SESSION_COOKIE)?.value;
 
   // Propaga el idioma al layout raíz vía cabecera (para <html lang>).

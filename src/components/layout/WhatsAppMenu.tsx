@@ -276,7 +276,7 @@ export function WhatsAppMenu({ phone, texts }: Props) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={texts.label}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl shadow-black/20 transition hover:scale-105 hover:bg-[#1fb857]"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl shadow-black/20 transition hover:scale-105 motion-reduce:transform-none hover:bg-[#1fb857]"
       >
         {open ? (
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">

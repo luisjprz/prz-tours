@@ -197,6 +197,7 @@ export function BookingForm({
     const m = draft?.paymentMethod;
     return m === "paypal" || m === "cash" ? m : null;
   });
+  const [paymentAttempted, setPaymentAttempted] = useState(false);
   const [paypalOrderId, setPaypalOrderId] = useState<string | null>(null);
   // Orden de PayPal ya creada en el servidor: al tenerla, se muestran los
   // botones del SDK inline (sin salir de la página).
@@ -339,6 +340,11 @@ export function BookingForm({
     // El borrador se guarda en CADA intento para que los datos sobrevivan
     // al login o a cualquier recarga intermedia.
     saveDraft(e.currentTarget);
+    if (!paymentMethod) {
+      e.preventDefault();
+      setPaymentAttempted(true);
+      return;
+    }
     if (!authed) {
       e.preventDefault();
       const typed = new FormData(e.currentTarget).get("customerEmail");
@@ -854,7 +860,7 @@ export function BookingForm({
 
       <button
         type="submit"
-        disabled={pending || paypalBusy || !!paypalOrder || !paymentMethod}
+        disabled={pending || paypalBusy || !!paypalOrder}
         className="inline-flex h-12 items-center justify-center rounded-xl bg-coral-700 px-8 font-display text-base font-bold text-white shadow-xs transition hover:bg-coral-800 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {paymentMethod === "paypal"
@@ -865,8 +871,8 @@ export function BookingForm({
             ? t.submitting
             : t.submit}
       </button>
-      {!paymentMethod && !pending && (
-        <p className="text-center text-xs font-semibold text-coral-700" role="status">
+      {paymentAttempted && !paymentMethod && !pending && (
+        <p className="text-center text-xs font-semibold text-coral-700" role="alert">
           {t.paymentMethodRequired}
         </p>
       )}

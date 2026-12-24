@@ -116,7 +116,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                 <Link
                   key={a.id}
                   href={`/${locale}/blog/${a.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-sand-200 bg-white shadow-xs transition-colors hover:border-ocean-300"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-xs transition-colors hover:border-ocean-300"
                 >
                   {a.cover_url ? (
                     <span className="relative block aspect-[16/9] overflow-hidden bg-sand-100">
@@ -125,7 +125,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                         alt={a.translation.title}
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition duration-500 group-hover:scale-105"
+                        className="object-cover transition duration-500 group-hover:scale-105 motion-reduce:transform-none"
                         loading="lazy"
                       />
                     </span>

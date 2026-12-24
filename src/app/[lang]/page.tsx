@@ -8,10 +8,12 @@ import { CtaBanner } from "@/components/home/CtaBanner";
 import { HomeTours } from "@/components/home/HomeTours";
 import { Gallery } from "@/components/home/Gallery";
 import { Hero } from "@/components/home/Hero";
+import { HomeGuides } from "@/components/home/HomeGuides";
 import { Testimonials } from "@/components/home/Testimonials";
 import { WhyUs } from "@/components/home/WhyUs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GalleryVideos } from "@/components/gallery/GalleryVideos";
+import { listPublishedArticles } from "@/lib/db/articles";
 import {
   countPublishedGalleryImages,
   listPublishedGalleryImages,
@@ -63,7 +65,7 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const locale = lang as Locale;
 
-  const [dict, all, testimonials, gallery, phoneDisplay, galleryTotal, videos] = await Promise.all([
+  const [dict, all, testimonials, gallery, phoneDisplay, galleryTotal, videos, articles] = await Promise.all([
     getDictionary(locale),
     listPublishedTours(locale),
     listPublishedTestimonials(locale, 6),
@@ -71,6 +73,7 @@ export default async function HomePage({ params }: Props) {
     getSetting("phone_display", DEFAULT_PHONE_DISPLAY),
     countPublishedGalleryImages(),
     listPublishedGalleryVideos(locale),
+    listPublishedArticles(locale),
   ]);
 
   const orgJsonLd = {
@@ -111,6 +114,7 @@ export default async function HomePage({ params }: Props) {
       <HomeTours locale={locale} dict={dict} tours={all} />
       <WhyUs dict={dict} />
       <Testimonials locale={locale} dict={dict} testimonials={testimonials} />
+      <HomeGuides locale={locale} articles={articles} />
       <Gallery dict={dict} locale={locale} images={gallery} total={galleryTotal} />
       <GalleryVideos videos={videos} locale={locale} />
       <CtaBanner locale={locale} dict={dict} />
