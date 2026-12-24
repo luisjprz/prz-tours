@@ -104,8 +104,8 @@ export default async function ToursPage({ params, searchParams }: Props) {
           </div>
         ) : (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {tours.map((tour) => (
-              <TourCard key={tour.id} tour={tour} locale={locale} dict={dict} categories={catMeta} />
+            {tours.map((tour, i) => (
+              <TourCard key={tour.id} tour={tour} locale={locale} dict={dict} categories={catMeta} priority={i === 0} />
             ))}
           </div>
         )}

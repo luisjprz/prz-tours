@@ -66,7 +66,7 @@ export default async function AboutPage({ params }: Props) {
                 src="/img/about-mission.jpg"
                 alt={dict.about.missionTitle}
                 fill
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 92vw"
                 className="object-cover"
               />
             </div>
@@ -90,7 +90,7 @@ export default async function AboutPage({ params }: Props) {
                   src={block.img}
                   alt={block.alt}
                   fill
-                  sizes="(min-width: 768px) 40vw, 100vw"
+                  sizes="(min-width: 1024px) 440px, (min-width: 768px) 42vw, 92vw"
                   className="object-cover"
                   loading="lazy"
                 />

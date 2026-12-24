@@ -67,21 +67,21 @@ export function CookieBanner({
           ? "Usamos cookies técnicas necesarias para que inicies sesión y reserves. No usamos rastreo ni anuncios. "
           : "We use strictly necessary cookies so you can sign in and book. We do not use tracking or ads. "}
         <a href={`/${locale}/cookies`} className="font-semibold text-ocean-700 underline">
-          {es ? "Más información" : "Learn more"}
+          {es ? "Leer política de cookies" : "Read our Cookie Policy"}
         </a>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => decide("accepted")}
-          className="rounded-full bg-ocean-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-ocean-800"
+          className="min-h-11 rounded-full bg-ocean-700 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-ocean-800"
         >
           {es ? "Aceptar" : "Accept"}
         </button>
         <button
           type="button"
           onClick={() => decide("rejected")}
-          className="rounded-full border border-sand-300 px-4 py-2 text-xs font-bold text-ink-700 transition hover:bg-sand-50"
+          className="min-h-11 rounded-full border border-sand-300 px-5 py-2.5 text-xs font-bold text-ink-700 transition hover:bg-sand-50"
         >
           {es ? "Rechazar" : "Reject"}
         </button>

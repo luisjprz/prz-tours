@@ -23,7 +23,7 @@ type Props = {
 };
 
 const boxClass =
-  "h-12 w-full rounded-xl border border-sand-200 bg-white px-4 text-sm text-ink-900 outline-none transition placeholder:text-ink-500/60 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100";
+  "h-12 w-full rounded-xl border border-sand-200 bg-white px-4 text-sm text-ink-900 outline-none transition placeholder:text-ink-500 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100";
 
 export function PhoneInput({
   id,
