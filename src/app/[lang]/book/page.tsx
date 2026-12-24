@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.booking.subtitle,
     alternates: {
       canonical: `/${lang}/book`,
-      languages: { es: "/es/book", en: "/en/book" },
+      languages: { es: "/es/book", en: "/en/book", "x-default": "/en/book" },
     },
   };
 }
@@ -71,6 +71,7 @@ export default async function BookPage({ params, searchParams }: Props) {
     <div className="bg-sand-50/50 py-12 sm:py-16">
       <div className="container-site">
         <SectionHeading
+          as="h1"
           title={kind === "custom" ? dict.booking.customTitle : dict.nav.bookNow}
           subtitle={dict.booking.subtitle}
         />

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.meta.defaultDescription,
     alternates: {
       canonical: `/${lang}/blog`,
-      languages: { es: "/es/blog", en: "/en/blog" },
+      languages: { es: "/es/blog", en: "/en/blog", "x-default": "/en/blog" },
     },
   };
 }
@@ -42,6 +42,7 @@ export default async function BlogPage({ params }: Props) {
     <div className="bg-sand-50/50 py-12 sm:py-16">
       <div className="container-site">
         <SectionHeading
+          as="h1"
           title={es ? "Blog de viajes" : "Travel blog"}
           subtitle={
             es

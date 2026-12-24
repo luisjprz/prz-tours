@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.about.subtitle,
     alternates: {
       canonical: `/${lang}/about`,
-      languages: { es: "/es/about", en: "/en/about" },
+      languages: { es: "/es/about", en: "/en/about", "x-default": "/en/about" },
     },
   };
 }
@@ -57,7 +57,7 @@ export default async function AboutPage({ params }: Props) {
   return (
     <div className="bg-sand-50/50 py-12 sm:py-16">
       <div className="container-site">
-        <SectionHeading title={dict.about.title} subtitle={dict.about.subtitle} />
+        <SectionHeading as="h1" title={dict.about.title} subtitle={dict.about.subtitle} />
 
         {mission && (
           <div className="mx-auto mt-10 grid max-w-5xl items-center gap-8 md:grid-cols-2">

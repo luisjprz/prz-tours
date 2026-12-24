@@ -115,6 +115,14 @@ export async function proxy(request: NextRequest) {
     const url = new URL(request.url);
     url.protocol = "https:";
     url.hostname = canonical;
+    if (!hasLocalePrefix(pathname)) {
+      const locale = getLocaleFromHeader(request);
+      url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+      return NextResponse.redirect(url, {
+        status: 301,
+        headers: { Vary: "Accept-Language" },
+      });
+    }
     return NextResponse.redirect(url, 301);
   }
 
@@ -123,7 +131,9 @@ export async function proxy(request: NextRequest) {
     const locale = getLocaleFromHeader(request);
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-    return NextResponse.redirect(url);
+    const response = NextResponse.redirect(url);
+    response.headers.set("Vary", "Accept-Language");
+    return response;
   }
 
   // 2) Auth optimista

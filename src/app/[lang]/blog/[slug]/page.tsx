@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: article.translation.seo_description || article.translation.excerpt,
     alternates: {
       canonical: `/${lang}/blog/${slug}`,
-      languages: { es: `/es/blog/${slug}`, en: `/en/blog/${slug}` },
+      languages: { es: `/es/blog/${slug}`, en: `/en/blog/${slug}`, "x-default": `/en/blog/${slug}` },
     },
     openGraph: {
       title: article.translation.title,
