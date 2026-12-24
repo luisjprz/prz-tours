@@ -54,7 +54,7 @@ export function GalleryGrid({ images, videos, locale, siteName }: Props) {
               <>
                 <SafeImage
                   src={item.image.url}
-                  alt={item.image.alt || item.image.caption || (es ? "Foto de excursión en Puerto Plata" : "Puerto Plata excursion photo")}
+                  alt=""
                   fill
                   loading="lazy"
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
