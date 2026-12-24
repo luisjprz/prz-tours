@@ -317,10 +317,19 @@ export type PromoCode = {
   updated_at: string;
 };
 
+export type ArticleFaq = {
+  q: string;
+  a: string;
+};
+
 export type Article = {
   id: number;
   slug: string;
   cover_url: string | null;
+  category?: string | null;
+  reading_minutes?: number | null;
+  author_name?: string | null;
+  related_tour_slugs?: string | null;
   is_published: number;
   sort_order: number;
   created_at: string;
@@ -334,6 +343,8 @@ export type ArticleTranslation = {
   title: string;
   excerpt: string;
   body: string;
+  tldr?: string | null;
+  faq_json?: string | null;
   seo_title: string | null;
   seo_description: string | null;
 };
