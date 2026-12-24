@@ -4,6 +4,10 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { ArticleWithContent, Locale } from "@/types";
 
+function stripSummaryPrefix(raw: string): string {
+  return raw.replace(/^(?:TL;?DR|Resumen rápido)\s*:\s*/i, "").trim();
+}
+
 export function HomeGuides({
   locale,
   articles,
@@ -27,32 +31,37 @@ export function HomeGuides({
           }
         />
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {top.map((a) => (
-            <Link
-              key={a.id}
-              href={`/${locale}/blog/${a.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-sand-200 bg-white p-6 shadow-xs transition-colors hover:border-ocean-300"
-            >
-              <div>
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-ocean-700">
-                  <Clock size={13} strokeWidth={1.75} aria-hidden="true" />
-                  <span>
-                    {a.reading_minutes ?? 5} {es ? "min de lectura" : "min read"}
-                  </span>
-                </p>
-                <h3 className="mt-2.5 font-display text-lg font-bold leading-snug text-ink-900 group-hover:text-ocean-700">
-                  {a.translation.title}
-                </h3>
-                <p className="clamp-2 mt-2 text-sm leading-relaxed text-ink-600">
-                  {a.translation.tldr?.trim() || a.translation.excerpt}
-                </p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-ocean-700">
-                <span>{es ? "Leer guía" : "Read guide"}</span>
-                <ArrowRight size={13} strokeWidth={1.75} aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
+          {top.map((a) => {
+            const excerpt = stripSummaryPrefix(
+              a.translation.tldr?.trim() || a.translation.excerpt,
+            );
+            return (
+              <Link
+                key={a.id}
+                href={`/${locale}/blog/${a.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-sand-200 bg-white p-6 shadow-xs transition-colors hover:border-ocean-300"
+              >
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-ocean-700">
+                    <Clock size={13} strokeWidth={1.75} aria-hidden="true" />
+                    <span>
+                      {a.reading_minutes ?? 5} {es ? "min de lectura" : "min read"}
+                    </span>
+                  </p>
+                  <h3 className="mt-2.5 font-display text-lg font-bold leading-snug text-ink-900 group-hover:text-ocean-700">
+                    {a.translation.title}
+                  </h3>
+                  <p className="clamp-2 mt-2 text-sm leading-relaxed text-ink-600">
+                    {excerpt}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-ocean-700">
+                  <span>{es ? "Leer guía" : "Read guide"}</span>
+                  <ArrowRight size={13} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+              </Link>
+            );
+          })}
         </div>
         <div className="mt-8 text-center">
           <Link

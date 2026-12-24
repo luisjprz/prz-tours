@@ -137,7 +137,7 @@ export function SiteFooter({ locale, dict, settings, popularTours }: Props) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/60 sm:flex-row">
+        <div className="container-site flex flex-col items-center justify-between gap-2 pt-5 pb-20 text-xs text-white/60 sm:flex-row md:pb-8 md:pr-20">
           <p>
             © {year} {dict.meta.siteName}. {dict.footer.rights}
           </p>

@@ -118,7 +118,7 @@ export function HeroCarousel({ slides, locale = "es", intervalMs = 6000 }: Props
             >
               <Image
                 src={slide.src}
-                alt={slide.alt}
+                alt={slide.caption || slide.alt}
                 fill
                 priority={i === 0}
                 fetchPriority={i === 0 ? "high" : "auto"}
@@ -126,11 +126,7 @@ export function HeroCarousel({ slides, locale = "es", intervalMs = 6000 }: Props
                 className="object-cover"
                 loading="eager"
               />
-              {slide.caption && (
-                <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white text-sm text-center">
-                  {slide.caption}
-                </figcaption>
-              )}
+              {slide.caption && <span className="sr-only">{slide.caption}</span>}
             </div>
           );
         })}

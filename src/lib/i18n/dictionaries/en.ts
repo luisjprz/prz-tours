@@ -309,7 +309,7 @@ export const en: typeof es = {
       large: "6+ guests",
     },
     footnote:
-      "Prices are per trip, one way or round trip. We accept groups of any size.",
+      "Prices are per vehicle, one way. Round trip service is priced as two trips.",
     ctaTitle: "Need a transfer?",
     ctaBody:
       "Tell us your flight and resort and we will confirm your pickup right away. We can also bundle a transfer into your tour booking.",

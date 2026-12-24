@@ -90,13 +90,13 @@ export const es = {
   home: {
     whyUsTitle: "Por qué reservar directo con nosotros",
     whyUsSubtitle: "Operación local en Puerto Plata sin intermediarios",
-    whyTrustworthy: "Regreso puntual al crucero",
+    whyTrustworthy: "Regreso puntual al puerto",
     whyTrustworthyText:
       "Recogida directa en Amber Cove y Taino Bay ajustada al horario de tu barco para volver al puerto con margen seguro.",
-    whyFun: "Vehículos privados con aire",
+    whyFun: "Vans privadas con aire acondicionado",
     whyFunText:
       "Cada excursión y traslado es exclusivo para tu grupo con guías locales bilingües y sin esperas de autobuses compartidos.",
-    whySafe: "Atención directa por WhatsApp",
+    whySafe: "Soporte directo por WhatsApp",
     whySafeText:
       "Habla directo con nuestro equipo en Puerto Plata para coordinar recogidas, rutas a medida y pago por PayPal, tarjeta o efectivo.",
     featuredTitle: "Tours destacados",
@@ -303,7 +303,8 @@ export const es = {
       small: "1 a 5 personas",
       large: "6+ personas",
     },
-    footnote: "Precios por trayecto, ida o vuelta. Aceptamos grupos de cualquier tamaño.",
+    footnote:
+      "Tarifas por vehículo, solo ida. El servicio ida y vuelta se cotiza como dos traslados.",
     ctaTitle: "¿Necesitas un traslado?",
     ctaBody:
       "Cuéntanos tu vuelo y tu resort y coordinamos tu recogida al instante. También podemos incluir el traslado en tu reserva de tour.",
