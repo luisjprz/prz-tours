@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.tours.subtitle,
     alternates: {
       canonical: `/${lang}/tours`,
-      languages: { es: "/es/tours", en: "/en/tours" },
+      languages: { es: "/es/tours", en: "/en/tours", "x-default": "/en/tours" },
     },
   };
 }
@@ -60,7 +60,7 @@ export default async function ToursPage({ params, searchParams }: Props) {
   return (
     <div className="bg-sand-50/50 py-12 sm:py-16">
       <div className="container-site">
-        <SectionHeading title={dict.tours.title} subtitle={dict.tours.subtitle} />
+        <SectionHeading as="h1" title={dict.tours.title} subtitle={dict.tours.subtitle} />
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
           <Link

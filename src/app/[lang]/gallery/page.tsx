@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.gallery.subtitle,
     alternates: {
       canonical: `/${lang}/gallery`,
-      languages: { es: "/es/gallery", en: "/en/gallery" },
+      languages: { es: "/es/gallery", en: "/en/gallery", "x-default": "/en/gallery" },
     },
   };
 }
@@ -50,7 +50,7 @@ export default async function GalleryPage({ params }: Props) {
   return (
     <main className="py-14 sm:py-20">
       <div className="container-site">
-        <SectionHeading title={dict.gallery.title} subtitle={dict.gallery.subtitle} />
+        <SectionHeading as="h1" title={dict.gallery.title} subtitle={dict.gallery.subtitle} />
 
         {images.length === 0 && videos.length === 0 ? (
           <div className="mt-12 rounded-2xl border border-dashed border-sand-200 bg-white/60 p-10 text-center">

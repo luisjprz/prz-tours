@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.contact.subtitle,
     alternates: {
       canonical: `/${lang}/contact`,
-      languages: { es: "/es/contact", en: "/en/contact" },
+      languages: { es: "/es/contact", en: "/en/contact", "x-default": "/en/contact" },
     },
   };
 }
@@ -58,7 +58,7 @@ export default async function ContactPage({ params }: Props) {
   return (
     <div className="bg-sand-50/50 py-12 sm:py-16">
       <div className="container-site">
-        <SectionHeading title={dict.contact.title} subtitle={dict.contact.subtitle} />
+        <SectionHeading as="h1" title={dict.contact.title} subtitle={dict.contact.subtitle} />
 
         <div className="mx-auto mt-10 grid max-w-5xl gap-8 lg:grid-cols-[1fr_1.2fr]">
           <div className="grid content-start gap-3">

@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.meta.defaultDescription,
     alternates: {
       canonical: `/${lang}`,
-      languages: { es: "/es", en: "/en" },
+      languages: { es: "/es", en: "/en", "x-default": "/en" },
     },
     openGraph: {
       title: `${dict.meta.siteName} · ${dict.meta.tagline}`,
@@ -68,12 +68,21 @@ export default async function HomePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
     name: "Perez Tours & Transfers",
+    alternateName: "Perez Tours and Transfer",
     description: dict.meta.defaultDescription,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Puerto Plata",
       addressCountry: "DO",
     },
+    areaServed: [
+      { "@type": "Place", name: "Puerto Plata" },
+      { "@type": "Place", name: "Amber Cove" },
+      { "@type": "Place", name: "Taino Bay" },
+      { "@type": "Place", name: "Sosúa" },
+      { "@type": "Place", name: "Cabarete" },
+      { "@type": "Country", name: "Dominican Republic" },
+    ],
     telephone: phoneDisplay,
     email: "asistencia@perez-tours.com",
     url: "https://www.perez-tours.com",

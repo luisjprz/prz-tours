@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: tour.translation.seo_description || tour.translation.summary,
     alternates: {
       canonical: `/${lang}/tours/${slug}`,
-      languages: { es: `/es/tours/${slug}`, en: `/en/tours/${slug}` },
+      languages: { es: `/es/tours/${slug}`, en: `/en/tours/${slug}`, "x-default": `/en/tours/${slug}` },
     },
     openGraph: {
       title: tour.translation.title,
@@ -96,9 +96,35 @@ export default async function TourDetailPage({ params }: Props) {
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: dict.nav.home,
+        item: `https://www.perez-tours.com/${locale}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: dict.nav.tours,
+        item: `https://www.perez-tours.com/${locale}/tours`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: tour.translation.title,
+        item: `https://www.perez-tours.com/${locale}/tours/${slug}`,
+      },
+    ],
+  };
+
   return (
     <>
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
 
       <div className="bg-sand-50/50 py-8 sm:py-12">
         <div className="container-site">

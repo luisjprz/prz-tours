@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.transfers.subtitle,
     alternates: {
       canonical: `/${lang}/transfers`,
-      languages: { es: "/es/transfers", en: "/en/transfers" },
+      languages: { es: "/es/transfers", en: "/en/transfers", "x-default": "/en/transfers" },
     },
   };
 }
@@ -42,7 +42,7 @@ export default async function TransfersPage({ params }: Props) {
   return (
     <div className="bg-sand-50/50 py-12 sm:py-16">
       <div className="container-site">
-        <SectionHeading title={dict.transfers.title} subtitle={dict.transfers.subtitle} />
+        <SectionHeading as="h1" title={dict.transfers.title} subtitle={dict.transfers.subtitle} />
 
         <div className="mx-auto mt-10 max-w-5xl">
           <TransferTable locale={locale} dict={dict} routes={routes} />

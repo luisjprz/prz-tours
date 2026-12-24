@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 /** Dominio canónico (mismo que src/proxy.ts → CANONICAL_HOST). */
 const BASE = "https://www.perez-tours.com";
 
-const STATIC_ROUTES = ["", "/tours", "/transfers", "/about", "/contact", "/book", "/blog", "/track"];
+const STATIC_ROUTES = ["", "/tours", "/transfers", "/about", "/contact", "/book", "/blog"];
 
 const ESCAPE_RE = /[&<>"']/g;
 
