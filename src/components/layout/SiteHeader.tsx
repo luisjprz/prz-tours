@@ -132,7 +132,7 @@ async function SiteHeaderInner({ locale, dict }: Props) {
         <div className="flex items-center justify-end gap-1.5">
           <NotificationsBell labels={dict.notify} accountHref={`${base}/account`} />
           <Link
-            href={`${base}/tours`}
+            href={`${base}/book`}
             className="hidden h-10 items-center rounded-full bg-coral-700 px-5 text-sm font-bold text-white shadow-lg shadow-coral-500/30 transition hover:bg-coral-800 lg:inline-flex"
           >
             {dict.nav.bookNow}

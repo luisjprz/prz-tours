@@ -99,7 +99,7 @@ export default async function AboutPage({ params }: Props) {
                 <h2 className="font-display text-2xl font-extrabold text-ink-900">
                   {block.title}
                 </h2>
-                <p className="mt-3 leading-relaxed text-ink-700">{block.text}</p>
+                <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-700">{block.text}</p>
               </div>
             </div>
           ))}

@@ -49,12 +49,12 @@ export function PhoneInput({
   const full = `${dial}${number.replace(/\D/g, "")}`;
 
   return (
-    <span className="flex gap-2">
+    <span className="flex min-w-0 gap-2">
       <select
         aria-label={locale === "es" ? "Código de país" : "Country code"}
         value={index}
         onChange={(e) => setIndex(Number(e.target.value))}
-        className="h-12 w-[7.5rem] shrink-0 cursor-pointer rounded-xl border border-sand-200 bg-white px-2 text-sm font-semibold text-ink-900 outline-none transition focus:border-ocean-500"
+        className="h-12 w-[6.75rem] shrink-0 cursor-pointer rounded-xl border border-sand-200 bg-white px-2 text-sm font-semibold text-ink-900 outline-none transition focus:border-ocean-500"
       >
         {COUNTRY_DIALS.map((c, i) => (
           <option key={`${c.code}-${c.label}`} value={i}>
@@ -82,7 +82,7 @@ export function PhoneInput({
         value={number}
         onChange={(e) => setNumber(e.target.value.replace(/[^\d\s().-]/g, ""))}
         placeholder={placeholder ?? "809 555-0199"}
-        className={boxClass}
+        className={`${boxClass} min-w-0 flex-1`}
       />
     </span>
   );
