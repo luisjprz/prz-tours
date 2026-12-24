@@ -90,7 +90,7 @@ export default async function TransfersPage({ params }: Props) {
         <SectionHeading as="h1" title={dict.transfers.title} subtitle={dict.transfers.subtitle} />
 
         <div className="mx-auto mt-10 max-w-5xl">
-          <TransferTable locale={locale} dict={dict} routes={routes} />
+          <TransferTable locale={locale} labels={dict.transfers} routes={routes} />
           <p className="mt-4 text-center text-xs text-ink-500">{dict.transfers.footnote}</p>
         </div>
 

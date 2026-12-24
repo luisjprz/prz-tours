@@ -22,6 +22,7 @@ import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/types";
 import { DesktopLangSwitch } from "./DesktopLangSwitch";
 import { HeaderMiniLogo } from "./HeaderMiniLogo";
+import { HeaderServicePills } from "./HeaderServicePills";
 import { MobileMenu } from "./MobileMenu";
 import { NotificationsBell } from "./NotificationsBell";
 
@@ -33,19 +34,6 @@ type Props = {
 export function SiteHeader({ locale, dict }: Props) {
   return <SiteHeaderInner locale={locale} dict={dict} />;
 }
-
-const CompassIcon = (
-  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-    <circle cx="12" cy="12" r="9" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="m15.5 8.5-2.2 5-5 2.2 2.2-5 5-2.2z" />
-  </svg>
-);
-
-const TransferIcon = (
-  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M17 3l4 4-4 4M14 7h7M7 21l-4-4 4-4M10 17H3" />
-  </svg>
-);
 
 const UserIcon = (
   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -73,11 +61,6 @@ async function SiteHeaderInner({ locale, dict }: Props) {
     ...navLinks,
     accountLink,
   ];
-
-  const toursButtonClass =
-    "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-xl border border-ocean-200 bg-ocean-50 px-2.5 text-sm font-semibold text-ocean-800 transition hover:border-ocean-400 hover:bg-ocean-100";
-  const transfersButtonClass =
-    "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-xl border border-sand-200 bg-white px-2.5 text-sm font-semibold text-ink-700 transition hover:border-ocean-300 hover:text-ocean-700";
 
   return (
     <header className="sticky top-0 z-40 border-b border-sand-200/70 bg-white/95 backdrop-blur">
@@ -114,22 +97,11 @@ async function SiteHeaderInner({ locale, dict }: Props) {
         {/* Centro: logo + Tours | Traslados */}
         <div className="flex min-w-0 items-center justify-between gap-1 lg:justify-center lg:gap-3">
           <HeaderMiniLogo href={base} siteName={dict.meta.siteName} />
-          <Link
-            href={`${base}/tours`}
-            aria-label={dict.nav.tours}
-            className={toursButtonClass}
-          >
-            <span className="hidden sm:block">{CompassIcon}</span>
-            {dict.nav.tours}
-          </Link>
-          <Link
-            href={`${base}/transfers`}
-            aria-label={dict.nav.transfers}
-            className={transfersButtonClass}
-          >
-            <span className="hidden sm:block">{TransferIcon}</span>
-            {dict.nav.transfers}
-          </Link>
+          <HeaderServicePills
+            base={base}
+            toursLabel={dict.nav.tours}
+            transfersLabel={dict.nav.transfers}
+          />
         </div>
 
         {/* Derecha: idioma (lg+) · campana · Reservar · Cuenta */}
