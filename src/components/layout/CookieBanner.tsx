@@ -74,14 +74,14 @@ export function CookieBanner({
         <button
           type="button"
           onClick={() => decide("accepted")}
-          className="min-h-11 rounded-full bg-ocean-700 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-ocean-800"
+          className="min-h-11 rounded-xl bg-ocean-700 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-ocean-800"
         >
           {es ? "Aceptar" : "Accept"}
         </button>
         <button
           type="button"
           onClick={() => decide("rejected")}
-          className="min-h-11 rounded-full border border-sand-300 px-5 py-2.5 text-xs font-bold text-ink-700 transition hover:bg-sand-50"
+          className="min-h-11 rounded-xl border border-sand-300 px-5 py-2.5 text-xs font-semibold text-ink-700 transition hover:bg-sand-50"
         >
           {es ? "Rechazar" : "Reject"}
         </button>

@@ -118,12 +118,12 @@ export default async function TransfersPage({ params }: Props) {
           </p>
         </section>
 
-        <div className="mx-auto mt-12 max-w-3xl rounded-2xl bg-ocean-950 p-8 text-center text-white sm:p-10">
-          <h2 className="font-display text-2xl font-extrabold">{dict.transfers.ctaTitle}</h2>
+        <div className="mx-auto mt-12 max-w-3xl rounded-xl bg-ocean-950 p-8 text-center text-white sm:p-10">
+          <h2 className="font-display text-2xl font-bold">{dict.transfers.ctaTitle}</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-white/80">{dict.transfers.ctaBody}</p>
           <Link
             href={`/${locale}/book?type=transfer`}
-            className="mt-6 inline-flex h-12 items-center rounded-full bg-coral-700 px-8 font-display text-base font-bold text-white shadow-xl shadow-coral-500/30 transition hover:bg-coral-800"
+            className="mt-6 inline-flex h-12 items-center rounded-xl bg-coral-700 px-8 font-display text-base font-bold text-white shadow-xs transition hover:bg-coral-800"
           >
             {dict.transfers.ctaButton}
           </Link>

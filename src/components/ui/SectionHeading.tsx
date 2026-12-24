@@ -15,11 +15,11 @@ export function SectionHeading({ eyebrow, title, subtitle, align = "center", as 
   return (
     <div className={`max-w-2xl ${alignClass}`}>
       {eyebrow && (
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-coral-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-coral-600">
           {eyebrow}
         </p>
       )}
-      <Tag className="mt-2 font-display text-3xl font-extrabold text-ink-900 sm:text-4xl">
+      <Tag className="mt-2 font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
         {title}
       </Tag>
       {subtitle && (

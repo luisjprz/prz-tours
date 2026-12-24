@@ -56,7 +56,7 @@ export function Hero({ locale, dict, stats }: Props) {
         <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] backdrop-blur">
           {dict.hero.badge}
         </p>
-        <h1 className="max-w-3xl font-display text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl [@media(max-height:760px)]:text-[1.75rem]">
+        <h1 className="max-w-3xl font-display text-3xl font-bold tracking-tight leading-tight sm:text-4xl lg:text-5xl [@media(max-height:760px)]:text-[1.75rem]">
           {dict.hero.title}
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg [@media(max-height:760px)]:text-sm">
@@ -66,13 +66,13 @@ export function Hero({ locale, dict, stats }: Props) {
         <div className="flex flex-wrap justify-center gap-3 [@media(max-height:760px)]:mt-1">
           <Link
             href={`${base}/tours`}
-            className="inline-flex h-12 items-center rounded-full bg-coral-700 px-7 font-display text-base font-bold text-white shadow-xl shadow-coral-500/30 transition hover:bg-coral-800"
+            className="inline-flex h-12 items-center rounded-xl bg-coral-700 px-7 font-display text-base font-bold text-white shadow-sm transition hover:bg-coral-800"
           >
             {dict.hero.ctaPrimary}
           </Link>
           <Link
             href={`${base}/transfers`}
-            className="inline-flex h-12 items-center rounded-full border border-white/40 bg-white/10 px-7 font-display text-base font-bold text-white backdrop-blur transition hover:bg-white/20 max-[380px]:hidden"
+            className="inline-flex h-12 items-center rounded-xl border border-white/40 bg-white/10 px-7 font-display text-base font-semibold text-white backdrop-blur transition hover:bg-white/20 max-[380px]:hidden"
           >
             {dict.hero.ctaSecondary}
           </Link>
@@ -87,7 +87,7 @@ export function Hero({ locale, dict, stats }: Props) {
           ].map((s) => (
             <div key={s.label}>
               <dt className="sr-only">{s.label}</dt>
-              <dd className="font-display text-2xl font-extrabold sm:text-3xl">{s.value}</dd>
+              <dd className="font-display text-2xl font-bold sm:text-3xl">{s.value}</dd>
               <dd className="mt-1 text-xs text-white/70">{s.label}</dd>
             </div>
           ))}

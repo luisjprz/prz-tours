@@ -42,7 +42,7 @@ export function ContactForm({ locale, contact: t }: { locale: Locale; contact: D
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </span>
-        <h3 className="mt-4 font-display text-2xl font-extrabold text-ink-900">
+        <h3 className="mt-4 font-display text-2xl font-bold text-ink-900">
           {t.successTitle}
         </h3>
         <p className="mt-2 text-sm text-ink-600">{t.successBody}</p>
@@ -107,7 +107,7 @@ export function ContactForm({ locale, contact: t }: { locale: Locale; contact: D
           rows={5}
           required
           placeholder={t.messagePlaceholder}
-          className="w-full rounded-xl border border-sand-200 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-ink-500/60 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100"
+          className="w-full rounded-xl border border-sand-200 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-ink-500 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100"
         />
         <FieldError message={errors.message && resolveError(t, errors.message)} />
       </div>
@@ -115,7 +115,7 @@ export function ContactForm({ locale, contact: t }: { locale: Locale; contact: D
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-12 items-center justify-center rounded-full bg-ocean-600 px-8 font-display text-base font-bold text-white shadow-lg transition hover:bg-ocean-700 disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex h-12 items-center justify-center rounded-xl bg-ocean-600 px-8 font-display text-base font-bold text-white shadow-lg transition hover:bg-ocean-700 disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? t.submitting : t.submit}
       </button>

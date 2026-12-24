@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TourCard, categoryLabel } from "@/components/tours/TourCard";
+import { TourCard, CategoryGlyph, categoryLabel } from "@/components/tours/TourCard";
 import { listActiveCategories, listPublishedTours } from "@/lib/db/tours";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import type { Locale } from "@/types";
@@ -126,13 +126,14 @@ export default async function ToursPage({ params, searchParams }: Props) {
                 key={cat.slug}
                 href={filterLink(cat.slug)}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition ${
                   active
                     ? "bg-ocean-700 text-white"
                     : "bg-white text-ink-700 ring-1 ring-sand-200 hover:ring-ocean-300"
                 }`}
               >
-                {cat.icon} {cat.label || categoryLabel(cat.slug, dict.tours)}
+                <CategoryGlyph category={cat.slug} size={16} />
+                {cat.label || categoryLabel(cat.slug, dict.tours)}
               </Link>
             );
           })}
@@ -179,8 +180,8 @@ export default async function ToursPage({ params, searchParams }: Props) {
           </p>
         </section>
 
-        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-dashed border-ocean-300 bg-ocean-50 p-8 text-center">
-          <h2 className="font-display text-xl font-extrabold text-ink-900">
+        <div className="mx-auto mt-12 max-w-3xl rounded-xl border border-dashed border-ocean-300 bg-ocean-50 p-8 text-center">
+          <h2 className="font-display text-xl font-bold text-ink-900">
             {dict.booking.customCtaTitle}
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-ink-600">
@@ -188,7 +189,7 @@ export default async function ToursPage({ params, searchParams }: Props) {
           </p>
           <Link
             href={`/${locale}/book?type=custom`}
-            className="mt-5 inline-flex h-11 items-center rounded-full bg-ocean-700 px-6 text-sm font-bold text-white transition hover:bg-ocean-800"
+            className="mt-5 inline-flex h-11 items-center rounded-xl bg-ocean-700 px-6 text-sm font-semibold text-white transition hover:bg-ocean-800"
           >
             {dict.booking.customCtaButton}
           </Link>

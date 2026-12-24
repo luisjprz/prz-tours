@@ -73,25 +73,25 @@ async function SiteHeaderInner({ locale, dict }: Props) {
   ];
 
   const toursButtonClass =
-    "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full border border-ocean-200 bg-ocean-50 px-2.5 text-sm font-bold text-ocean-800 transition hover:border-ocean-400 hover:bg-ocean-100";
+    "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-xl border border-ocean-200 bg-ocean-50 px-2.5 text-sm font-semibold text-ocean-800 transition hover:border-ocean-400 hover:bg-ocean-100";
   const transfersButtonClass =
-    "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full border border-sand-200 bg-white px-2.5 text-sm font-bold text-ink-700 transition hover:border-ocean-300 hover:text-ocean-700";
+    "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-xl border border-sand-200 bg-white px-2.5 text-sm font-semibold text-ink-700 transition hover:border-ocean-300 hover:text-ocean-700";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200/70 bg-white/90 backdrop-blur">
-      <div className="container-site grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:grid-cols-[1fr_auto_1fr] lg:h-24 lg:gap-x-10 lg:py-0">
+    <header className="sticky top-0 z-40 border-b border-sand-200/70 bg-white/95 backdrop-blur">
+      <div className="container-site grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:grid-cols-[1fr_auto_1fr] lg:h-20 lg:gap-x-10 lg:py-0">
         {/* Izquierda (escritorio): burger (menú con idioma) + navegación */}
         <div className="flex min-w-0 items-center gap-2">
           <MobileMenu
             locale={locale}
             dict={dict.nav}
             links={menuLinks}
-            bookHref={`${base}/tours`}
+            bookHref={`${base}/book`}
           />
           <nav className="hidden items-center gap-1 lg:flex" aria-label={dict.nav.menu}>
             <Link
               href={base}
-              className="rounded-full px-3 py-2 text-sm font-semibold text-ink-700 transition hover:bg-sand-100 hover:text-ocean-700"
+              className="rounded-xl px-3 py-2 text-sm font-semibold text-ink-700 transition hover:bg-sand-100 hover:text-ocean-700"
             >
               {dict.nav.home}
             </Link>
@@ -99,7 +99,7 @@ async function SiteHeaderInner({ locale, dict }: Props) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3 py-2 text-sm font-semibold text-ink-700 transition hover:bg-sand-100 hover:text-ocean-700"
+                className="rounded-xl px-3 py-2 text-sm font-semibold text-ink-700 transition hover:bg-sand-100 hover:text-ocean-700"
               >
                 {link.label}
               </Link>
@@ -133,14 +133,14 @@ async function SiteHeaderInner({ locale, dict }: Props) {
           <NotificationsBell labels={dict.notify} accountHref={`${base}/account`} />
           <Link
             href={`${base}/book`}
-            className="hidden h-10 items-center rounded-full bg-coral-700 px-5 text-sm font-bold text-white shadow-lg shadow-coral-500/30 transition hover:bg-coral-800 lg:inline-flex"
+            className="hidden h-10 items-center rounded-xl bg-coral-700 px-5 text-sm font-semibold text-white shadow-xs transition hover:bg-coral-800 lg:inline-flex"
           >
             {dict.nav.bookNow}
           </Link>
           <Link
             href={accountLink.href}
             aria-label={accountLink.label}
-            className="hidden h-10 items-center gap-1.5 rounded-full border border-sand-200 bg-white px-3 text-sm font-bold text-ink-700 transition hover:border-ocean-300 hover:text-ocean-700 sm:inline-flex"
+            className="hidden h-10 items-center gap-1.5 rounded-xl border border-sand-200 bg-white px-3 text-sm font-semibold text-ink-700 transition hover:border-ocean-300 hover:text-ocean-700 sm:inline-flex"
           >
             {UserIcon}
             <span className="hidden xl:inline">
