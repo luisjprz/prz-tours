@@ -233,19 +233,19 @@ export const tours = [
           "Fortaleza de San Felipe, Umbrella Street, ron Brugal y el Museo del Ámbar con guía experto.",
         description:
           "Explora la cultura vibrante, la historia fascinante y el encanto inigualable de Puerto Plata de la mano de nuestro guía local experto. Este recorrido te lleva al corazón de una de las ciudades costeras más hermosas de República Dominicana, donde la arquitectura colonial se encuentra con la vida caribeña colorida.\n\nCamina por las calles históricas del centro y descubre lugares icónicos como la Fortaleza de San Felipe, una fortaleza española del siglo XVI que domina el Atlántico, construida para proteger la ciudad de piratas e invasores. Pasea por el Parque Central rodeado de edificios de estilo victoriano, visita la Catedral de San Felipe y disfruta de la cálida hospitalidad de su gente.\n\nLa aventura continúa con la famosa Umbrella Street y Pink Street, dos de los puntos más fotografiados del Caribe. Disfruta de una cata guiada en la fábrica de ron Brugal, donde aprenderás cómo se fabrica uno de los rones más populares del país, y explora el Museo del Ámbar, hogar de fascinantes fósiles ancestrales atrapados en resina dorada.\n\nIdeal para viajeros que quieran conectar con la cultura local, disfrutar de la historia y capturar las fotos más icónicas de Puerto Plata. Ya sea que llegues en un crucero o que te hospedes en la ciudad, este tour promete una mezcla perfecta de aprendizaje, ocio y descubrimiento.",
-        seoTitle: "City Tour Puerto Plata con guía | Desde $40",
+        seoTitle: "City Tour Privado en Puerto Plata | Desde $50",
         seoDescription:
-          "Recorre el centro histórico de Puerto Plata: Fortaleza de San Felipe, Umbrella Street, Pink Street, fábrica de ron Brugal y Museo del Ámbar. Desde $40 por persona.",
+          "Recorrido privado de medio día en Puerto Plata desde Amber Cove, Taino Bay o tu hotel: Fortaleza San Felipe, Umbrella Street, Parque Central y ron.",
       },
       en: {
         title: "Puerto Plata City Tour",
         summary:
           "San Felipe Fortress, Umbrella Street, Brugal rum and the Amber Museum with an expert local guide.",
         description:
-          "Explore the vibrant culture, fascinating history and breathtaking charm of Puerto Plata with your expert local guide. This city tour takes you through the heart of one of the Dominican Republic's most beautiful coastal towns, where colonial architecture meets colourful Caribbean life.\n\nWalk the historic streets of downtown and discover iconic landmarks such as the San Felipe Fortress, a 16th-century Spanish stronghold overlooking the Atlantic Ocean, built to protect the city from pirates and invaders. Stroll through the lively Central Park surrounded by Victorian-style buildings, visit the Cathedral of San Felipe and experience the warm hospitality of the local people.\n\nYour adventure continues at the famous Umbrella Street and Pink Street — two of the most Instagram-worthy spots in the Caribbean. Enjoy a guided tasting at the Brugal rum factory, where you'll learn how one of the country's most popular rums is made, and explore the Amber Museum, home to fascinating ancient fossils trapped in golden resin. Along the colourful boulevard you'll find plenty of chances to browse handmade crafts, jewellery and local souvenirs.\n\nIdeal for travellers who want to connect with local culture, enjoy history and capture unforgettable photos of the city's most iconic attractions. Whether you're arriving from a cruise ship or staying in town, this tour promises a perfect blend of learning, leisure and discovery.",
-        seoTitle: "Puerto Plata City Tour with Guide | From $40",
+          "Explore the culture, history, and coastal landmarks of Puerto Plata with your local guide. This private city tour takes you through the center of one of the Dominican Republic's oldest coastal towns, where colonial architecture meets daily Caribbean life.\n\nWalk the historic streets of downtown and visit San Felipe Fortress, a 16th century Spanish stronghold overlooking the Atlantic Ocean. Stroll through Central Park surrounded by Victorian style buildings, visit the Cathedral of San Felipe, and meet local artisans.\n\nYour route continues at Umbrella Street and Pink Street, two of the most photographed lanes in Puerto Plata. Enjoy a guided tasting at the Brugal rum factory and explore the Amber Museum, home to ancient fossils preserved in golden resin.\n\nIdeal for cruise passengers arriving at Amber Cove or Taino Bay and resort guests looking for a half day cultural tour with private transport.",
+        seoTitle: "Puerto Plata Private City Tour | From $50",
         seoDescription:
-          "Walk historic downtown Puerto Plata: San Felipe Fortress, Umbrella Street, Pink Street, Brugal rum factory and the Amber Museum. From $40 per person.",
+          "Private half day Puerto Plata tour from Amber Cove, Taino Bay, or your hotel. Visit San Felipe Fortress, Umbrella Street, Central Park, and a rum tasting.",
       },
     },
     images: [
@@ -700,7 +700,7 @@ export const transferRoutes = [
     destination: "Puerto Plata",
     price15: 140,
     price611: 160,
-    priceNote: "Rango $140–160 (1–5 pax) · $160–180 (6–11 pax)",
+    priceNote: "Rango $140 a $160 (1 a 5 personas) · $160 a $180 (6 a 11 personas)",
     sortOrder: 7,
   },
 ];
@@ -724,7 +724,7 @@ export const testimonials = [
     textEs:
       "Hicimos el city tour saliendo del crucero y fue perfecto. Nos mostró todo el centro histórico con muy buenas recomendaciones. El transfer desde el puerto fue puntual.",
     textEn:
-      "We did the city tour straight from the cruise ship and it was perfect. He showed us all of the historic centre with great recommendations. The port transfer was punctual.",
+      "We did the city tour straight from the cruise ship and it was perfect. He showed us all of the historic center with great recommendations. The port transfer was punctual.",
   },
   {
     authorName: "James R.",

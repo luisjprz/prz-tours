@@ -80,7 +80,7 @@ const ES: Legales = {
       {
         subtitulo: "Cookies que usamos",
         texto:
-          "• prz_session — mantiene tu sesión iniciada.\n• prz_oauth_state — protege el inicio de sesión con Google contra ataques.\n• reto WebAuthn — en tu navegador, para el inicio de sesión con huella/llave de seguridad.\n• prz_cookie_consent — recuerda tu decisión en este aviso.",
+          "• prz_session: mantiene tu sesión iniciada.\n• prz_oauth_state: protege el inicio de sesión con Google contra ataques.\n• reto WebAuthn: en tu navegador, para el inicio de sesión con huella o llave de seguridad.\n• prz_cookie_consent: recuerda tu decisión en este aviso.",
       },
       {
         subtitulo: "Cómo controlarlas",
@@ -154,7 +154,7 @@ const EN: Legales = {
       {
         subtitulo: "Cookies we use",
         texto:
-          "• prz_session — keeps you signed in.\n• prz_oauth_state — protects Google sign-in from attacks.\n• WebAuthn challenge — in your browser, for fingerprint/security-key sign-in.\n• prz_cookie_consent — remembers your choice on this notice.",
+          "• prz_session: keeps you signed in.\n• prz_oauth_state: protects Google sign in from attacks.\n• WebAuthn challenge: in your browser, for fingerprint or security key sign in.\n• prz_cookie_consent: remembers your choice on this notice.",
       },
       {
         subtitulo: "How to control them",

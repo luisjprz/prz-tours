@@ -41,8 +41,8 @@ export default async function ContactPage({ params }: Props) {
     getDictionary(locale),
     getSetting("phone_display", DEFAULT_PHONE_DISPLAY),
     getSetting("email", DEFAULT_EMAIL),
-    getSetting("address", "Puerto Plata, República Dominicana"),
-    getSetting(`hours_${locale}`, locale === "es" ? "Lun – Sáb · 7:00 AM – 8:00 PM" : "Mon – Sat · 7:00 AM – 8:00 PM"),
+    getSetting("address", locale === "es" ? "Puerto Plata, República Dominicana" : "Puerto Plata, Dominican Republic"),
+    getSetting(`hours_${locale}`, locale === "es" ? "Lun a Sáb · 7:00 AM a 8:00 PM" : "Mon to Sat · 7:00 AM to 8:00 PM"),
     getSetting("whatsapp", DEFAULT_WHATSAPP),
     listPublishedFaqs(locale),
   ]);

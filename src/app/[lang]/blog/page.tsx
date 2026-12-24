@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { listPublishedArticles } from "@/lib/db/articles";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
 import type { Locale } from "@/types";
 
 type Props = {
@@ -18,11 +18,14 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const dict = await getDictionary(lang);
-  const title = lang === "es" ? "Blog de viajes" : "Travel blog";
+  const es = lang === "es";
+  const title = es ? "Guías de viaje en Puerto Plata" : "Puerto Plata Travel Guides & Tips";
+  const description = es
+    ? "Guías prácticas para visitar Puerto Plata, Amber Cove, Taino Bay y las Cascadas de Damajagua con consejos locales de horario, ropa y traslados."
+    : "Practical local guides for Puerto Plata, Amber Cove, Taino Bay, and the Damajagua Waterfalls with timing, packing, and private tour tips.";
   return {
     title,
-    description: dict.meta.defaultDescription,
+    description,
     alternates: {
       canonical: `/${lang}/blog`,
       languages: { es: "/es/blog", en: "/en/blog", "x-default": "/en/blog" },

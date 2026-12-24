@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TourCard, categoryLabel } from "@/components/tours/TourCard";
 import { listActiveCategories, listPublishedTours } from "@/lib/db/tours";
@@ -19,10 +20,12 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const dict = await getDictionary(lang);
+  const es = lang === "es";
   return {
-    title: dict.tours.title,
-    description: dict.tours.subtitle,
+    title: es ? "Tours Privados en Puerto Plata" : "Puerto Plata Private Tours & Excursions",
+    description: es
+      ? "Reserva excursiones privadas en Puerto Plata desde Amber Cove, Taino Bay o tu hotel: Damajagua, City Tour, Cayo Arena, ATV y Monkey Jungle."
+      : "Book private Puerto Plata tours from Amber Cove, Taino Bay, or your resort: Damajagua Waterfalls, City Tour, Cayo Arena, ATV, and Monkey Jungle.",
     alternates: {
       canonical: `/${lang}/tours`,
       languages: { es: "/es/tours", en: "/en/tours", "x-default": "/en/tours" },
@@ -57,8 +60,50 @@ export default async function ToursPage({ params, searchParams }: Props) {
   const filterLink = (cat?: string) =>
     cat ? `${base}?categoria=${cat}` : base;
 
+  const es = locale === "es";
+  const faqs = es
+    ? [
+        {
+          q: "¿Recogen directamente en Amber Cove y Taino Bay?",
+          a: "Sí. Coordinamos la recogida justo fuera de las terminales de cruceros Amber Cove y Taino Bay según la hora de atraque de tu barco.",
+        },
+        {
+          q: "¿Cómo aseguran el regreso a tiempo al crucero?",
+          a: "Cada excursión es privada para tu grupo y planificamos el itinerario con margen amplio antes de la hora límite de embarque.",
+        },
+        {
+          q: "¿Cómo se reservan y pagan los tours?",
+          a: "Puedes reservar en línea pagando con PayPal o tarjeta, o elegir pago en efectivo el día del tour y confirmar por WhatsApp al +1 (809) 481-2250.",
+        },
+      ]
+    : [
+        {
+          q: "Do you pick up directly at Amber Cove and Taino Bay?",
+          a: "Yes. We coordinate direct pickups outside both Amber Cove and Taino Bay cruise terminals timed to your ship docking schedule.",
+        },
+        {
+          q: "How do you guarantee on time return to the ship?",
+          a: "Every excursion is private for your group and scheduled around your all aboard time with comfortable return margin.",
+        },
+        {
+          q: "How can we book and pay for a private tour?",
+          a: "You can book online with PayPal or card, or choose cash on tour day and coordinate directly on WhatsApp at +1 (809) 481-2250.",
+        },
+      ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+
   return (
     <div className="bg-sand-50/50 py-12 sm:py-16">
+      <JsonLd data={faqJsonLd} />
       <div className="container-site">
         <SectionHeading as="h1" title={dict.tours.title} subtitle={dict.tours.subtitle} />
 
@@ -109,6 +154,30 @@ export default async function ToursPage({ params, searchParams }: Props) {
             ))}
           </div>
         )}
+
+        <section className="mx-auto mt-12 max-w-5xl rounded-2xl border border-sand-200 bg-white p-6 sm:p-8">
+          <h2 className="font-display text-xl font-bold text-ink-900">
+            {es ? "Preguntas frecuentes sobre excursiones" : "Puerto Plata private tours quick answers"}
+          </h2>
+          <dl className="mt-5 grid gap-5 md:grid-cols-3">
+            {faqs.map((item) => (
+              <div key={item.q}>
+                <dt className="font-display text-sm font-bold text-ink-900">{item.q}</dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-ink-600">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 border-t border-sand-100 pt-4 text-sm text-ink-600">
+            {es ? "¿Llegas por avión o quieres planear tu día en tierra? " : "Arriving by air or planning your day in Puerto Plata? "}
+            <Link href={`/${locale}/transfers`} className="font-semibold text-ocean-700 underline">
+              {es ? "Ver traslados privados de aeropuerto" : "See private airport transfers"}
+            </Link>
+            {" · "}
+            <Link href={`/${locale}/blog`} className="font-semibold text-ocean-700 underline">
+              {es ? "Leer guías de viaje" : "Read our travel guides"}
+            </Link>
+          </p>
+        </section>
 
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-dashed border-ocean-300 bg-ocean-50 p-8 text-center">
           <h2 className="font-display text-xl font-extrabold text-ink-900">

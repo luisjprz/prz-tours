@@ -150,6 +150,7 @@ try {
   await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 80, y: 380 }] });
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await mobileDialog.getByText("2 / 3", { exact: true }).waitFor();
+  await mobile.clock.runFor(100);
   await mobileDialog.getByRole("button", { name: "Next", exact: true }).tap();
   await mobile.clock.runFor(500);
   await mobileDialog.getByText("3 / 3", { exact: true }).waitFor({ timeout: 5000 });

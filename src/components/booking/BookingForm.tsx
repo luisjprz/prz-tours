@@ -472,7 +472,7 @@ export function BookingForm({
               </option>
               {routes.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.label} · ${r.price15}–${r.price611}
+                  {r.label} · ${r.price15} to ${r.price611}
                 </option>
               ))}
             </select>

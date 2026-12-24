@@ -21,18 +21,18 @@ export function Hero({ locale, dict, stats }: Props) {
 
   const heroSlides = es
     ? [
-        { src: "/img/hero/hero-1.jpg", alt: "Cayo Arena, Paradise Island", caption: "Paradise Island (Cayo Arena) — Aguas cristalinas y arena blanca" },
-        { src: "/img/hero/hero-2.jpg", alt: "Cascadas de Damajagua", caption: "Cascadas de Damajagua — Aventura y naturaleza" },
-        { src: "/img/hero/hero-3.jpg", alt: "Aventura en ATV", caption: "Aventura en ATV — Diversión por la montaña" },
-        { src: "/img/hero/hero-4.jpg", alt: "City Tour Puerto Plata", caption: "City Tour Puerto Plata — Historia y cultura" },
-        { src: "/img/hero/hero-5.jpg", alt: "Monkey Jungle", caption: "Monkey Jungle — Encuentro con monos ardilla" },
+        { src: "/img/hero/hero-1.jpg", alt: "Cayo Arena, Paradise Island", caption: "Paradise Island (Cayo Arena): aguas cristalinas y arena blanca" },
+        { src: "/img/hero/hero-2.jpg", alt: "Cascadas de Damajagua", caption: "Cascadas de Damajagua: aventura y naturaleza" },
+        { src: "/img/hero/hero-3.jpg", alt: "Aventura en ATV", caption: "Aventura en ATV: senderos de montaña y campo" },
+        { src: "/img/hero/hero-4.jpg", alt: "City Tour Puerto Plata", caption: "City Tour Puerto Plata: historia y cultura" },
+        { src: "/img/hero/hero-5.jpg", alt: "Monkey Jungle", caption: "Monkey Jungle: encuentro con monos ardilla" },
       ]
     : [
-        { src: "/img/hero/hero-1.jpg", alt: "Cayo Arena, Paradise Island", caption: "Paradise Island (Cayo Arena) — Crystal-clear water and white sand" },
-        { src: "/img/hero/hero-2.jpg", alt: "Damajagua Waterfalls", caption: "Damajagua Waterfalls — Adventure and nature" },
-        { src: "/img/hero/hero-3.jpg", alt: "ATV Adventure", caption: "ATV Adventure — Mountain trails and countryside" },
-        { src: "/img/hero/hero-4.jpg", alt: "Puerto Plata City Tour", caption: "Puerto Plata City Tour — History and culture" },
-        { src: "/img/hero/hero-5.jpg", alt: "Monkey Jungle", caption: "Monkey Jungle — Squirrel monkey sanctuary" },
+        { src: "/img/hero/hero-1.jpg", alt: "Cayo Arena, Paradise Island", caption: "Paradise Island (Cayo Arena): crystal clear water and white sand" },
+        { src: "/img/hero/hero-2.jpg", alt: "Damajagua Waterfalls", caption: "Damajagua Waterfalls: canyon trails and natural pools" },
+        { src: "/img/hero/hero-3.jpg", alt: "ATV Adventure", caption: "ATV Adventure: mountain trails and countryside" },
+        { src: "/img/hero/hero-4.jpg", alt: "Puerto Plata City Tour", caption: "Puerto Plata City Tour: history and culture" },
+        { src: "/img/hero/hero-5.jpg", alt: "Monkey Jungle", caption: "Monkey Jungle: squirrel monkey sanctuary" },
       ];
 
   return (
@@ -81,9 +81,9 @@ export function Hero({ locale, dict, stats }: Props) {
         <dl className="grid w-full max-w-2xl grid-cols-2 gap-6 sm:grid-cols-4 [@media(max-height:760px)]:hidden">
           {[
             { value: String(stats.tours), label: dict.hero.statTours },
-            { value: "10+", label: dict.hero.statYears },
-            { value: "2.5k+", label: dict.hero.statGuests },
-            { value: "4.9★", label: dict.hero.statRating },
+            { value: "2", label: dict.hero.statYears },
+            { value: "5", label: dict.hero.statGuests },
+            { value: "100%", label: dict.hero.statRating },
           ].map((s) => (
             <div key={s.label}>
               <dt className="sr-only">{s.label}</dt>

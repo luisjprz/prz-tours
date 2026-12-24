@@ -34,7 +34,7 @@ export function WhyUs({ dict }: { dict: Dictionary }) {
       <div className="container-site">
         <SectionHeading title={dict.home.whyUsTitle} subtitle={dict.home.whyUsSubtitle} />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {items.map((item, i) => (
+          {items.map((item) => (
             <div
               key={item.title}
               className="group relative overflow-hidden rounded-3xl border border-sand-200 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -48,10 +48,7 @@ export function WhyUs({ dict }: { dict: Dictionary }) {
                   {item.icon}
                 </svg>
               </span>
-              <p className="mt-5 text-xs font-bold uppercase tracking-widest text-coral-700">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-1 font-display text-xl font-extrabold text-ink-900">{item.title}</h3>
+              <h3 className="mt-5 font-display text-xl font-extrabold text-ink-900">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.text}</p>
             </div>
           ))}

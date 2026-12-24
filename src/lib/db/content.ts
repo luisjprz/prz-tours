@@ -37,10 +37,15 @@ export async function listPublishedTransferRoutes(locale: Locale): Promise<Trans
      ORDER BY sort_order ASC, id ASC`,
   );
   return routes.map(({ approved_price_note_en, ...route }) => {
-    if (locale !== "en") return route;
+    if (locale !== "en") {
+      return {
+        ...route,
+        price_note: route.price_note ? route.price_note.replace(/\s*[–—-]\s*/g, " a ") : null,
+      };
+    }
     const rawNote = approved_price_note_en ?? route.price_note;
     const priceNote = rawNote
-      ? rawNote.replace(/^Rango\s+/i, "Range ").replace(/\bpax\b/gi, "guests")
+      ? rawNote.replace(/^Rango\s+/i, "Rate ").replace(/\bpax\b/gi, "guests").replace(/\s*[–—-]\s*/g, " to ")
       : null;
     return {
       ...route,
