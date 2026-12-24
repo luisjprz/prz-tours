@@ -34,7 +34,7 @@ export function HomeTours({ locale, dict, tours }: Props) {
         <div className="mt-10 text-center">
           <Link
             href={`/${locale}/tours`}
-            className="inline-flex h-12 items-center rounded-full border-2 border-ocean-600 px-8 font-display text-base font-bold text-ocean-700 transition hover:bg-ocean-600 hover:text-white"
+            className="inline-flex h-12 items-center rounded-xl border-2 border-ocean-600 px-8 font-display text-base font-semibold text-ocean-700 transition hover:bg-ocean-600 hover:text-white"
           >
             {dict.common.viewAllTours}
           </Link>

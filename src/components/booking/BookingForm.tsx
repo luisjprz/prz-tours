@@ -244,6 +244,23 @@ export function BookingForm({
   const [tourSel, setTourSel] = useState(
     draft?.tourId ?? (preselectedTourId ? String(preselectedTourId) : ""),
   );
+  const [routeSel, setRouteSel] = useState(
+    draft?.transferRouteId ?? (preselectedRouteId ? String(preselectedRouteId) : ""),
+  );
+  const [guestsCount, setGuestsCount] = useState<number>(() =>
+    Math.max(kind === "transfer" ? 1 : 2, Number(draft?.guests ?? 2) || 2),
+  );
+  const estimatedTotal = useMemo(() => {
+    if (kind === "tour") {
+      const tour = tours.find((x) => String(x.id) === tourSel);
+      return tour ? tour.price * Math.max(2, guestsCount) : null;
+    }
+    if (kind === "transfer") {
+      const route = routes.find((x) => String(x.id) === routeSel);
+      return route ? (guestsCount <= 5 ? route.price15 : route.price611) : null;
+    }
+    return null;
+  }, [kind, tours, routes, tourSel, routeSel, guestsCount]);
 
   if (state.ok) {
     return (
@@ -464,7 +481,8 @@ export function BookingForm({
               id="transferRouteId"
               name="transferRouteId"
               required
-              defaultValue={draft?.transferRouteId ?? preselectedRouteId ?? ""}
+              value={routeSel}
+              onChange={(e) => setRouteSel(e.target.value)}
               className={inputClass}
             >
               <option value="" disabled>
@@ -540,7 +558,8 @@ export function BookingForm({
                 name="guests"
                 type="number"
                 min={1}
-                defaultValue={draft?.guests ?? 2}
+                value={guestsCount}
+                onChange={(e) => setGuestsCount(Math.max(1, Number(e.target.value) || 1))}
                 required
                 className={inputClass}
               />
@@ -550,7 +569,8 @@ export function BookingForm({
                 name="guests"
                 type="number"
                 min={2}
-                defaultValue={draft?.guests ?? 2}
+                value={guestsCount}
+                onChange={(e) => setGuestsCount(Math.max(2, Number(e.target.value) || 2))}
                 required
                 className={inputClass}
               />
@@ -563,6 +583,17 @@ export function BookingForm({
             <FieldError message={errors.guests && resolveError(t, errors.guests)} />
           </div>
         </div>
+
+        {estimatedTotal !== null && (
+          <div className="flex items-center justify-between rounded-xl border border-ocean-200 bg-ocean-50 px-4 py-3 text-sm">
+            <span className="font-semibold text-ink-700">
+              {locale === "es" ? "Total estimado" : "Estimated total"}
+            </span>
+            <span className="font-display text-lg font-bold text-ocean-900">
+              ${estimatedTotal} USD
+            </span>
+          </div>
+        )}
 
         <div>
           <label htmlFor="customerName" className="mb-1.5 block text-sm font-bold text-ink-900">
@@ -614,100 +645,118 @@ export function BookingForm({
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="hotel" className="mb-1.5 block text-sm font-bold text-ink-900">
-              {t.hotelLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
-            </label>
-            <input id="hotel" name="hotel" type="text" maxLength={160} defaultValue={draft?.hotel ?? ""} placeholder={t.hotelPlaceholder} className={inputClass} />
-            <p className="mt-1 text-xs text-ink-500">{t.hotelHint}</p>
-          </div>
-          <div>
-            <label htmlFor="cruisePort" className="mb-1.5 block text-sm font-bold text-ink-900">
-              {t.cruisePortLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
-            </label>
-            <select
-              id="cruisePort"
-              name="cruisePort"
-              value={cruisePort}
-              onChange={(e) => setCruisePort(e.target.value)}
-              className={inputClass}
-            >
-              <option value="">{t.cruisePortPlaceholder}</option>
-              {CRUISE_TERMINALS.map((port) => (
-                <option key={port} value={port}>
-                  {port}
-                </option>
-              ))}
-            </select>
-            <p className="mt-1 text-xs text-ink-500">{t.cruisePortHint}</p>
-            <FieldError message={errors.cruisePort && resolveError(t, errors.cruisePort)} />
-          </div>
-          {cruisePort && (
+        <details
+          open={Boolean(
+            draft?.hotel ||
+              draft?.cruisePort ||
+              draft?.pickupTime ||
+              draft?.promoCode ||
+              draft?.notes,
+          )}
+          className="rounded-xl border border-sand-200 bg-sand-50/70 p-4"
+        >
+          <summary className="cursor-pointer select-none font-display text-sm font-semibold text-ink-900">
+            {locale === "es"
+              ? "Detalles opcionales de recogida, cupón y notas"
+              : "Optional pickup details, promo code & notes"}
+          </summary>
+          <div className="mt-4 grid gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="hotel" className="mb-1.5 block text-sm font-bold text-ink-900">
+                  {t.hotelLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
+                </label>
+                <input id="hotel" name="hotel" type="text" maxLength={160} defaultValue={draft?.hotel ?? ""} placeholder={t.hotelPlaceholder} className={inputClass} />
+                <p className="mt-1 text-xs text-ink-500">{t.hotelHint}</p>
+              </div>
+              <div>
+                <label htmlFor="cruisePort" className="mb-1.5 block text-sm font-bold text-ink-900">
+                  {t.cruisePortLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
+                </label>
+                <select
+                  id="cruisePort"
+                  name="cruisePort"
+                  value={cruisePort}
+                  onChange={(e) => setCruisePort(e.target.value)}
+                  className={inputClass}
+                >
+                  <option value="">{t.cruisePortPlaceholder}</option>
+                  {CRUISE_TERMINALS.map((port) => (
+                    <option key={port} value={port}>
+                      {port}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1 text-xs text-ink-500">{t.cruisePortHint}</p>
+                <FieldError message={errors.cruisePort && resolveError(t, errors.cruisePort)} />
+              </div>
+              {cruisePort && (
+                <div>
+                  <label htmlFor="shipName" className="mb-1.5 block text-sm font-bold text-ink-900">
+                    {t.shipNameLabel}{" "}
+                    <span className="text-coral-700" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="shipName"
+                    name="shipName"
+                    type="text"
+                    maxLength={160}
+                    required
+                    defaultValue={draft?.shipName ?? ""}
+                    placeholder={t.shipNamePlaceholder}
+                    className={inputClass}
+                  />
+                  <FieldError message={errors.shipName && resolveError(t, errors.shipName)} />
+                </div>
+              )}
+            </div>
+
             <div>
-              <label htmlFor="shipName" className="mb-1.5 block text-sm font-bold text-ink-900">
-                {t.shipNameLabel}{" "}
-                <span className="text-coral-700" aria-hidden="true">*</span>
+              <label htmlFor="pickupTime-button" className="mb-1.5 block text-sm font-bold text-ink-900">
+                {t.pickupTimeLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
+              </label>
+              <TimePicker
+                id="pickupTime-button"
+                name="pickupTime"
+                locale={locale}
+                defaultValue={draft?.pickupTime ?? ""}
+                labels={{ placeholder: t.timePlaceholder, clear: t.anyTimeLabel }}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="promoCode" className="mb-1.5 block text-sm font-bold text-ink-900">
+                {t.promoLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
               </label>
               <input
-                id="shipName"
-                name="shipName"
+                id="promoCode"
+                name="promoCode"
                 type="text"
-                maxLength={160}
-                required
-                defaultValue={draft?.shipName ?? ""}
-                placeholder={t.shipNamePlaceholder}
-                className={inputClass}
+                autoComplete="off"
+                defaultValue={draft?.promoCode ?? ""}
+                placeholder={t.promoPlaceholder}
+                className={`${inputClass} uppercase`}
               />
-              <FieldError message={errors.shipName && resolveError(t, errors.shipName)} />
+              <FieldError message={errors.promoCode && resolveError(t, errors.promoCode)} />
             </div>
-          )}
-        </div>
 
-        <div>
-          <label htmlFor="pickupTime-button" className="mb-1.5 block text-sm font-bold text-ink-900">
-            {t.pickupTimeLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
-          </label>
-          <TimePicker
-            id="pickupTime-button"
-            name="pickupTime"
-            locale={locale}
-            defaultValue={draft?.pickupTime ?? ""}
-            labels={{ placeholder: t.timePlaceholder, clear: t.anyTimeLabel }}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="promoCode" className="mb-1.5 block text-sm font-bold text-ink-900">
-            {t.promoLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
-          </label>
-          <input
-            id="promoCode"
-            name="promoCode"
-            type="text"
-            autoComplete="off"
-            defaultValue={draft?.promoCode ?? ""}
-            placeholder={t.promoPlaceholder}
-            className={`${inputClass} uppercase`}
-          />
-          <FieldError message={errors.promoCode && resolveError(t, errors.promoCode)} />
-        </div>
-
-        {kind !== "custom" && (
-          <div>
-            <label htmlFor="notes" className="mb-1.5 block text-sm font-bold text-ink-900">
-              {t.notesLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
-            </label>
-            <textarea
-              id="notes"
-              name="notes"
-              rows={3}
-              defaultValue={draft?.notes ?? ""}
-              placeholder={t.notesPlaceholder}
-              className="w-full rounded-xl border border-sand-200 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-ink-500 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100"
-            />
+            {kind !== "custom" && (
+              <div>
+                <label htmlFor="notes" className="mb-1.5 block text-sm font-bold text-ink-900">
+                  {t.notesLabel} <span className="font-medium text-ink-500">({optionalLabel})</span>
+                </label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows={3}
+                  defaultValue={draft?.notes ?? ""}
+                  placeholder={t.notesPlaceholder}
+                  className="w-full rounded-xl border border-sand-200 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-ink-500 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100"
+                />
+              </div>
+            )}
           </div>
-        )}
+        </details>
 
         {/* Selector de método de pago (obligatorio) */}
         {!paymentMethod && (
@@ -806,7 +855,7 @@ export function BookingForm({
       <button
         type="submit"
         disabled={pending || paypalBusy || !!paypalOrder || !paymentMethod}
-        className="inline-flex h-12 items-center justify-center rounded-full bg-coral-700 px-8 font-display text-base font-bold text-white shadow-lg shadow-coral-500/30 transition hover:bg-coral-800 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-12 items-center justify-center rounded-xl bg-coral-700 px-8 font-display text-base font-bold text-white shadow-xs transition hover:bg-coral-800 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {paymentMethod === "paypal"
           ? paypalBusy

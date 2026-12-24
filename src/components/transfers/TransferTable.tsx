@@ -29,7 +29,7 @@ export function TransferTable({ locale, dict, routes }: Props) {
   return (
     <div className="overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm">
       {/* Cabecera (solo escritorio) */}
-      <div className="hidden grid-cols-[1.4fr_2fr_1fr_1fr_1fr] gap-4 bg-ocean-950 px-6 py-4 text-xs font-extrabold uppercase tracking-wider text-white md:grid">
+      <div className="hidden grid-cols-[1.4fr_2fr_1fr_1fr_1fr] gap-4 bg-ocean-950 px-6 py-4 text-xs font-semibold uppercase tracking-wider text-white md:grid">
         <span>{t.tableHeaders.airport}</span>
         <span>{t.tableHeaders.destination}</span>
         <span className="text-right">{t.tableHeaders.small}</span>
@@ -55,16 +55,16 @@ export function TransferTable({ locale, dict, routes }: Props) {
             </p>
             <p className="text-sm text-ink-900 md:text-right">
               <span className="font-semibold text-ink-500 md:hidden">{t.tableHeaders.small}: </span>
-              <strong className="font-display text-lg font-extrabold">{formatPrice(route.price_1_5)}</strong>
+              <strong className="font-display text-lg font-bold">{formatPrice(route.price_1_5)}</strong>
             </p>
             <p className="text-sm text-ink-900 md:text-right">
               <span className="font-semibold text-ink-500 md:hidden">{t.tableHeaders.large}: </span>
-              <strong className="font-display text-lg font-extrabold">{formatPrice(route.price_6_11)}</strong>
+              <strong className="font-display text-lg font-bold">{formatPrice(route.price_6_11)}</strong>
             </p>
             <div className="md:text-right">
               <Link
                 href={`/${locale}/book?type=transfer&route=${route.id}`}
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-ocean-600 px-5 text-sm font-bold text-white transition hover:bg-ocean-700"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-xl bg-ocean-600 px-5 text-sm font-semibold text-white transition hover:bg-ocean-700"
               >
                 {t.ctaButton}
               </Link>

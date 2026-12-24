@@ -9,6 +9,7 @@
 "use client";
 
 import { useState } from "react";
+import { CarFront, CheckCircle2, HelpCircle, Ticket, XCircle } from "lucide-react";
 
 import type { Dictionary } from "@/lib/i18n";
 import { normalizeWhatsappNumber } from "@/lib/notify/whatsapp";
@@ -93,7 +94,7 @@ export function WhatsAppMenu({ phone, texts }: Props) {
           aria-label={texts.label}
           className="w-72 overflow-hidden rounded-2xl border border-sand-200 bg-white p-2 shadow-2xl"
         >
-          <p className="px-4 pb-1 pt-2 text-xs font-extrabold uppercase tracking-wider text-ink-500">
+          <p className="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-500">
             {texts.menuTitle}
           </p>
           <a
@@ -103,7 +104,8 @@ export function WhatsAppMenu({ phone, texts }: Props) {
             rel="noopener noreferrer"
             className={panelBtn}
           >
-            <span aria-hidden="true">❓</span> {texts.optQuestion}
+            <HelpCircle size={16} strokeWidth={1.75} className="shrink-0 text-ocean-700" aria-hidden="true" />
+            {texts.optQuestion}
           </a>
 
           <button
@@ -113,7 +115,8 @@ export function WhatsAppMenu({ phone, texts }: Props) {
             onClick={toggleConfirm}
             className={panelBtn}
           >
-            <span aria-hidden="true">✅</span> {texts.optConfirm}
+            <CheckCircle2 size={16} strokeWidth={1.75} className="shrink-0 text-emerald-700" aria-hidden="true" />
+            {texts.optConfirm}
           </button>
           {confirmOpen && (
             <span className="grid gap-2 px-2 pb-2">
@@ -122,7 +125,7 @@ export function WhatsAppMenu({ phone, texts }: Props) {
               ) : (
                 mine.length > 0 && (
                   <span>
-                    <span className="block px-2 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
+                    <span className="block px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-ink-500">
                       {texts.optConfirmMine}
                     </span>
                     {mine.map((b) => (
@@ -144,7 +147,7 @@ export function WhatsAppMenu({ phone, texts }: Props) {
                         </span>
                       </button>
                     ))}
-                    <span className="block px-2 pb-1 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
+                    <span className="block px-2 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-wider text-ink-500">
                       {texts.optConfirmManual}
                     </span>
                   </span>
@@ -177,7 +180,8 @@ export function WhatsAppMenu({ phone, texts }: Props) {
             onClick={toggleCancel}
             className={panelBtn}
           >
-            <span aria-hidden="true">❌</span> {texts.optCancel}
+            <XCircle size={16} strokeWidth={1.75} className="shrink-0 text-coral-700" aria-hidden="true" />
+            {texts.optCancel}
           </button>
           {cancelOpen && (
             <span className="grid gap-2 px-2 pb-2">
@@ -186,7 +190,7 @@ export function WhatsAppMenu({ phone, texts }: Props) {
               ) : (
                 mine.length > 0 && (
                   <span>
-                    <span className="block px-2 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
+                    <span className="block px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-ink-500">
                       {texts.optConfirmMine}
                     </span>
                     {mine.map((b) =>
@@ -218,7 +222,7 @@ export function WhatsAppMenu({ phone, texts }: Props) {
                         </button>
                       ),
                     )}
-                    <span className="block px-2 pb-1 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
+                    <span className="block px-2 pb-1 pt-1 text-[11px] font-semibold uppercase tracking-wider text-ink-500">
                       {texts.optConfirmManual}
                     </span>
                   </span>
@@ -251,7 +255,8 @@ export function WhatsAppMenu({ phone, texts }: Props) {
             rel="noopener noreferrer"
             className={panelBtn}
           >
-            <span aria-hidden="true">🎫</span> {texts.optBook}
+            <Ticket size={16} strokeWidth={1.75} className="shrink-0 text-ocean-700" aria-hidden="true" />
+            {texts.optBook}
           </a>
           <a
             role="menuitem"
@@ -260,7 +265,8 @@ export function WhatsAppMenu({ phone, texts }: Props) {
             rel="noopener noreferrer"
             className={panelBtn}
           >
-            <span aria-hidden="true">🚐</span> {texts.optDriver}
+            <CarFront size={16} strokeWidth={1.75} className="shrink-0 text-ocean-700" aria-hidden="true" />
+            {texts.optDriver}
           </a>
         </div>
       )}

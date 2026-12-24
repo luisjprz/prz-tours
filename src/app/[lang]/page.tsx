@@ -97,8 +97,8 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={orgJsonLd} />
       <Hero locale={locale} dict={dict} stats={{ tours: all.length }} />
-      <WhyUs dict={dict} />
       <HomeTours locale={locale} dict={dict} tours={all} />
+      <WhyUs dict={dict} />
       <Testimonials locale={locale} dict={dict} testimonials={testimonials} />
       <Gallery dict={dict} locale={locale} images={gallery} total={galleryTotal} />
       <GalleryVideos videos={videos} locale={locale} />

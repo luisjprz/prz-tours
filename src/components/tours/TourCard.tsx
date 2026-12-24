@@ -5,20 +5,32 @@
  * Toda la navegación usa el prefijo de idioma.
  */
 import Link from "next/link";
+import { Compass, Droplets, Landmark, Mountain, Sparkles, Trees, Umbrella } from "lucide-react";
 
 import { SafeImage } from "@/components/SafeImage";
 import { formatPrice, priceUnitLabel } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale, TourWithContent } from "@/types";
 
-export const categoryIcons: Record<string, string> = {
-  water: "💧",
-  adventure: "🏍️",
-  culture: "🏛️",
-  wildlife: "🐒",
-  beach: "🏝️",
-  other: "✨",
-};
+export function CategoryGlyph({ category, size = 16 }: { category: string; size?: number }) {
+  const props = { size, strokeWidth: 1.75, "aria-hidden": true as const, className: "shrink-0" };
+  switch (category) {
+    case "water":
+      return <Droplets {...props} />;
+    case "adventure":
+      return <Mountain {...props} />;
+    case "culture":
+      return <Landmark {...props} />;
+    case "wildlife":
+      return <Trees {...props} />;
+    case "beach":
+      return <Umbrella {...props} />;
+    case "other":
+      return <Sparkles {...props} />;
+    default:
+      return <Compass {...props} />;
+  }
+}
 
 /**
  * Etiqueta legible de una categoría.
@@ -46,11 +58,6 @@ export function categoryLabel(
   }
 }
 
-/** Icono de la categoría (emoji). `custom` gana si viene de la BD. */
-export function categoryIcon(category: string, custom?: string): string {
-  return custom?.trim() || categoryIcons[category] || "✨";
-}
-
 /** "8 h" / "4 h 30 min" a partir de minutos. */
 export function formatDuration(minutes: number, dict: Dictionary["common"]): string {
   const h = Math.floor(minutes / 60);
@@ -74,10 +81,9 @@ export function TourCard({ tour, locale, dict, categories, priority = false }: P
   const href = `/${locale}/tours/${tour.slug}`;
   const meta = categories?.get(tour.category);
   const label = categoryLabel(tour.category, dict.tours, meta?.label);
-  const icon = categoryIcon(tour.category, meta?.icon);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-sand-200 bg-white shadow-xs transition-colors hover:border-ocean-300">
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-sand-100">
         {cover ? (
           <SafeImage
@@ -90,11 +96,11 @@ export function TourCard({ tour, locale, dict, categories, priority = false }: P
             className="object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-5xl" aria-hidden="true">
-            {icon}
+          <div className="flex h-full items-center justify-center text-ocean-700" aria-hidden="true">
+            <CategoryGlyph category={tour.category} size={32} />
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-ocean-950/85 px-3 py-1 text-xs font-bold text-white backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-lg bg-ocean-950/85 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
           {label}
         </span>
       </Link>
@@ -131,7 +137,7 @@ export function TourCard({ tour, locale, dict, categories, priority = false }: P
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-sand-100 pt-4">
           <p className="text-sm text-ink-500">
             {dict.common.from}
-            <span className="block font-display text-2xl font-extrabold text-ink-900">
+            <span className="block font-display text-2xl font-bold text-ink-900">
               {formatPrice(tour.price)}
               <span className="ml-1 align-middle font-sans text-xs font-medium text-ink-500">
                 {priceUnitLabel(tour.price_unit, locale)}
@@ -140,7 +146,7 @@ export function TourCard({ tour, locale, dict, categories, priority = false }: P
           </p>
           <Link
             href={href}
-            className="inline-flex h-10 items-center rounded-full bg-ocean-600 px-5 text-sm font-bold text-white transition hover:bg-ocean-700"
+            className="inline-flex h-10 items-center rounded-xl bg-ocean-600 px-5 text-sm font-semibold text-white transition hover:bg-ocean-700"
           >
             {dict.common.viewTour}
           </Link>

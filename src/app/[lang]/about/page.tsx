@@ -71,7 +71,7 @@ export default async function AboutPage({ params }: Props) {
               />
             </div>
             <div>
-              <h2 className="font-display text-2xl font-extrabold text-ink-900">
+              <h2 className="font-display text-2xl font-bold text-ink-900">
                 {dict.about.missionTitle}
               </h2>
               <p className="mt-3 leading-relaxed text-ink-700">{mission}</p>
@@ -83,9 +83,9 @@ export default async function AboutPage({ params }: Props) {
           {blocks.map((block, i) => (
             <div
               key={block.title}
-              className="grid items-center gap-8 rounded-2xl border border-sand-200 bg-white p-6 sm:p-8 md:grid-cols-2"
+              className="grid items-center gap-8 rounded-xl border border-sand-200 bg-white p-6 sm:p-8 md:grid-cols-2"
             >
-              <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand-100 ${i % 2 === 1 ? "md:order-2" : ""}`}>
+              <div className={`relative aspect-[4/3] overflow-hidden rounded-xl bg-sand-100 ${i % 2 === 1 ? "md:order-2" : ""}`}>
                 <Image
                   src={block.img}
                   alt={block.alt}
@@ -96,7 +96,7 @@ export default async function AboutPage({ params }: Props) {
                 />
               </div>
               <div className={i % 2 === 1 ? "md:order-1" : ""}>
-                <h2 className="font-display text-2xl font-extrabold text-ink-900">
+                <h2 className="font-display text-2xl font-bold text-ink-900">
                   {block.title}
                 </h2>
                 <p className="mt-3 whitespace-pre-line leading-relaxed text-ink-700">{block.text}</p>
@@ -108,7 +108,7 @@ export default async function AboutPage({ params }: Props) {
         <div className="mt-12 text-center">
           <Link
             href={`/${locale}/tours`}
-            className="inline-flex h-12 items-center rounded-full bg-coral-700 px-8 font-display text-base font-bold text-white shadow-xl shadow-coral-500/30 transition hover:bg-coral-800"
+            className="inline-flex h-12 items-center rounded-xl bg-coral-700 px-8 font-display text-base font-bold text-white shadow-xs transition hover:bg-coral-800"
           >
             {dict.nav.bookNow}
           </Link>

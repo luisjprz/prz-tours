@@ -1,6 +1,7 @@
 /**
  * Blog público: índice de artículos.
  */
+import { Compass } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -64,7 +65,7 @@ export default async function BlogPage({ params }: Props) {
               <Link
                 key={a.id}
                 href={`/${locale}/blog/${a.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-xl border border-sand-200 bg-white shadow-xs transition-colors hover:border-ocean-300"
               >
                 {a.cover_url ? (
                   <span className="relative block aspect-[16/9] overflow-hidden bg-sand-100">
@@ -78,8 +79,8 @@ export default async function BlogPage({ params }: Props) {
                     />
                   </span>
                 ) : (
-                  <span className="flex aspect-[16/9] items-center justify-center bg-ocean-50 text-4xl" aria-hidden="true">
-                    🌴
+                  <span className="flex aspect-[16/9] items-center justify-center bg-ocean-50 text-ocean-700" aria-hidden="true">
+                    <Compass size={32} strokeWidth={1.5} />
                   </span>
                 )}
                 <span className="flex flex-1 flex-col p-5">

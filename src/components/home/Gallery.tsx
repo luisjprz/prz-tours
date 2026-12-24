@@ -51,7 +51,7 @@ export function Gallery({ dict, locale, images, total }: Props) {
         <div className="mt-10 flex justify-center">
           <Link
             href={`/${locale}/gallery`}
-            className="inline-flex h-12 items-center rounded-full bg-ocean-700 px-7 font-display text-base font-bold text-white shadow-lg shadow-ocean-900/15 transition hover:bg-ocean-800"
+            className="inline-flex h-12 items-center rounded-xl bg-ocean-700 px-7 font-display text-base font-semibold text-white shadow-xs transition hover:bg-ocean-800"
           >
             {dict.home.gallerySeeAll}
             {total > 0 && (
