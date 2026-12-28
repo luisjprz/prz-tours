@@ -1,0 +1,69 @@
+{
+  "brandName": "Perez Tours & Transfers",
+  "location": "Puerto Plata, Dominican Republic",
+  "drive": {
+    "rawFolderId": "1mxw3j634tkfr_UOyT-e-bLVs7AbN5TeM",
+    "rawFolderName": "00_NUEVOS_POR_USAR",
+    "outputFolderId": "1RheHSAp8Q0aJvfbs-v_b0jW6rxhbdI5k",
+    "outputFolderName": "01_SALIDA_Y_CATALOGO"
+  },
+  "kortex": {
+    "projectName": "Perez Tours & Transfer",
+    "projectId": "99f1b8a1-1fda-4b33-a62a-02e2aac1b0ee",
+    "assignee": "Studio",
+    "postRenderAssignee": "Luis",
+    "postRenderColumn": "waiting_for",
+    "postRenderReview": "waiting_for (Luis) antes de publicar"
+  },
+  "elevenlabs": {
+    "voiceId": "ImcEJL2XLPEuXxA2j7Lt"
+  },
+  "palette": {
+    "oceanNavy": "#0B2538",
+    "caribbeanTealDark": "#0F766E",
+    "caribbeanTeal": "#14B8A6",
+    "warmSand": "#FAF7F2",
+    "amber": "#F59E0B",
+    "white": "#FFFFFF"
+  },
+  "typography": {
+    "heading": "Fraunces",
+    "body": "Plus Jakarta Sans"
+  },
+  "cta": {
+    "bookingUrl": "perez-tours.com/en/book",
+    "whatsapp": "+1 (809) 481 2250"
+  },
+  "validationRules": {
+    "checks": [
+      {
+        "id": "no-residential-address",
+        "rule": "Never expose residential address Urbanización Arcoiris",
+        "forbiddenPatterns": [
+          "urbanizaci[oó]n\\s+arco\\s*iris",
+          "urb\\.?\\s*arco\\s*iris",
+          "\\barcoiris\\b"
+        ]
+      },
+      {
+        "id": "no-santo-domingo-homonym",
+        "rule": "Never mention Santo Domingo homonym @pereztours",
+        "forbiddenPatterns": [
+          "@pereztours(?![a-z0-9_])"
+        ]
+      },
+      {
+        "id": "no-inside-port-terminal-pickup",
+        "rule": "Never promise pickup inside cruise port terminal; always main front gate",
+        "forbiddenPatterns": [
+          "inside\\s+(?:the\\s+)?(?:port|terminal|cruise\\s+terminal|cruise\\s+center|amber\\s+cove|taino\\s+bay)",
+          "(?:at|on)\\s+the\\s+(?:pier|dock|gangway)",
+          "dentro\\s+(?:de\\s+la\\s+terminal|del\\s+puerto|de\\s+amber\\s+cove|de\\s+taino\\s+bay)",
+          "(?:interior|adentro)\\s+(?:de\\s+la\\s+terminal|del\\s+puerto)",
+          "en\\s+el\\s+muelle",
+          "al\\s+pie\\s+del\\s+barco"
+        ]
+      }
+    ]
+  }
+}
