@@ -55,6 +55,14 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# Content Studio local caches, exports & Kortex service account keys
+content-studio/inbox-drive/
+content-studio/exports/
+content-studio/data/CATALOGO_CRUDOS.md
+*-firebase-adminsdk-*.json
+secrets/
 
 # vercel
 .vercel
