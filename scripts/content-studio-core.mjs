@@ -14,6 +14,34 @@ export const KORTEX_PROJECT_ID = '99f1b8a1-1fda-4b33-a62a-02e2aac1b0ee';
 export const KORTEX_OUTBOX_PROJECT_ID = KORTEX_PROJECT_ID;
 
 export const ELEVENLABS_VOICE_ID = 'ImcEJL2XLPEuXxA2j7Lt';
+export const ELEVENLABS_VOICE_ID_ES = 'ImcEJL2XLPEuXxA2j7Lt';
+export const ELEVENLABS_VOICE_ID_EN = 'iP95p4xoKVk53GoZ742B'; // Chris - Charming, Down-to-Earth (en-US)
+export const ELEVENLABS_VOICE_BY_LANG = {
+  es: ELEVENLABS_VOICE_ID_ES,
+  en: ELEVENLABS_VOICE_ID_EN,
+};
+export const ELEVENLABS_VOICE_SETTINGS_BY_LANG = {
+  es: {
+    stability: 0.5,
+    similarity_boost: 0.78,
+    use_speaker_boost: true,
+  },
+  en: {
+    stability: 0.62,
+    similarity_boost: 0.75,
+    style: 0.08,
+    use_speaker_boost: true,
+    speed: 0.94,
+  },
+};
+export function getVoiceConfigForLanguage(lang = 'es') {
+  const key = String(lang || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+  return {
+    lang: key,
+    voiceId: ELEVENLABS_VOICE_BY_LANG[key],
+    voiceSettings: ELEVENLABS_VOICE_SETTINGS_BY_LANG[key],
+  };
+}
 export const STUDIO_ASSIGNEE = 'Studio';
 export const APPROVER_ASSIGNEE = 'Luis';
 export const POST_RENDER_REVIEW = 'waiting_for (Luis) antes de publicar';
