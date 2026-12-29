@@ -37,14 +37,14 @@ export const PALETTE = {
   white: '#FFFFFF',
 } as const;
 
-// 9:16 safe zones (1080x1920): >= 180px top, >= 280px bottom (y <= 1640), >= 140px right (x <= 940)
+// 9:16 symmetric safe zones (1080x1920): >= 180px top, >= 280px bottom (y <= 1640), 140px left & right (width 800px centered at x=540px)
 const SAFE = {
   top: 198,
   bottom: 390,
-  left: 50,
-  right: 150,
-  overlayLeft: 84,
-  overlayWidth: 820,
+  left: 140,
+  right: 140,
+  overlayLeft: 140,
+  overlayWidth: 800,
 } as const;
 
 export interface V3Scene {
@@ -180,13 +180,13 @@ const SceneVisual: React.FC<{ scene: V3Scene }> = ({ scene }) => {
         }}
       />
 
-      {/* Dynamic Polaroid card strictly inside safe zone (x: 50..890, 190px free on right) */}
+      {/* Dynamic Polaroid card symmetrically centered inside safe zone (x: 140..940, width 800px) */}
       <div
         style={{
           position: 'absolute',
           top: scene.polaroidTop ?? 312,
           left: SAFE.left,
-          width: 840,
+          width: SAFE.overlayWidth,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -283,8 +283,8 @@ const EndCardV3: React.FC<{
         justifyContent: 'center',
         paddingTop: 200,
         paddingBottom: 310,
-        paddingLeft: 60,
-        paddingRight: 160,
+        paddingLeft: SAFE.left,
+        paddingRight: SAFE.right,
         textAlign: 'center',
       }}
     >
@@ -439,6 +439,13 @@ export const PerezToursReelV3: React.FC<PerezToursReelV3Props> = ({
   const activeFrames = totalFrames - endCardFrames;
   const isEndCard = renderMode !== 'cover' && frame >= activeFrames;
   const progressPct = Math.min(100, (frame / Math.max(1, totalFrames - 1)) * 100);
+  const progressBarOpacity =
+    renderMode === 'cover'
+      ? 1
+      : interpolate(frame, [activeFrames - 8, activeFrames], [1, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
 
   // Editorial hook timing
   const showHook = renderMode === 'cover' || curSec < hookDurationSec;
@@ -516,39 +523,42 @@ export const PerezToursReelV3: React.FC<PerezToursReelV3Props> = ({
         </TransitionSeries>
       </Sequence>
 
-      {/* Safe-zone Caribbean Teal progress bar (y: 184..188, x: 50..930) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 184,
-          left: SAFE.left,
-          width: 880,
-          height: 4,
-          borderRadius: 999,
-          overflow: 'hidden',
-          backgroundColor: 'rgba(255,255,255,0.24)',
-          zIndex: 40,
-        }}
-      >
+      {/* Safe-zone Caribbean Teal progress bar (y: 184..188, x: 140..940, fades out on END_CARD) */}
+      {progressBarOpacity > 0 && (
         <div
           style={{
-            height: '100%',
-            width: `${progressPct}%`,
+            position: 'absolute',
+            top: 184,
+            left: SAFE.left,
+            width: SAFE.overlayWidth,
+            height: 4,
             borderRadius: 999,
-            backgroundColor: PALETTE.teal,
-            boxShadow: `0 0 10px ${PALETTE.teal}`,
+            overflow: 'hidden',
+            backgroundColor: 'rgba(255,255,255,0.24)',
+            opacity: progressBarOpacity,
+            zIndex: 40,
           }}
-        />
-      </div>
+        >
+          <div
+            style={{
+              height: '100%',
+              width: `${progressPct}%`,
+              borderRadius: 999,
+              backgroundColor: PALETTE.teal,
+              boxShadow: `0 0 10px ${PALETTE.teal}`,
+            }}
+          />
+        </div>
+      )}
 
-      {/* Top safe chrome: location pill + light #FAF7F2 logo plaque (y: 198..274, x: 50..930) */}
+      {/* Top safe chrome: location pill + light #FAF7F2 logo plaque (y: 198..274, x: 140..940) */}
       {!isEndCard && (
         <div
           style={{
             position: 'absolute',
             top: SAFE.top,
             left: SAFE.left,
-            width: 880,
+            width: SAFE.overlayWidth,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -636,7 +646,7 @@ export const PerezToursReelV3: React.FC<PerezToursReelV3Props> = ({
         </div>
       )}
 
-      {/* Unified safe-zone stack: animated chip (~38px above) + karaoke captions (bottom: 390, maxWidth: 820) */}
+      {/* Unified safe-zone stack: animated chip (~38px above) + karaoke captions (bottom: 390, width: 800 centered) */}
       {(activeChip || activeCaption) && (
         <div
           style={{
