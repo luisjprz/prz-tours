@@ -131,8 +131,8 @@ export function validateReelProps(props, brandRules = {}) {
     overlayText1: props.overlayText1 ?? props.hookText ?? '',
     overlayText2: props.overlayText2 ?? props.subText ?? '',
     overlayText3: props.overlayText3 ?? '',
-    overlayCta: props.overlayCta ?? props.ctaText ?? '',
-    endCardTitle: props.endCardTitle ?? '',
+    overlayCta: props.overlayCta ?? props.ctaText ?? props.endCardCtaLabel ?? '',
+    endCardTitle: props.endCardTitle ?? props.endCardHeadline ?? '',
     narrationScript: props.narrationScript ?? '',
   };
 
@@ -140,16 +140,41 @@ export function validateReelProps(props, brandRules = {}) {
 
   const textEntries = [
     ['badgeText', props.badgeText],
+    ['locationTag', props.locationTag],
     ['overlayText1', specFromProps.overlayText1],
     ['overlayText2', specFromProps.overlayText2],
     ['overlayText3', specFromProps.overlayText3],
     ['overlayCta', specFromProps.overlayCta],
     ['endCardTitle', specFromProps.endCardTitle],
+    ['endCardHeadline', props.endCardHeadline],
+    ['endCardSubline', props.endCardSubline],
+    ['endCardCtaLabel', props.endCardCtaLabel],
   ];
+
+  if (Array.isArray(props.scenes)) {
+    props.scenes.forEach((scene, idx) => {
+      if (scene?.polaroidCaption) {
+        textEntries.push([`scenes[${idx}].polaroidCaption`, scene.polaroidCaption]);
+      }
+    });
+  }
+
+  if (Array.isArray(props.chips)) {
+    props.chips.forEach((chip, idx) => {
+      if (chip?.text) {
+        textEntries.push([`chips[${idx}].text`, chip.text]);
+      }
+    });
+  }
 
   if (Array.isArray(props.captions)) {
     props.captions.forEach((cap, idx) => {
       textEntries.push([`captions[${idx}].text`, cap?.text]);
+      if (Array.isArray(cap?.words)) {
+        cap.words.forEach((word, wIdx) => {
+          textEntries.push([`captions[${idx}].words[${wIdx}].text`, word?.text]);
+        });
+      }
     });
   }
 
@@ -217,6 +242,43 @@ function probeDurationSec(filePath) {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
 }
 
+export function computeExactReelDurationSec({
+  explicitDurationSec = null,
+  sourceDurationSec = 0,
+  voiceDurationSec = 0,
+  endCardDurationSec = 2.8,
+  fps = 30,
+}) {
+  if (typeof explicitDurationSec === 'number' && explicitDurationSec > 0) {
+    return Math.ceil(explicitDurationSec * fps) / fps;
+  }
+  if (voiceDurationSec > 0) {
+    const raw = voiceDurationSec + 0.35 + endCardDurationSec;
+    return Math.ceil(raw * fps) / fps;
+  }
+  return Math.ceil(computeTargetDurationSec(null, sourceDurationSec) * fps) / fps;
+}
+
+/**
+ * Smooth volume envelope for bg-music-soft.mp3 (no aggressive sidechaincompress pumping):
+ * - Constant -18 dB (~0.1259) under narration
+ * - Smooth 1.0s linear ramp up to -12 dB (~0.2512) at END_CARD entry
+ * - Applied with fade-in 0.4s and fade-out 0.8s separately
+ */
+export function buildSmoothMusicVolumeExpr({
+  endCardStartSec,
+  rampSec = 1.0,
+  voiceBedGain = 0.125893, // -18 dB
+  endCardGain = 0.251189,  // -12 dB
+}) {
+  const start = Math.max(0, Number(endCardStartSec.toFixed(3)));
+  const r = Math.max(0.1, Number(rampSec.toFixed(3)));
+  const delta = (endCardGain - voiceBedGain).toFixed(6);
+  const v = voiceBedGain.toFixed(6);
+  const e = endCardGain.toFixed(6);
+  return `if(lt(t,${start}),${v},if(lt(t,${(start + r).toFixed(3)}),${v}+${delta}*(t-${start})/${r},${e}))`;
+}
+
 function computeTargetDurationSec(explicitDurationSec, sourceDurationSec) {
   if (typeof explicitDurationSec === 'number' && explicitDurationSec > 0) {
     return explicitDurationSec;
@@ -231,33 +293,35 @@ function computeTargetDurationSec(explicitDurationSec, sourceDurationSec) {
   return 15;
 }
 
-function mixAudioTo14Lufs({
+export function mixAudioTo14Lufs({
   audioPath,
   voicePath,
-  audioVolume = 0.2,
   voiceVolume = 1,
   durationSec,
+  endCardDurationSec = 2.8,
   outWavPath,
 }) {
-  const fadeOutStart = Math.max(0.2, durationSec - 0.5);
+  const fadeOutStart = Math.max(0.4, durationSec - 0.8);
+  const endCardStartSec = Math.max(0.5, durationSec - endCardDurationSec);
   const args = ['-y'];
   let filterComplex = '';
 
   if (audioPath && voicePath) {
-    const musicGain = Math.min(audioVolume, 0.2);
+    const volExpr = buildSmoothMusicVolumeExpr({ endCardStartSec, rampSec: 1.0 });
     args.push('-stream_loop', '-1', '-t', String(durationSec), '-i', audioPath);
     args.push('-i', voicePath);
     filterComplex = [
-      `[0:a]volume=${musicGain},apad=whole_dur=${durationSec}[bg]`,
-      `[1:a]volume=${voiceVolume},apad=whole_dur=${durationSec},atrim=0:${durationSec}[vo]`,
-      `[bg][vo]amix=inputs=2:duration=first:normalize=0,afade=t=in:st=0:d=0.2,afade=t=out:st=${fadeOutStart}:d=0.5,loudnorm=I=-14:TP=-1.5:LRA=9[outa]`,
+      `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume='${volExpr}':eval=frame,afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeOutStart.toFixed(3)}:d=0.8,apad=whole_dur=${durationSec},atrim=0:${durationSec}[bg]`,
+      `[1:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=350|350,volume=${voiceVolume},apad=whole_dur=${durationSec},atrim=0:${durationSec}[vo]`,
+      `[bg][vo]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=7[outa]`,
     ].join(';');
   } else if (voicePath) {
     args.push('-i', voicePath);
-    filterComplex = `[0:a]volume=${voiceVolume},apad=whole_dur=${durationSec},atrim=0:${durationSec},afade=t=in:st=0:d=0.1,afade=t=out:st=${fadeOutStart}:d=0.4,loudnorm=I=-14:TP=-1.5:LRA=9[outa]`;
+    filterComplex = `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=350|350,volume=${voiceVolume},apad=whole_dur=${durationSec},atrim=0:${durationSec},afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeOutStart.toFixed(3)}:d=0.8,loudnorm=I=-14:TP=-1.5:LRA=7[outa]`;
   } else if (audioPath) {
+    const volExpr = buildSmoothMusicVolumeExpr({ endCardStartSec, rampSec: 1.0 });
     args.push('-stream_loop', '-1', '-t', String(durationSec), '-i', audioPath);
-    filterComplex = `[0:a]volume=${audioVolume},apad=whole_dur=${durationSec},afade=t=in:st=0:d=0.2,afade=t=out:st=${fadeOutStart}:d=0.5,loudnorm=I=-14:TP=-1.5:LRA=9[outa]`;
+    filterComplex = `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume='${volExpr}':eval=frame,afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeOutStart.toFixed(3)}:d=0.8,apad=whole_dur=${durationSec},atrim=0:${durationSec},loudnorm=I=-14:TP=-1.5:LRA=7[outa]`;
   }
 
   args.push(
@@ -573,6 +637,7 @@ Uso:
   node content-studio/scripts/render-reel.mjs [opciones]
 
 Opciones:
+  --composition <id>           ID de composición (PerezToursReel916 | PerezToursReelV3)
   --props <ruta>               Ruta al JSON de propiedades
   --date <YYYY-MM-DD>          Subcarpeta en content-studio/exports/ (por defecto hoy)
   --out-dir <ruta>             Carpeta de salida personalizada
@@ -614,10 +679,18 @@ async function main() {
   const localVoicePath = resolveLocalFile(rawProps.voiceSrc, propsDir);
 
   const sourceDurationSec = localVideoPath ? probeDurationSec(localVideoPath) : 0;
-  const targetDurationSec = computeTargetDurationSec(
-    rawProps.durationSec,
-    sourceDurationSec
-  );
+  const voiceDurationSec = localVoicePath ? probeDurationSec(localVoicePath) : 0;
+  const endCardDurationSec =
+    typeof rawProps.endCardDurationSec === 'number' && rawProps.endCardDurationSec > 0
+      ? rawProps.endCardDurationSec
+      : 2.8;
+  const targetDurationSec = computeExactReelDurationSec({
+    explicitDurationSec: rawProps.durationSec,
+    sourceDurationSec,
+    voiceDurationSec,
+    endCardDurationSec,
+    fps: 30,
+  });
 
   fs.mkdirSync(opts.outDir, { recursive: true });
   const finalMp4Path = path.join(opts.outDir, `${opts.name}.mp4`);
@@ -651,19 +724,33 @@ async function main() {
         mixAudioTo14Lufs({
           audioPath: localAudioPath,
           voicePath: localVoicePath,
-          audioVolume: rawProps.audioVolume ?? 0.2,
           voiceVolume: rawProps.voiceVolume ?? 1,
           durationSec: targetDurationSec,
+          endCardDurationSec,
           outWavPath: mixedWavPath,
         });
       }
     }
 
+    const localLogoPath = resolveLocalFile(rawProps.logoSrc, propsDir);
+    const resolvedScenes = Array.isArray(rawProps.scenes)
+      ? rawProps.scenes.map((scene, idx) => {
+          const localScenePath = resolveLocalFile(scene?.src, propsDir);
+          return localScenePath
+            ? { ...scene, src: registerAsset(localScenePath, `scene-${idx}`) }
+            : scene;
+        })
+      : rawProps.scenes;
+
     const inputProps = {
       ...rawProps,
       videoSrc: registerAsset(localVideoPath, 'video') || '',
       posterSrc: registerAsset(localPosterPath, 'poster') || '',
+      logoSrc: localLogoPath ? registerAsset(localLogoPath, 'logo') : (rawProps.logoSrc ?? ''),
+      ...(Array.isArray(resolvedScenes) ? { scenes: resolvedScenes } : {}),
       durationSec: targetDurationSec,
+      totalFrames: rawProps.totalFrames ?? Math.round(targetDurationSec * 30),
+      endCardDurationSec,
       renderMode: 'reel',
     };
 

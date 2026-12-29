@@ -67,26 +67,41 @@ function sleepMs(ms) {
   Atomics.wait(view, 0, 0, ms);
 }
 
-function runGdrive(args, { maxRetries = 5 } = {}) {
+function getGdriveBinaryCandidates() {
+  if (process.env.GDRIVE_BIN) {
+    return [process.env.GDRIVE_BIN, process.platform === 'win32' ? 'gdrive.exe' : 'gdrive'];
+  }
+  return process.platform === 'win32' ? ['gdrive', 'gdrive.exe'] : ['gdrive', 'gdrive.exe'];
+}
+
+function isAuthFailureMessage(text) {
+  return /not authenticated|not logged in|no credentials|unauthorized|invalid_grant|token expired|login required|auth login/i.test(
+    String(text || '')
+  );
+}
+
+function runGdriveWithBinary(bin, args, { maxRetries = 5 } = {}) {
   const isWin = process.platform === 'win32';
 
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
     const res = isWin
-      ? spawnSync(['gdrive', ...args.map(quoteCmdArg)].join(' '), {
+      ? spawnSync([bin, ...args.map(quoteCmdArg)].join(' '), {
           encoding: 'utf8',
           shell: true,
           windowsHide: true,
         })
-      : spawnSync('gdrive', args, {
+      : spawnSync(bin, args, {
           encoding: 'utf8',
           windowsHide: true,
         });
 
     if (res.error) {
       if (res.error.code === 'ENOENT') {
-        throw new Error(
-          "No se encontró el CLI 'gdrive' en el PATH. Verifica que esté instalado y autenticado."
+        const err = new Error(
+          `No se encontró el CLI '${bin}' en el PATH.`
         );
+        err.code = 'ENOENT';
+        throw err;
       }
       throw res.error;
     }
@@ -104,7 +119,7 @@ function runGdrive(args, { maxRetries = 5 } = {}) {
     if (isTransient && attempt < maxRetries) {
       const waitMs = 1500 * 2 ** attempt;
       console.warn(
-        `[gdrive] Error transitorio de red/cuota. Reintentando en ${waitMs} ms...`
+        `[${bin}] Error transitorio de red/cuota. Reintentando en ${waitMs} ms...`
       );
       sleepMs(waitMs);
       continue;
@@ -112,13 +127,46 @@ function runGdrive(args, { maxRetries = 5 } = {}) {
 
     if (res.status !== 0) {
       const detail = stderr || stdout || `Código de salida ${res.status}`;
-      throw new Error(`Error al ejecutar gdrive ${args.join(' ')}: ${detail}`);
+      const err = new Error(`Error al ejecutar ${bin} ${args.join(' ')}: ${detail}`);
+      err.isAuthError = isAuthFailureMessage(combined);
+      throw err;
     }
 
-    return { stdout, stderr };
+    return { stdout, stderr, binaryUsed: bin };
   }
 
-  throw new Error('Se agotaron los reintentos al ejecutar gdrive.');
+  throw new Error(`Se agotaron los reintentos al ejecutar ${bin}.`);
+}
+
+let preferredGdriveBinary = null;
+
+export function runGdrive(args, { maxRetries = 5 } = {}) {
+  const baseCandidates = getGdriveBinaryCandidates();
+  const candidates = preferredGdriveBinary
+    ? [preferredGdriveBinary, ...baseCandidates.filter((c) => c !== preferredGdriveBinary)]
+    : [...new Set(baseCandidates)];
+
+  let lastError = null;
+  for (const bin of candidates) {
+    try {
+      const result = runGdriveWithBinary(bin, args, { maxRetries });
+      preferredGdriveBinary = bin;
+      return result;
+    } catch (err) {
+      lastError = err;
+      if (err.code === 'ENOENT' || err.isAuthError) {
+        continue;
+      }
+      throw err;
+    }
+  }
+
+  throw (
+    lastError ||
+    new Error(
+      "No se encontró un CLI 'gdrive' o 'gdrive.exe' autenticado en el PATH."
+    )
+  );
 }
 
 function parseJsonOutput(text, context) {
