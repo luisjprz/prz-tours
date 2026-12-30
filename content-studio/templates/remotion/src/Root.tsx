@@ -17,11 +17,11 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{
           badgeText: 'PEREZ TOURS & TRANSFERS · PUERTO PLATA',
-          overlayText1: 'Private Puerto Plata excursions with Carlos Perez',
+          overlayText1: 'Private Puerto Plata excursions with Perez Tours',
           overlayText2: 'Pickup at the main front gate of Amber Cove and Taino Bay',
           overlayText3: 'Certified park guides lead every waterfall jump',
           overlayCta: 'Book your private excursion online',
-          endCardTitle: 'Explore Puerto Plata With Carlos Perez',
+          endCardTitle: 'Explore Puerto Plata With Perez Tours',
           endCardBookingUrl: 'perez-tours.com/en/book',
           endCardWhatsapp: '+1 (809) 481 2250',
           durationSec: 15,

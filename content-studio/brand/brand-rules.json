@@ -63,6 +63,13 @@
           "en\\s+el\\s+muelle",
           "al\\s+pie\\s+del\\s+barco"
         ]
+      },
+      {
+        "id": "no-carlos-personal-name",
+        "rule": "Never mention Carlos Perez personally; always use Perez Tours or Perez Tours & Transfer",
+        "forbiddenPatterns": [
+          "\\bcarlos(?:\\s+p[eé]rez)?\\b"
+        ]
       }
     ]
   }

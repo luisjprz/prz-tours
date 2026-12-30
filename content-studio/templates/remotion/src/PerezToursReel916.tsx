@@ -548,7 +548,7 @@ export const PerezToursReel916: React.FC<PerezToursReelProps> = ({
                   letterSpacing: '0.08em',
                 }}
               >
-                WhatsApp Concierge · Carlos Perez
+                WhatsApp Concierge · Perez Tours
               </span>
               <span
                 style={{

@@ -61,15 +61,16 @@ const PARK_ACTIVITY_REGEX =
 const PARK_STAFF_ATTRIBUTION_REGEX =
   /\b(?:park\s+guides?|park\s+staff|specialized\s+(?:park\s+)?(?:staff|guides?|team|crew)|certified\s+(?:park\s+)?(?:guides?|staff|instructors?|crew)|official\s+park\s+guides?|park\s+instructors?|boat\s+crew|personal\s+especializado|personal\s+del\s+parque|gu[ií]as?\s+(?:especializados?|certificados?|oficiales?)?\s*del\s+parque|gu[ií]as?\s+certificados?|equipo\s+especializado|instructores?\s+del\s+parque|tripulaci[oó]n\s+especializada)\b/i;
 
-const CARLOS_LEADS_PARK_ACTIVITY_REGEXES = [
-  /\bcarlos(?:\s+perez)?\s+(?:personally\s+)?(?:leads?|guides?|operates?|drives?|captains?|instructs?|runs?)\s+(?:you\s+|guests?\s+|us\s+|the\s+|every\s+|each\s+|all\s+)?(?:through\s+|down\s+|on\s+|in\s+)?(?:the\s+)?(?:waterfalls?|damajagua|ziplines?|zip\s+lines?|speedboats?|boats?|catamarans?|horses?|horseback|snorkeling|snorkel)\b/i,
-  /\bcarlos(?:\s+perez)?\s+(?:lidera|gu[ií]a|opera|maneja|dirige|conduce)\s+(?:personalmente\s+)?(?:las?\s+|los?\s+|el\s+|cada\s+)?(?:saltos?\s+de\s+)?(?:cascadas?|charcos?|damajagua|tirolesas?|canopy|lanchas?|botes?|catamar[aá]n(?:es)?|caballos?|cabalgatas?|snorkel)\b/i,
+const PEREZ_TOURS_LEADS_PARK_ACTIVITY_REGEXES = [
+  /\bperez\s+tours(?:\s*(?:&|and)\s*transfers?)?\s+(?:personally\s+)?(?:leads?|guides?|operates?|drives?|captains?|instructs?|runs?)\s+(?:you\s+|guests?\s+|us\s+|the\s+|every\s+|each\s+|all\s+)?(?:through\s+|down\s+|on\s+|in\s+)?(?:the\s+)?(?:waterfalls?|damajagua|ziplines?|zip\s+lines?|speedboats?|boats?|catamarans?|horses?|horseback|snorkeling|snorkel)\b/i,
+  /\bperez\s+tours(?:\s*(?:&|and)\s*transfers?)?\s+(?:lidera|gu[ií]a|opera|maneja|dirige|conduce)\s+(?:personalmente\s+)?(?:las?\s+|los?\s+|el\s+|cada\s+)?(?:saltos?\s+de\s+)?(?:cascadas?|charcos?|damajagua|tirolesas?|canopy|lanchas?|botes?|catamar[aá]n(?:es)?|caballos?|cabalgatas?|snorkel)\b/i,
 ];
 
 const PICKUP_OR_MAIN_GUIDE_REGEX =
   /\b(?:pickups?|pick\s+up|picks?\s+you\s+up|picks?\s+up|transfers?|private\s+tour|private\s+excursions?|excursions?|main\s+guide|tour\s+guide|meets?\s+you|welcomes?\s+you|recogidas?|recoge(?:mos|n|r)?|te\s+espera|traslados?|gu[ií]a\s+principal|tours?\s+privados?|excursi[oó]n(?:es)?\s+privadas?)\b/i;
 
-const CARLOS_ATTRIBUTION_REGEX = /\bcarlos(?:\s+p[eé]rez)?\b/i;
+const PEREZ_TOURS_ATTRIBUTION_REGEX = /\bperez\s+tours(?:\s*(?:&|and)\s*transfers?)?\b/i;
+const FORBIDDEN_PERSONAL_NAME_REGEX = /\bcarlos(?:\s+p[eé]rez)?\b/i;
 
 const CRUISE_PORT_MENTION_REGEX =
   /\b(?:amber\s+cove|taino\s+bay|cruise\s+(?:port|ship|passengers?|guests?|pickup|pick\s+up|excursions?|terminal)|cruceros?|cruceristas?|puerto\s+de\s+cruceros?)\b/i;
@@ -94,7 +95,9 @@ export const BRAND_RULES = {
     'END_CARD_TITLE',
     'NARRATION_SCRIPT',
   ],
-  ownerAndMainGuide: 'Carlos Perez',
+  ownerAndMainGuide: 'Perez Tours',
+  brandAttribution: ['Perez Tours', 'Perez Tours & Transfer'],
+  blockedPersonalName: 'Carlos Perez',
   cruisePorts: ['Amber Cove', 'Taino Bay'],
   requiredCruiseMeetingPoint: {
     en: 'main front gate',
@@ -372,7 +375,7 @@ export function renderCatalogMarkdown(rawCatalog) {
     '**Reglas obligatorias para guiones de Studio (Perez Tours & Transfers):**',
     '* Usa únicamente `Drive ID` con estado `disponible`.',
     '* Cero guiones visibles en `OVERLAY_TEXT_1..3`, `OVERLAY_CTA`, `END_CARD_TITLE` y `NARRATION_SCRIPT`.',
-    '* Atribuye recogidas, traslados y guía principal a Carlos Perez, aclarando que el personal especializado de cada parque lidera cascadas, tirolesas, lanchas, caballos o snorkel.',
+    '* Atribuye recogidas, traslados y guía principal a Perez Tours (prohibido mencionar a Carlos Perez por nombre), aclarando que el personal especializado de cada parque lidera cascadas, tirolesas, lanchas, caballos o snorkel.',
     '* Recogidas de cruceros siempre en el portón principal (`main front gate`) de Amber Cove y Taino Bay; nunca dentro de la terminal portuaria.',
     '* Nunca mencionar dirección residencial ni `@pereztours`.',
     '',
@@ -573,10 +576,15 @@ export function validateBrandRules(spec) {
         `[${fieldName}] BRAND_RULES prohíbe prometer recogida dentro de la terminal portuaria; usa siempre main front gate / portón principal.`
       );
     }
-    for (const badCarlosClaim of CARLOS_LEADS_PARK_ACTIVITY_REGEXES) {
-      if (badCarlosClaim.test(val)) {
+    if (FORBIDDEN_PERSONAL_NAME_REGEX.test(val)) {
+      errors.push(
+        `[${fieldName}] BRAND_RULES prohíbe mencionar a Carlos Perez por nombre; usa siempre "Perez Tours" o "Perez Tours & Transfer".`
+      );
+    }
+    for (const badBrandClaim of PEREZ_TOURS_LEADS_PARK_ACTIVITY_REGEXES) {
+      if (badBrandClaim.test(val)) {
         errors.push(
-          `[${fieldName}] BRAND_RULES: Carlos Perez lidera recogidas, traslados y guía principal, pero el personal especializado de cada parque lidera cascadas, tirolesas, lanchas, caballos o snorkel.`
+          `[${fieldName}] BRAND_RULES: Perez Tours lidera recogidas, traslados y guía principal, pero el personal especializado de cada parque lidera cascadas, tirolesas, lanchas, caballos o snorkel.`
         );
         break;
       }
@@ -595,9 +603,9 @@ export function validateBrandRules(spec) {
       );
     }
 
-    if (PICKUP_OR_MAIN_GUIDE_REGEX.test(combinedCopy) && !CARLOS_ATTRIBUTION_REGEX.test(combinedCopy)) {
+    if (PICKUP_OR_MAIN_GUIDE_REGEX.test(combinedCopy) && !PEREZ_TOURS_ATTRIBUTION_REGEX.test(combinedCopy)) {
       errors.push(
-        '[BRAND_RULES] Las recogidas, traslados y guía principal deben atribuirse a Carlos Perez.'
+        '[BRAND_RULES] Las recogidas, traslados y guía principal deben atribuirse a Perez Tours (o Perez Tours & Transfer).'
       );
     }
 

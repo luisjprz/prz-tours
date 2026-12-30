@@ -42,13 +42,13 @@ function makeValidEnglishTaskDescription(overrides = {}) {
     VIDEO_MODE: 'narrated_elevenlabs',
     AUDIO_ORIGINAL: 'MUTE_100_PERCENT',
     RAW_FILE_IDS: '1AbCdEfGhIjKlMnOpQrStUvWxYz012345, 1ZyXwVuTsRqPoNmLkJiHgFeDcBa987654',
-    OVERLAY_TEXT_1: 'Private Puerto Plata excursions with Carlos Perez',
+    OVERLAY_TEXT_1: 'Private Puerto Plata excursions with Perez Tours',
     OVERLAY_TEXT_2: 'Pickup right at the main front gate of Amber Cove and Taino Bay',
     OVERLAY_TEXT_3: 'Certified park guides lead every Damajagua waterfall jump',
     OVERLAY_CTA: 'Book your private tour online today',
-    END_CARD_TITLE: 'Explore Puerto Plata With Carlos Perez',
+    END_CARD_TITLE: 'Explore Puerto Plata With Perez Tours',
     NARRATION_SCRIPT:
-      'Carlos Perez welcomes you right at the main front gate of Amber Cove and Taino Bay for your private transfer across Puerto Plata, while certified park guides lead every waterfall jump and zipline run safely.',
+      'Perez Tours welcomes you right at the main front gate of Amber Cove and Taino Bay for your private transfer across Puerto Plata, while certified park guides lead every waterfall jump and zipline run safely.',
     OUTPUT_NAME: 'damajagua_amber_cove_reel',
     ...overrides,
   };
@@ -67,13 +67,13 @@ function makeValidEnglishTaskDescription(overrides = {}) {
 
 function makeValidSpanishTaskDescription(overrides = {}) {
   return makeValidEnglishTaskDescription({
-    OVERLAY_TEXT_1: 'Tours privados en Puerto Plata con Carlos Perez',
+    OVERLAY_TEXT_1: 'Tours privados en Puerto Plata con Perez Tours',
     OVERLAY_TEXT_2: 'Recogida puntual en el portón principal de Amber Cove y Taino Bay',
     OVERLAY_TEXT_3: 'El personal especializado de cada parque lidera cascadas y snorkel',
     OVERLAY_CTA: 'Reserva tu traslado privado hoy mismo',
-    END_CARD_TITLE: 'Viaja Seguro Con Carlos Perez',
+    END_CARD_TITLE: 'Viaja Seguro Con Perez Tours',
     NARRATION_SCRIPT:
-      'Carlos Perez te recoge puntualmente en el portón principal de Amber Cove y Taino Bay para tu traslado privado en Puerto Plata, mientras el personal especializado de cada parque lidera las actividades de cascadas, tirolesas, lanchas, caballos y snorkel.',
+      'Perez Tours te recoge puntualmente en el portón principal de Amber Cove y Taino Bay para tu traslado privado en Puerto Plata, mientras el personal especializado de cada parque lidera las actividades de cascadas, tirolesas, lanchas, caballos y snorkel.',
     OUTPUT_NAME: 'tour_puerto_plata_es',
     ...overrides,
   });
@@ -125,12 +125,12 @@ test('parseAndValidateStudioTask accepts clean EN and ES tasks and enforces anti
   assert.equal(enResult.spec.doNotSendWa, true);
   assert.equal(enResult.spec.audioOriginal, 'MUTE_100_PERCENT');
   assert.equal(enResult.spec.overlayTexts.length, 3);
-  assert.equal(enResult.spec.endCardTitle, 'Explore Puerto Plata With Carlos Perez');
+  assert.equal(enResult.spec.endCardTitle, 'Explore Puerto Plata With Perez Tours');
 
   const esResult = parseAndValidateStudioTask(
     makeValidSpanishTaskDescription({
       NARRATION_SCRIPT:
-        'Carlos Perez te espera en el portón principal de Taino Bay.\nEl personal especializado del parque lidera cada recorrido en lancha y snorkel.',
+        'Perez Tours te espera en el portón principal de Taino Bay.\nEl personal especializado del parque lidera cada recorrido en lancha y snorkel.',
     })
   );
   assert.deepEqual(esResult.errors, []);
@@ -151,14 +151,14 @@ test('parseAndValidateStudioTask accepts clean EN and ES tasks and enforces anti
 
 test('BRAND_RULES rejects visible hyphens (-, –, —) in OVERLAY_TEXT_1..3, OVERLAY_CTA, END_CARD_TITLE, and NARRATION_SCRIPT', () => {
   const cases = [
-    ['OVERLAY_TEXT_1', 'Private door-to-door transfers with Carlos Perez'],
-    ['OVERLAY_TEXT_2', 'Amber Cove – main front gate pickup with Carlos Perez'],
+    ['OVERLAY_TEXT_1', 'Private door-to-door transfers with Perez Tours'],
+    ['OVERLAY_TEXT_2', 'Amber Cove – main front gate pickup with Perez Tours'],
     ['OVERLAY_TEXT_3', 'Certified park guides — safe waterfall jumps'],
     ['OVERLAY_CTA', 'Tap now — reserve your private transfer'],
     ['END_CARD_TITLE', 'Perez Tours - Puerto Plata'],
     [
       'NARRATION_SCRIPT',
-      'Carlos Perez meets you at the main front gate of Amber Cove — and certified park guides lead every waterfall jump.',
+      'Perez Tours meets you at the main front gate of Amber Cove — and certified park guides lead every waterfall jump.',
     ],
   ];
 
@@ -171,26 +171,42 @@ test('BRAND_RULES rejects visible hyphens (-, –, —) in OVERLAY_TEXT_1..3, OV
   }
 });
 
-test('BRAND_RULES enforces Carlos Perez ownership/transfer attribution and specialized park staff for adventure activities', () => {
-  // 1. False claim that Carlos personally leads waterfalls/ziplines/boats/horses/snorkel
-  const carlosLeadsWaterfall = parseAndValidateStudioTask(
+test('BRAND_RULES enforces Perez Tours attribution, blocks Carlos Perez personal name, and credits specialized park staff', () => {
+  // 1. Personal name "Carlos Perez" or "Carlos" is strictly forbidden
+  for (const field of ['OVERLAY_TEXT_1', 'END_CARD_TITLE', 'NARRATION_SCRIPT']) {
+    const withCarlos = parseAndValidateStudioTask(
+      makeValidEnglishTaskDescription({
+        [field]:
+          field === 'NARRATION_SCRIPT'
+            ? 'Carlos Perez welcomes you at the main front gate of Amber Cove while certified park guides lead every waterfall jump.'
+            : 'Private tours with Carlos Perez',
+      })
+    );
+    assert.ok(
+      withCarlos.errors.some((e) => e.includes(field) && /Carlos Perez|Perez Tours/i.test(e)),
+      `Should reject personal name Carlos on ${field}, got: ${withCarlos.errors.join('; ')}`
+    );
+  }
+
+  // 2. False claim that Perez Tours personally leads waterfalls/ziplines/boats/horses/snorkel
+  const brandLeadsWaterfall = parseAndValidateStudioTask(
     makeValidEnglishTaskDescription({
       OVERLAY_TEXT_3: 'Waterfall adventure in Puerto Plata',
       NARRATION_SCRIPT:
-        'Carlos Perez picks you up at the main front gate of Amber Cove and Carlos leads you down the waterfalls himself.',
+        'Perez Tours picks you up at the main front gate of Amber Cove and Perez Tours leads you down the waterfalls.',
     })
   );
   assert.ok(
-    carlosLeadsWaterfall.errors.length > 0,
-    'Should reject claiming Carlos leads waterfall jumps directly'
+    brandLeadsWaterfall.errors.length > 0,
+    'Should reject claiming Perez Tours leads waterfall jumps directly without park guides'
   );
 
-  // 2. Mentions park activity (snorkel / caballos / tirolesas) without crediting specialized park staff
+  // 3. Mentions park activity (snorkel / caballos / tirolesas) without crediting specialized park staff
   const missingParkStaffEs = parseAndValidateStudioTask(
     makeValidSpanishTaskDescription({
       OVERLAY_TEXT_3: 'Aventura de caballos y snorkel en Puerto Plata',
       NARRATION_SCRIPT:
-        'Carlos Perez te recoge en el portón principal de Amber Cove para disfrutar un día increíble de caballos y snorkel en la costa norte.',
+        'Perez Tours te recoge en el portón principal de Amber Cove para disfrutar un día increíble de caballos y snorkel en la costa norte.',
     })
   );
   assert.ok(
@@ -198,27 +214,27 @@ test('BRAND_RULES enforces Carlos Perez ownership/transfer attribution and speci
     `Expected missing park staff error, got: ${missingParkStaffEs.errors.join('; ')}`
   );
 
-  // 3. Mentions private transfer / pickup / main guide without crediting Carlos Perez
-  const missingCarlos = parseAndValidateStudioTask(
+  // 4. Mentions private transfer / pickup / main guide without crediting Perez Tours
+  const missingBrand = parseAndValidateStudioTask(
     makeValidEnglishTaskDescription({
       OVERLAY_TEXT_1: 'Private Puerto Plata excursions and transfers',
       END_CARD_TITLE: 'Explore Puerto Plata Safely',
       NARRATION_SCRIPT:
-        'Our random driver meets you at the main front gate of Amber Cove for your private transfer while certified park guides lead every waterfall jump.',
+        'Our local driver meets you at the main front gate of Amber Cove for your private transfer while certified park guides lead every waterfall jump.',
     })
   );
   assert.ok(
-    missingCarlos.errors.some((e) => /Carlos Perez/i.test(e)),
-    `Expected Carlos Perez attribution error, got: ${missingCarlos.errors.join('; ')}`
+    missingBrand.errors.some((e) => /Perez Tours/i.test(e)),
+    `Expected Perez Tours attribution error, got: ${missingBrand.errors.join('; ')}`
   );
 });
 
 test('BRAND_RULES enforces main front gate pickup for Amber Cove & Taino Bay and blocks inside-terminal promises', () => {
   const insideTerminalEn = parseAndValidateStudioTask(
     makeValidEnglishTaskDescription({
-      OVERLAY_TEXT_2: 'Carlos Perez meets you inside the terminal at Amber Cove',
+      OVERLAY_TEXT_2: 'Perez Tours meets you inside the terminal at Amber Cove',
       NARRATION_SCRIPT:
-        'Carlos Perez meets you inside the port terminal at Amber Cove and certified park guides lead every waterfall jump.',
+        'Perez Tours meets you inside the port terminal at Amber Cove and certified park guides lead every waterfall jump.',
     })
   );
   assert.ok(
@@ -230,7 +246,7 @@ test('BRAND_RULES enforces main front gate pickup for Amber Cove & Taino Bay and
     makeValidSpanishTaskDescription({
       OVERLAY_TEXT_2: 'Recogida dentro de la terminal de Taino Bay',
       NARRATION_SCRIPT:
-        'Carlos Perez te recoge dentro del puerto de Taino Bay mientras el personal especializado de cada parque lidera el snorkel.',
+        'Perez Tours te recoge dentro del puerto de Taino Bay mientras el personal especializado de cada parque lidera el snorkel.',
     })
   );
   assert.ok(
@@ -242,7 +258,7 @@ test('BRAND_RULES enforces main front gate pickup for Amber Cove & Taino Bay and
     makeValidEnglishTaskDescription({
       OVERLAY_TEXT_2: 'Amber Cove and Taino Bay cruise excursions',
       NARRATION_SCRIPT:
-        'Carlos Perez picks up your cruise group at Amber Cove for a private transfer while certified park guides lead every zipline run.',
+        'Perez Tours picks up your cruise group at Amber Cove for a private transfer while certified park guides lead every zipline run.',
     })
   );
   assert.ok(
@@ -255,7 +271,7 @@ test('BRAND_RULES blocks residential address Urbanización Arcoiris and Santo Do
   const residentialLeak = parseAndValidateStudioTask(
     makeValidSpanishTaskDescription({
       NARRATION_SCRIPT:
-        'Carlos Perez sale desde Urbanización Arcoiris hacia el portón principal de Amber Cove mientras el personal especializado del parque lidera las cascadas.',
+        'Perez Tours sale desde Urbanización Arcoiris hacia el portón principal de Amber Cove mientras el personal especializado del parque lidera las cascadas.',
     })
   );
   assert.ok(
